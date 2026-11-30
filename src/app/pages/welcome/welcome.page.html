@@ -1,0 +1,120 @@
+<ion-content>
+  <ion-grid fixed>
+    <ion-row>
+      <ion-col>
+        <app-breadcrumbs>
+          <ion-breadcrumb [routerLink]="['../']">Home</ion-breadcrumb>
+          <ion-breadcrumb>Welcome</ion-breadcrumb>
+        </app-breadcrumbs>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              Welcome to Hello Funky Mountain
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Hello Funky Mountain is an equipment rental web app designed to allow users to manage rental equipment, contracts and invoices.
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              Register an Account
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Everything is free, and it just takes a moment to register.
+          </ion-card-content>
+          <ion-button color="primary" fill="clear" [routerLink]="['/register']">
+            Register
+          </ion-button>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              Meet Richard Boulder
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            An example user with demo rental history, 
+            so you can see everything Hello Funky Mountain has to offer.
+          </ion-card-content>
+          <ion-button color="primary" fill="clear">
+            View As
+          </ion-button>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              Hello Funky Mountain on Github
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item>
+              <ion-label>
+                <ion-note>
+                  This software application was created soley as a portfolio piece for its author, Wayne McLemore. All source code is publicly available on GitHub.
+                </ion-note>
+              </ion-label>
+            </ion-item>
+            <ion-item href="https://github.com/misutacoffee/hello-funky-mountain-client" target="_BLANK" button>
+              <ion-icon name="logo-github" slot="start"></ion-icon>
+              <ion-label class="text-ellipsis">
+                github.com/misutacoffee/hello-funky-mountain-client
+                <ion-icon name="open-outline"></ion-icon>
+              </ion-label>
+            </ion-item>
+            <ion-item href="https://github.com/misutacoffee/hello-funky-mountain-server" target="_BLANK" button>
+              <ion-icon name="logo-github" slot="start"></ion-icon>
+              <ion-label class="text-ellipsis">
+                github.com/misutacoffee/hello-funky-mountain-server
+                <ion-icon name="open-outline"></ion-icon>
+              </ion-label>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              Wayne McLemore's Portfolio
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list>
+              <ion-item>
+                <ion-label>
+                  <ion-note>
+                    And feel free to check in on Wayne's online portfolio to stay up-to-date with their other projects.
+                  </ion-note>
+                </ion-label>
+              </ion-item>
+              <ion-item href="https://southerndojo.com/portfolio" target="_BLANK" button>
+                <ion-icon name="globe-outline" slot="start"></ion-icon>
+                <ion-label class="text-ellipsis">
+                  southerndojo.com/portfolio
+                  <ion-icon name="open-outline"></ion-icon>
+                </ion-label>
+              </ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

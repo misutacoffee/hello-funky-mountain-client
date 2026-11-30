@@ -216,32 +216,10 @@ export const routes: Routes = [
         path: 'email/verify/:id/:hash',
         loadComponent: () => import('./pages/auth/verify-email/verify-email.page').then( m => m.VerifyEmailPage)
       },
-    ]
-  },
-  {
-    path: 'notification-index',
-    loadComponent: () => import('./pages/notification/notification-index/notification-index.page').then( m => m.NotificationIndexPage)
-  },
-  {
-    path: 'notification-show',
-    loadComponent: () => import('./pages/notification/notification-show/notification-show.page').then( m => m.NotificationShowPage)
-  },
-  {
-    path: 'message-index',
-    loadComponent: () => import('./pages/message/message-index/message-index.page').then( m => m.MessageIndexPage)
-  },
-  {
-    path: 'message-show',
-    loadComponent: () => import('./pages/message/message-show/message-show.page').then( m => m.MessageShowPage)
-  },
-  {
-    path: 'message-create-edit',
-    loadComponent: () => import('./pages/message/message-create-edit/message-create-edit.page').then( m => m.MessageCreateEditPage)
-  },
-  {
-    path: '', 
-    component: GuestLayoutComponent, 
-    children: [
+      {
+        path: 'welcome',
+        loadComponent: () => import('./pages/welcome/welcome.page').then( m => m.WelcomePage),
+      }, 
       {
         path: 'login',
         loadComponent: () => import('./pages/login/login.page').then( m => m.LoginPage)
@@ -271,5 +249,31 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/auth/registration-successful/registration-successful.page').then( m => m.RegistrationSuccessfulPage)
       },
     ]
-  }, 
+  },
+  {
+    path: 'notification-index',
+    loadComponent: () => import('./pages/notification/notification-index/notification-index.page').then( m => m.NotificationIndexPage)
+  },
+  {
+    path: 'notification-show',
+    loadComponent: () => import('./pages/notification/notification-show/notification-show.page').then( m => m.NotificationShowPage)
+  },
+  {
+    path: 'message-index',
+    loadComponent: () => import('./pages/message/message-index/message-index.page').then( m => m.MessageIndexPage)
+  },
+  {
+    path: 'message-show',
+    loadComponent: () => import('./pages/message/message-show/message-show.page').then( m => m.MessageShowPage)
+  },
+  {
+    path: 'message-create-edit',
+    loadComponent: () => import('./pages/message/message-create-edit/message-create-edit.page').then( m => m.MessageCreateEditPage)
+  },
+  {
+    path: '', 
+    component: GuestLayoutComponent, 
+    children: [
+    ]
+  },   
 ];

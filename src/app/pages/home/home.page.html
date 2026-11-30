@@ -79,6 +79,15 @@
                   </ion-text>
                 </ion-label>
               </ion-item>
+              @if(!user()){
+                <ion-item [routerLink]="['/welcome']">
+                  <ion-label class="text-ellipsis">
+                    <ion-text color="primary">
+                      Welcome
+                    </ion-text>
+                  </ion-label>
+                </ion-item>
+              }
             </ion-list>
           </ion-card-content>
         </ion-card>
@@ -169,6 +178,15 @@
           </ion-col>
         </ion-row>
         <ion-row>
+          @if(!user()){
+            <ion-col size="12">
+              <ion-text class="ion-padding-horizontal">
+                <ion-note>
+                  Remember, you can view as Richard Boulder. If you want.
+                </ion-note>
+              </ion-text>
+            </ion-col>
+          }
           <ion-col size="12" size-sm="6">
             <ion-card>
               <ion-card-header>

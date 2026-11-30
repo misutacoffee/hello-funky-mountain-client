@@ -10,7 +10,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(catchError((error) => {
     if(error?.status === 401){
       authServ.clearSession();
-      router.navigateByUrl('/login');
+      router.navigateByUrl('/welcome');
     }else if(error?.status == 403){
       router.navigateByUrl('/email-verification');
     }

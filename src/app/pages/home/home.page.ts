@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 import { HomeService } from '../../services/home.service';
 import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
+import { GuestService } from '../../services/guest.service';
 
 @Component({
   selector: 'app-home',
@@ -28,6 +29,7 @@ import { environment } from '../../../environments/environment';
 export class HomePage implements OnInit {
   private homeServ = inject(HomeService);
   private authServ = inject(AuthService);
+  private guestServ = inject(GuestService);
   appName = environment.appName;
   data = signal<any>(null);
   contracts = computed(() => this.data()?.contracts || []);
@@ -46,7 +48,7 @@ export class HomePage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    const data = await this.homeServ.getHomeData();
+    const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
     this.data.set(data);
   }
   

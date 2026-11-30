@@ -4,10 +4,12 @@ import { ApiService } from './api.service';
 import { v4 as uuid } from 'uuid';
 import { TokenService } from './token.service';
 import { UserService } from './user.service';
+import { Router } from '@angular/router';
 
 @Service()
 export class AuthService {
   private apiServ = inject(ApiService);
+  private router = inject(Router);
   private tokenServ = inject(TokenService);
   private userServ = inject(UserService);
   private _loading = signal<boolean>(true);
@@ -17,6 +19,7 @@ export class AuthService {
   readonly token = this._token.asReadonly();
   readonly user = this._user.asReadonly();
   readonly isAuthenticated = computed(() => this._user() !== null);
+  welcomeRedirect = signal<boolean>(true);
 
   async initialize(){
     this._loading.set(true);
@@ -26,6 +29,10 @@ export class AuthService {
       if(!token){
         this._token.set(null);
         this._user.set(null);
+        if(this.welcomeRedirect()){
+          this.router.navigateByUrl('welcome');
+          this.welcomeRedirect.set(false);
+        }
         return
       }
       this._token.set(token);
