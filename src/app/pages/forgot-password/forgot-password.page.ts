@@ -4,20 +4,21 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { 
   IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, IonCardContent, 
   IonList, IonText, IonLabel, IonInput, IonButtons, IonButton, IonItem, IonIcon,
-  IonNote, 
+  IonNote, IonBreadcrumb
  } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
 import { RouterLink } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { checkmarkCircleOutline, homeOutline } from 'ionicons/icons';
 import { ToastService } from '../../services/toast.service';
+import { BreadcrumbsComponent } from '../../components/breadcrumbs/breadcrumbs.component';
 
 @Component({
   selector: 'app-forgot-password',
   templateUrl: './forgot-password.page.html',
   styleUrls: ['./forgot-password.page.scss'],
   imports: [
-    CommonModule, FormsModule, ReactiveFormsModule, RouterLink, 
+    CommonModule, FormsModule, ReactiveFormsModule, RouterLink, BreadcrumbsComponent, IonBreadcrumb, 
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, IonCardContent, 
     IonList, IonText, IonLabel, IonInput, IonButtons, IonButton, IonItem, IonIcon, IonNote, 
   ]

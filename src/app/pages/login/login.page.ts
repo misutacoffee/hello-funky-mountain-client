@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { 
   IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, IonCardContent, 
   IonList, IonText, IonLabel, IonInput, IonButtons, IonButton, IonItem,
-  IonIcon, IonBreadcrumb
+  IonIcon, IonBreadcrumb, IonCardHeader, IonCardTitle, IonCardSubtitle, IonNote, 
  } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
 import { Router, RouterLink } from '@angular/router';
@@ -12,6 +12,7 @@ import { addIcons } from 'ionicons';
 import { homeOutline } from 'ionicons/icons';
 import { ToastService } from '../../services/toast.service';
 import { BreadcrumbsComponent } from '../../components/breadcrumbs/breadcrumbs.component';
+import { GuestService } from '../../services/guest.service';
 
 @Component({
   selector: 'app-login',
@@ -21,10 +22,12 @@ import { BreadcrumbsComponent } from '../../components/breadcrumbs/breadcrumbs.c
     CommonModule, FormsModule, ReactiveFormsModule, RouterLink, BreadcrumbsComponent, IonBreadcrumb,
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, IonCardContent, 
     IonList, IonText, IonLabel, IonInput, IonButtons, IonButton, IonItem, IonIcon, 
+    IonCardHeader, IonCardTitle, IonCardSubtitle, IonNote, 
   ]
 })
 export class LoginPage implements OnInit {
   private authServ = inject(AuthService);
+  private guestServ = inject(GuestService);
   private toast = inject(ToastService);
   private router = inject(Router);
   form = computed(() => this.authServ.buildLoginForm());
@@ -47,6 +50,16 @@ export class LoginPage implements OnInit {
       }
     }else{
       this.toast.present("Please complete the form to continue.");
+    }
+  }
+
+  async enterDemoMode(){
+    const results:any = await this.guestServ.enterDemoMode();
+    if(results?.success){
+      this.toast.present(results?.message || "Successfully entered demo mode.");
+      this.router.navigateByUrl('/');
+    }else{
+      this.toast.present(results?.message || "An error has occurred.");
     }
   }
 

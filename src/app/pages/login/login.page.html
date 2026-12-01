@@ -39,13 +39,41 @@
                 Forgot Password
               </ion-button>
             </ion-buttons>
-            <ion-buttons slot="end">
-              <ion-button [routerLink]="['/register']">
-                Register
-              </ion-button>
-            </ion-buttons>
           </ion-item>
         </form>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              Register an Account
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Everything is free, and it just takes a moment to register.
+          </ion-card-content>
+          <ion-button color="primary" fill="clear" [routerLink]="['/register']">
+            Register
+          </ion-button>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              Meet Richard Boulder
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            An example user with demo rental history, 
+            so you can see everything Hello Funky Mountain has to offer.
+          </ion-card-content>
+          <ion-button (click)="enterDemoMode()" color="primary" fill="clear">
+            View As
+          </ion-button>
+        </ion-card>
       </ion-col>
     </ion-row>
   </ion-grid>
