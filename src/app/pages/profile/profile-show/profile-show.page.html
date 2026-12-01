@@ -1,0 +1,35 @@
+<ion-content>
+  <ion-grid fixed>
+    <ion-row>
+      <ion-col>
+        <app-breadcrumbs>
+          <ion-breadcrumb [routerLink]="['../']">Home</ion-breadcrumb>
+          <ion-breadcrumb>Profile</ion-breadcrumb>
+        </app-breadcrumbs>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-item color="transparent" lines="none">
+          <ion-label>
+            <ion-title>
+              Profile
+            </ion-title>
+          </ion-label>
+          <ion-buttons slot="end">
+            <ion-button [routerLink]="['/profile/edit']">
+              Edit
+            </ion-button>
+          </ion-buttons>
+        </ion-item>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              {{user()?.name || 'Unknown User'}}
+            </ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

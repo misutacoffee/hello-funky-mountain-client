@@ -159,6 +159,14 @@ export const routes: Routes = [
         ]
       }, 
       {
+        path: 'profile',
+        loadComponent: () => import('./pages/profile/profile-show/profile-show.page').then( m => m.ProfileShowPage)
+      },
+      {
+        path: 'profile/edit',
+        loadComponent: () => import('./pages/profile/profile-edit/profile-edit.page').then( m => m.ProfileEditPage)
+      },
+      {
         path: 'rental-equipment', 
         children: [
           {
@@ -270,10 +278,5 @@ export const routes: Routes = [
     path: 'message-create-edit',
     loadComponent: () => import('./pages/message/message-create-edit/message-create-edit.page').then( m => m.MessageCreateEditPage)
   },
-  {
-    path: '', 
-    component: GuestLayoutComponent, 
-    children: [
-    ]
-  },   
+  
 ];
