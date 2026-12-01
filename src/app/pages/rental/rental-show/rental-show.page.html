@@ -59,7 +59,7 @@
                 </ion-label>
                 <ion-text>
                   @if(contract()){
-                    <a [routerLink]="['/contracts', contract()?.uuid]" class="ion-color-dark">
+                    <a [routerLink]="['/contracts', contract()?.uuid]">
                       {{contract()?.name || 'Unknown Contract'}}
                     </a>
                   }@else{
@@ -147,7 +147,7 @@
                     </ion-buttons>
                     <ion-label>
                       <h2>
-                        <a [routerLink]="['/equipment', rentalEquipment?.equipment_uuid]" class="ion-color-dark">
+                        <a [routerLink]="['/equipment', rentalEquipment?.equipment_uuid]">
                           {{rentalEquipment?.equipment?.name || 'Unknown Equipment'}}
                         </a>
                       </h2>
@@ -210,7 +210,7 @@
                       </h2>
                       @if(invoice?.rental){
                         <p>
-                          <a [routerLink]="['/rentals', invoice?.rental?.uuid]" class="ion-color-dark">
+                          <a [routerLink]="['/rentals', invoice?.rental?.uuid]">
                             {{invoice?.rental?.name || (invoice?.rental?.id ? `Rental ID#${invoice?.rental?.id}` : 'Unlinked Rental')}}
                           </a>
                       </p>

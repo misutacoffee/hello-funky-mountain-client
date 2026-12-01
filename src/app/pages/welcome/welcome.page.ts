@@ -9,6 +9,7 @@ import { addIcons } from 'ionicons';
 import { globeOutline, logoGithub, openOutline } from 'ionicons/icons';
 import { GuestService } from '../../services/guest.service';
 import { ToastService } from '../../services/toast.service';
+import { NavService } from '../../services/nav.service';
 
 @Component({
   selector: 'app-welcome',
@@ -26,6 +27,7 @@ export class WelcomePage implements OnInit {
   private guestServ = inject(GuestService);
   private toast = inject(ToastService);
   private router = inject(Router);
+  private navServ = inject(NavService);
 
   constructor() { 
     addIcons({logoGithub, openOutline, globeOutline});
@@ -38,7 +40,7 @@ export class WelcomePage implements OnInit {
     const results:any = await this.guestServ.enterDemoMode();
     if(results?.success){
       this.toast.present(results?.message || "Successfully entered demo mode.");
-      this.router.navigateByUrl('/');
+      this.navServ.back();
     }else{
       this.toast.present(results?.message || "An error has occurred.");
     }

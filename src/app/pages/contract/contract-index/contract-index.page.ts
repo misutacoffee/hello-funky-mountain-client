@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-contract-index',
@@ -24,8 +25,10 @@ import { AlertService } from '../../../services/alert.service';
 })
 export class ContractIndexPage implements OnInit {
   private contractServ = inject(ContractService);
+  private authServ = inject(AuthService);
   private toast = inject(ToastService);
   private alert = inject(AlertService);
+  user = computed(() => this.authServ.user());
   data = signal<any>(null);
   contracts = computed(() => this.data()?.contracts);
   activeOnly = signal<boolean>(true);
@@ -42,7 +45,7 @@ export class ContractIndexPage implements OnInit {
   }
 
   async ionViewWillEnter(){
-    const data = await this.contractServ.index();
+    const data = this.user() ? await this.contractServ.index() : null;
     this.data.set(data);
   }
 
