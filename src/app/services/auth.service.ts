@@ -44,6 +44,13 @@ export class AuthService {
     }
   }
 
+  setAuth(token:any, user:any){
+    this.tokenServ.setToken(token);
+    this.userServ.setUser(user);
+    this._token.set(token);
+    this._user.set(user);
+  }
+
   verifyEmail(id:any, hash:any){
     return new Promise((resolve, reject) => {
       this.apiServ.get(`email/verify/${id}/${hash}`).subscribe({
@@ -71,10 +78,7 @@ export class AuthService {
           if(results?.success){
             const token:string = results?.token;
             const user:any = results?.user;
-            this.tokenServ.setToken(token);
-            this.userServ.setUser(user);
-            this._token.set(token);
-            this._user.set(user);
+            this.setAuth(token, user);
           }
           resolve(results);
         }, 
@@ -109,10 +113,7 @@ export class AuthService {
         next: (results:any) => {
           const token:string = results?.token;
           const user:any = results?.user;
-          this.tokenServ.setToken(token);
-          this.userServ.setUser(user);
-          this._token.set(token);
-          this._user.set(user);
+          this.setAuth(token, user);
           resolve(results);
         }, 
         error: (error:any) => {
@@ -142,10 +143,7 @@ export class AuthService {
           if(results?.success){
             const token:string = results?.token;
             const user:any = results?.user;
-            this.tokenServ.setToken(token);
-            this.userServ.setUser(user);
-            this._token.set(token);
-            this._user.set(user);
+            this.setAuth(token, user);
           }
           resolve(results);
         }, 

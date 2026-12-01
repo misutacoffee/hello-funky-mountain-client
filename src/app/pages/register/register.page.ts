@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { 
   IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, IonCardContent, 
-  IonList, IonText, IonLabel, IonInput, IonButtons, IonButton, IonItem, IonNote,
+  IonList, IonText, IonLabel, IonInput, IonButtons, IonButton, IonItem, IonNote,IonBreadcrumb, 
   IonIcon,
  } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
@@ -12,13 +12,14 @@ import { addIcons } from 'ionicons';
 import { homeOutline } from 'ionicons/icons';
 import { ToastService } from '../../services/toast.service';
 import { v4 as uuid } from 'uuid';
+import { BreadcrumbsComponent } from '../../components/breadcrumbs/breadcrumbs.component';
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.page.html',
   styleUrls: ['./register.page.scss'],
   imports: [
-    CommonModule, FormsModule, ReactiveFormsModule, RouterLink, 
+    CommonModule, FormsModule, ReactiveFormsModule, RouterLink, BreadcrumbsComponent, IonBreadcrumb, 
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, IonCardContent, 
     IonList, IonText, IonLabel, IonInput, IonButtons, IonButton, IonItem, IonNote, IonIcon, 
   ]
