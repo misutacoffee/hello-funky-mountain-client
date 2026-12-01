@@ -10,6 +10,7 @@ import { addOutline } from 'ionicons/icons';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-equipment-index',
@@ -23,8 +24,10 @@ import { ToastService } from '../../../services/toast.service';
 })
 export class EquipmentIndexPage implements OnInit {
   private equipmentServ = inject(EquipmentService);
+  private authServ = inject(AuthService);
   private alert = inject(AlertService);
   private toast = inject(ToastService);
+  user = computed(() => this.authServ.user());
   data = signal<any>(null);
   equipment = computed(() => this.data()?.equipment);
   activeOnly = signal<boolean>(true);
@@ -41,7 +44,7 @@ export class EquipmentIndexPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    const data:any = await this.equipmentServ.index();
+    const data:any = this.user() ? await this.equipmentServ.index() : null;
     this.data.set(data);
   }
 

@@ -10,6 +10,7 @@ import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-v
 import { RentalService } from '../../../services/rental.service';
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-rental-index',
@@ -25,8 +26,10 @@ import { ToastService } from '../../../services/toast.service';
 export class RentalIndexPage implements OnInit {
   private activatedRoute = inject(ActivatedRoute);
   private rentalServ = inject(RentalService);
+  private authServ = inject(AuthService);
   private alert = inject(AlertService);
   private  toast = inject(ToastService);
+  user = computed(() => this.authServ.user());
   contractUuid:any;
   data = signal<any>(null);
   contract = computed(() => this.data()?.contract || null);
@@ -45,9 +48,13 @@ export class RentalIndexPage implements OnInit {
   }
 
   async ionViewWillEnter(){
-    this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
-    const data = this.contractUuid ? await this.rentalServ.indexByContract(this.contractUuid) : await this.rentalServ.index();
-    this.data.set(data);
+    if(!this.user()){
+      this.data.set(null);
+    }else{
+      this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
+      const data = this.contractUuid ? await this.rentalServ.indexByContract(this.contractUuid) : await this.rentalServ.index();
+      this.data.set(data);
+    }
   }
 
   async delete(rental:any){

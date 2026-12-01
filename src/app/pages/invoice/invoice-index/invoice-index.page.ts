@@ -2,7 +2,6 @@ import { Component, OnInit, inject, signal, computed, effect } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonRow, IonText, IonTitle, IonToolbar } from '@ionic/angular';
-import { ContractService } from '../../../services/contract.service';
 import { addIcons } from 'ionicons';
 import { addOutline } from 'ionicons/icons';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
@@ -11,6 +10,7 @@ import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-v
 import { InvoiceService } from '../../../services/invoice.service';
 import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-invoice-index',
@@ -26,8 +26,10 @@ import { AlertService } from '../../../services/alert.service';
 export class InvoiceIndexPage implements OnInit {
   private activatedRoute = inject(ActivatedRoute);
   private invoiceServ = inject(InvoiceService);
+  private authServ = inject(AuthService);
   private toast = inject(ToastService);
   private alert = inject(AlertService);
+  user = computed(() => this.authServ.user());
   contractUuid:any;
   rentalUuid:any;
   data = signal<any>(null);
@@ -53,16 +55,20 @@ export class InvoiceIndexPage implements OnInit {
   }
 
   async ionViewWillEnter(){
-    this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
-    this.rentalUuid = this.activatedRoute.snapshot.paramMap.get('rental_uuid');
-    let promise:any = this.invoiceServ.index();
-    if(this.contractUuid){
-      promise = this.invoiceServ.indexByContract(this.contractUuid);
-    }else if(this.rentalUuid){
-      promise = this.invoiceServ.indexByRental(this.rentalUuid);
+    if(!this.user()){
+      this.data.set(null);
+    }else{
+      this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
+      this.rentalUuid = this.activatedRoute.snapshot.paramMap.get('rental_uuid');
+      let promise:any = this.invoiceServ.index();
+      if(this.contractUuid){
+        promise = this.invoiceServ.indexByContract(this.contractUuid);
+      }else if(this.rentalUuid){
+        promise = this.invoiceServ.indexByRental(this.rentalUuid);
+      }
+      const data = this.user() ? await promise : null;
+      this.data.set(data);
     }
-    const data = await promise;
-    this.data.set(data);
   }
 
   async delete(invoice:any){
