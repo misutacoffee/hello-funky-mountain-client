@@ -12,6 +12,12 @@ export class ApiService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiUrl;
 
+  download(endpoint:string): Observable<Blob> {
+  return this.http.get(this.url(endpoint), {
+    responseType: 'blob'
+  });
+}
+
   get<T>(
     endpoint: string,
     params?: Record<string, string | number | boolean>,

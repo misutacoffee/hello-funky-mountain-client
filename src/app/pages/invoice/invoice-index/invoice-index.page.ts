@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonRow, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { addOutline } from 'ionicons/icons';
+import { addOutline, downloadOutline } from 'ionicons/icons';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
@@ -11,6 +11,9 @@ import { InvoiceService } from '../../../services/invoice.service';
 import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
 import { AuthService } from '../../../services/auth.service';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { ApiService } from '../../../services/api.service';
 
 @Component({
   selector: 'app-invoice-index',
@@ -29,6 +32,8 @@ export class InvoiceIndexPage implements OnInit {
   private authServ = inject(AuthService);
   private toast = inject(ToastService);
   private alert = inject(AlertService);
+  private http = inject(HttpClient);
+  private apiServ = inject(ApiService);
   user = computed(() => this.authServ.user());
   contractUuid:any;
   rentalUuid:any;
@@ -43,7 +48,7 @@ export class InvoiceIndexPage implements OnInit {
   filteredInvoices = computed(() => this.invoiceServ.filterInvoices(this.invoices(), this.filterOptions()));
   displayInvoices = computed(() => this.filteredInvoices()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
   constructor() { 
-    addIcons({addOutline});
+    addIcons({addOutline, downloadOutline});
     effect(() => {
       this.filterOptions.set({
         activeOnly: this.activeOnly(), 
@@ -71,19 +76,17 @@ export class InvoiceIndexPage implements OnInit {
     }
   }
 
-  async delete(invoice:any){
-    const ok:any = await this.alert.present(
-      `Delete ${invoice?.id || 'Unlinked Invoice'}`, 
-      "Are you sure you want to delete this invoice? This action can not be undone."
-    );
-    if(ok){
-      const results:any = await this.invoiceServ.delete(invoice?.uuid);
-      if(results?.success){
-        this.toast.present(results?.message || "Invoice successfully deleted from the database.");
-        const filtered:any = this.invoices()?.filter((m:any) => m?.uuid !== invoice?.uuid);
-        this.data.set({...this.data, invoices: filtered});
-      }
+  async downloadInvoice(uuid:any){
+    const success:any = await this.invoiceServ.download(uuid);
+    if(success){
+      this.toast.present("Invoice download started.");
+    }else{
+      this.toast.present("An error has occurred.");
     }
+  }
+
+  async delete(invoice:any){
+
   }
 
 }

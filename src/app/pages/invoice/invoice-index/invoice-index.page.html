@@ -55,7 +55,7 @@
                 @for(invoice of displayInvoices(); track invoice?.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/invoices', invoice?.uuid]">
+                      <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
                         View
                       </ion-button>
                     </ion-buttons>
@@ -77,6 +77,9 @@
                       </a>
                     </ion-text>
                     <ion-buttons slot="end">
+                      <ion-button (click)="downloadInvoice(invoice?.uuid)">
+                        <ion-icon name="download-outline"></ion-icon>
+                      </ion-button>
                       <app-ellipsis-vertical-popover>
                         <ion-item [routerLink]="['/invoices', invoice?.uuid]" button>
                           View

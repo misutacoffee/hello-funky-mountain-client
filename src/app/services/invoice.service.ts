@@ -104,6 +104,27 @@ export class InvoiceService {
     });
   }
 
+download(uuid: string) {
+  return new Promise((resolve, reject) => {
+    this.apiServ.download(`invoices/${uuid}/download`).subscribe({
+      next: (blob: Blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `invoice_${uuid}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        resolve(true);
+      },
+      error: (error) => {
+        console.error('Error downloading invoice PDF:', error);
+        reject(false);
+      }
+    });
+  });
+}
   async create(){
     return new Promise((resolve, reject) => {
       this.apiServ.get('invoices/create').subscribe({
