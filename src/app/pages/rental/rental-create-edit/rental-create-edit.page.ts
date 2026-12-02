@@ -16,6 +16,9 @@ import { RentalEquipmentService } from '../../../services/rental-equipment.servi
 import { CaretDownPopoverComponent } from '../../../components/caret-down-popover/caret-down-popover.component';
 import { EquipmentSelectModalComponent } from '../../../components/equipment/equipment-select-modal/equipment-select-modal.component';
 import { v4 as uuid } from 'uuid';
+import { MaskitoDirective } from '@maskito/angular';
+import { MaskitoOptions } from '@maskito/core';
+import {maskitoCaretGuard, maskitoNumber } from '@maskito/kit';
 
 @Component({
   selector: 'app-rental-create-edit',
@@ -27,10 +30,35 @@ import { v4 as uuid } from 'uuid';
     IonCard, IonCardContent, IonList, IonButtons, IonButton, IonIcon, IonLabel, IonNote, IonText, 
     IonInput, IonCheckbox, IonTextarea, IonSelect, IonSelectOption, IonBreadcrumb, 
     CreateContractModalComponent, EllipsisVerticalPopoverComponent, CaretDownPopoverComponent, 
-    EquipmentSelectModalComponent, IonCardHeader, IonCardTitle, IonCardSubtitle, 
+    EquipmentSelectModalComponent, IonCardHeader, IonCardTitle, IonCardSubtitle, MaskitoDirective, 
   ]
 })
 export class RentalCreateEditPage implements OnInit {
+
+  numberOptions = maskitoNumber({
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+    decimalSeparator: '.',
+    min: 0,
+    prefix: '$',
+    thousandSeparator: ',',
+});
+
+readonly currencyMaskOptions: MaskitoOptions = {
+  ...this.numberOptions,
+  plugins: [
+    ...this.numberOptions.plugins,
+  ], 
+}
+
+  readonly cardMaskOptions: MaskitoOptions = {
+    mask: [
+      /\d/, /\d/, /\d/, /\d/, ' ',
+      /\d/, /\d/, /\d/, /\d/, ' ',
+      /\d/, /\d/, /\d/, /\d/, ' ',
+      /\d/, /\d/, /\d/, /\d/
+    ],
+  };
 
   private activatedRoute = inject(ActivatedRoute);
   private rentalServ = inject(RentalService);

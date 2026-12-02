@@ -131,10 +131,10 @@
                       <ion-input label="Unit" formControlName="unit"></ion-input>
                     </ion-item>
                     <ion-item>
-                      <ion-input label="Price" formControlName="price"></ion-input>
+                      <ion-input label="Price" formControlName="price" [maskito]="currencyMaskOptions" step=".01"></ion-input>
                     </ion-item>
                     <ion-item>
-                      <ion-input label="Total" formControlName="total"></ion-input>
+                      <ion-input label="Total" formControlName="total" [maskito]="currencyMaskOptions" step=".01"></ion-input>
                     </ion-item>
                     <ion-item>
                       <ion-input label="Note" formControlName="note"></ion-input>
