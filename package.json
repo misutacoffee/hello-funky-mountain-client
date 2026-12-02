@@ -27,6 +27,8 @@
     "@ionic/angular": "^9.0.0",
     "@maskito/angular": "^5.6.1",
     "@maskito/core": "^5.6.1",
+    "@maskito/kit": "^5.6.1",
+    "@maskito/phone": "^5.6.1",
     "@maskito/react": "^5.6.1",
     "@maskito/vue": "^5.6.1",
     "ionicons": "^8.1.0",
