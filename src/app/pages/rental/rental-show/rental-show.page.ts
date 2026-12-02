@@ -15,6 +15,7 @@ import { RentalEquipmentService } from '../../../services/rental-equipment.servi
 import { EquipmentService } from '../../../services/equipment.service';
 import { v4 as uuid } from 'uuid';
 import { InvoiceService } from '../../../services/invoice.service';
+import { MaskitoElementPredicate, MaskitoOptions } from '@maskito/core';
 
 @Component({
   selector: 'app-rental-show',
@@ -28,6 +29,16 @@ import { InvoiceService } from '../../../services/invoice.service';
   ]
 })
 export class RentalShowPage implements OnInit {
+
+  // Locate the native input inside ion-input
+  readonly maskPredicate: MaskitoElementPredicate =
+    async (element) =>
+      (element as HTMLIonInputElement).getInputElement();
+
+  // Allow numbers with up to five decimal places
+  readonly decimalMask: MaskitoOptions = {
+    mask: /^-?\d*\.?\d{0,5}$/
+  };
 
   private activatedRoute = inject(ActivatedRoute);
   private equipmentServ = inject(EquipmentService);

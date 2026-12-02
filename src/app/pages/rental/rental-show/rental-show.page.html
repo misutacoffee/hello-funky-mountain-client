@@ -156,7 +156,7 @@
                       </p>
                     </ion-label>
                     <ion-text>
-                      {{rentalEquipment?.total}}
+                      {{rentalEquipment?.total | currency: 'USD'}}
                     </ion-text>
                     <ion-buttons slot="end">
                       <app-ellipsis-vertical-popover>
