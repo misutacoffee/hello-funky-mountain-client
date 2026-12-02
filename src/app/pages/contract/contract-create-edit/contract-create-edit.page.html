@@ -66,14 +66,14 @@
                   <ion-textarea label="Note" formControlName="note" autoGrow></ion-textarea>
                 </ion-item>
                 <ion-item>
-                  <ion-checkbox color="dark" formControlName="is_active">Is Active</ion-checkbox>
+                  <ion-checkbox formControlName="is_active">Is Active</ion-checkbox>
                 </ion-item>
               </ion-list>
             </ion-card-content>
           </ion-card>
           <ion-item color="transparent" lines="none">
             <ion-buttons>
-              <ion-button type="submit" [disabled]="form()?.invalid" color="dark" fill="solid">
+              <ion-button type="submit" [disabled]="form()?.invalid" fill="solid">
                 {{uuid ? 'Update' : 'Create'}}
               </ion-button>
               <ion-button (click)="cancel()">

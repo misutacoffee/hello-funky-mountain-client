@@ -26,7 +26,7 @@
                 <ion-checkbox 
                   (ionChange)="toggleSelect(equipment?.uuid)" 
                   [checked]="equipment?.isSelected" 
-                  color="dark" labelPlacement="end" 
+                  labelPlacement="end" 
                   [value]="equipment?.uuid"
                 >
                   {{equipment?.name || 'Unknown Equipment'}}

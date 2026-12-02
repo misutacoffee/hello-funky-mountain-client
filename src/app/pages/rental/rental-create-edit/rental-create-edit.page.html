@@ -81,7 +81,7 @@
                   <ion-textarea label="Description" formControlName="description" autoGrow></ion-textarea>
                 </ion-item>
                 <ion-item>
-                  <ion-checkbox formControlName="is_complete" color="dark">Is Complete</ion-checkbox>
+                  <ion-checkbox formControlName="is_complete">Is Complete</ion-checkbox>
                 </ion-item>
               </ion-list>
             </ion-card-content>
@@ -147,7 +147,7 @@
           <!-- SUBMIT -->
           <ion-item color="transparent" lines="none">
             <ion-buttons slot="start">
-              <ion-button type="submit" color="dark" fill="solid" [disabled]="form()?.invalid">
+              <ion-button type="submit" fill="solid" [disabled]="form()?.invalid">
                 {{uuid ? 'Update' : 'Create'}}
               </ion-button>
               <ion-button (click)="cancel()">

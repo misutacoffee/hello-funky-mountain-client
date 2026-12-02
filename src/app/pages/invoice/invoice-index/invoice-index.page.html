@@ -28,15 +28,15 @@
           </ion-title>
           <ion-buttons slot="end">
             @if(contractUuid){
-              <ion-button [routerLink]="['/contracts', contractUuid, 'invoices', 'create']" color="dark">
+              <ion-button [routerLink]="['/contracts', contractUuid, 'invoices', 'create']">
                 Create
               </ion-button>
             }@else if(rentalUuid){
-              <ion-button [routerLink]="['/rentals', rentalUuid, 'invoices', 'create']" color="dark">
+              <ion-button [routerLink]="['/rentals', rentalUuid, 'invoices', 'create']">
                 Create
               </ion-button>
             }@else{
-              <ion-button [routerLink]="['/invoices', 'create']" color="dark">
+              <ion-button [routerLink]="['/invoices', 'create']">
                 Create
               </ion-button>
             }
