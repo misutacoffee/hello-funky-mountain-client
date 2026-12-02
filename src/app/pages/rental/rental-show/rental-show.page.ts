@@ -72,7 +72,7 @@ export class RentalShowPage implements OnInit {
 
   async ionViewWillEnter(){
     const uuid:any = this.activatedRoute.snapshot.paramMap.get('uuid');
-    const data = await this.rentalServ.show(uuid);
+    const data:any = await this.rentalServ.show(uuid);
     this.data.set(data);
   }
 

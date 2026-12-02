@@ -18,11 +18,12 @@ export class RentalService {
   }
 
   createNew(){
+    const date = new Date().toISOString().split('T')[0];
     return {
       name: null, 
-      start_date: null, 
-      end_date: null, 
-      return_date: null, 
+      start_date: date, 
+      end_date: date, 
+      return_date: date, 
       description: null, 
       is_complete: false, 
       contract_uuid: null, 
