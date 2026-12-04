@@ -190,11 +190,14 @@
         <ion-row>
           @if(!user()){
             <ion-col size="12">
-              <ion-text class="ion-padding-horizontal">
-                <ion-note>
-                  Remember, you can view as Richard Boulder. If you want.
-                </ion-note>
-              </ion-text>
+              <ion-item color="transparent" lines="none">
+                <ion-label>
+                  <ion-note>
+                    Remember, you can view as Richard Boulder. If you want. 
+                    <a (click)="enterDemoMode()" class="cursor-pointer">View As</a>
+                  </ion-note>
+                </ion-label>
+              </ion-item>
             </ion-col>
           }
           <ion-col size="12" size-sm="6">

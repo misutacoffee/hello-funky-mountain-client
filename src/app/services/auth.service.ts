@@ -5,6 +5,7 @@ import { v4 as uuid } from 'uuid';
 import { TokenService } from './token.service';
 import { UserService } from './user.service';
 import { Router } from '@angular/router';
+import { SettingsService } from './settings.service';
 
 @Service()
 export class AuthService {
@@ -12,6 +13,7 @@ export class AuthService {
   private router = inject(Router);
   private tokenServ = inject(TokenService);
   private userServ = inject(UserService);
+  private settingsServ = inject(SettingsService);
   private _loading = signal<boolean>(true);
   private _token = signal<any>(null);
   private _user = signal<any>(null);
@@ -23,12 +25,15 @@ export class AuthService {
 
   async initialize(){
     this._loading.set(true);
+    this.settingsServ.initialize();
     try{
       const token:any = this.tokenServ.getToken();
       const user:any = this.userServ.getUser();
+      // settings 
       if(!token){
         this._token.set(null);
         this._user.set(null);
+        // settings 
         if(this.welcomeRedirect()){
           this.router.navigateByUrl('welcome');
           this.welcomeRedirect.set(false);
@@ -37,6 +42,7 @@ export class AuthService {
       }
       this._token.set(token);
       this._user.set(user);
+      // settings 
     }catch{
       this.clearSession();
     }finally{
@@ -47,8 +53,10 @@ export class AuthService {
   setAuth(token:any, user:any){
     this.tokenServ.setToken(token);
     this.userServ.setUser(user);
+    // settings 
     this._token.set(token);
     this._user.set(user);
+    // settings 
   }
 
   verifyEmail(id:any, hash:any){
@@ -67,8 +75,10 @@ export class AuthService {
   clearSession(){
     this.tokenServ.clearToken();
     this.userServ.clearUser();
+    // settings 
     this._token.set(null);
     this._user.set(null);
+    // settings 
   }
 
   async login(credentials:any){

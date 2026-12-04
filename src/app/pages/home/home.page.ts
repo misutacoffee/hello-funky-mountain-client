@@ -14,6 +14,7 @@ import { HomeService } from '../../services/home.service';
 import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
 import { GuestService } from '../../services/guest.service';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-home',
@@ -30,6 +31,7 @@ export class HomePage implements OnInit {
   private homeServ = inject(HomeService);
   private authServ = inject(AuthService);
   private guestServ = inject(GuestService);
+  private toast = inject(ToastService);
   appName = environment.appName;
   data = signal<any>(null);
   contracts = computed(() => this.data()?.contracts || []);
@@ -50,6 +52,15 @@ export class HomePage implements OnInit {
   async ionViewWillEnter() {
     const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
     this.data.set(data);
+  }
+
+  async enterDemoMode(){
+    const results:any = await this.guestServ.enterDemoMode();
+    if(results?.success){
+      this.toast.present(results?.message || "Successfully entered demo mode.");
+    }else{
+      this.toast.present(results?.message || "An error has occurred.");
+    }
   }
   
 }
