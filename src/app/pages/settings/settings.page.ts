@@ -40,21 +40,9 @@ export class SettingsPage implements OnInit {
   }
 
   onColorSchemeChange(event: any) {
-    const colorScheme = event?.detail?.value;
-    switch(colorScheme){
-      case 'light': 
-        this.settingsServ.toggleDarkPalette(false);
-        break;
-      case 'dark': 
-        this.settingsServ.toggleDarkPalette(true);
-        break;
-      case 'system': 
-        // 
-        break;
-      default: 
-        // 
-    }
-    this.settings.set({...this.settings(), colorScheme: colorScheme});
+    const scheme = event?.detail?.value;
+    this.settingsServ.setColorScheme(scheme);
+    this.settings.set({...this.settings(), colorScheme: scheme});
     this.settingsServ.setSettings(this.settings());
   }
 

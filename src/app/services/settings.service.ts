@@ -3,11 +3,38 @@ import { Service, signal,  } from '@angular/core';
 @Service()
 export class SettingsService {
   private readonly storageKey = 'settings';
+  private mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   _settings = signal<any>(null);
   settings:any = this._settings.asReadonly();
+  colorScheme = signal<any>('system');
 
   initialize(){
-    this.getSettings();
+    const settings:any = this.getSettings();
+    const scheme:any = settings?.colorScheme || 'system';
+    this.setColorScheme(scheme);
+    // this.mediaQuery.addEventListener('change', (event:any) => {
+    //   if(this.colorScheme() == 'system'){
+    //     // set color scheme 
+    //   }
+    // });
+  }
+
+  setColorScheme(scheme:string){
+    switch(scheme){
+      case 'light': 
+        this.toggleDarkPalette(false);
+        break;
+      case 'dark': 
+        this.toggleDarkPalette(true);
+        break;
+      case 'system': 
+        // 
+        const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        this.toggleDarkPalette(isDarkMode);
+        break;
+      default: 
+        // 
+    }
   }
 
   toggleDarkPalette(shouldAdd: boolean) {
