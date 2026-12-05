@@ -15,6 +15,9 @@ import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
 import { GuestService } from '../../services/guest.service';
 import { ToastService } from '../../services/toast.service';
+import { EllipsisVerticalPopoverComponent } from '../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
+import { RentalService } from '../../services/rental.service';
+import { AlertService } from '../../services/alert.service';
 
 @Component({
   selector: 'app-home',
@@ -24,13 +27,15 @@ import { ToastService } from '../../services/toast.service';
     IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, IonList, IonItem, 
     IonLabel, FormsModule, IonGrid, IonRow, IonCol, IonCard, IonCardHeader, IonCardTitle,
     IonCardSubtitle, IonCardContent, IonButton, IonButtons, IonIcon, IonInput, IonLabel, IonItem, 
-    IonSelect, IonSelectOption, IonTextarea, RouterLink, IonNote, IonText, 
+    IonSelect, IonSelectOption, IonTextarea, RouterLink, IonNote, IonText, EllipsisVerticalPopoverComponent, 
   ]
 })
 export class HomePage implements OnInit {
   private homeServ = inject(HomeService);
   private authServ = inject(AuthService);
   private guestServ = inject(GuestService);
+  private rentalServ = inject(RentalService);
+  private alert = inject(AlertService);
   private toast = inject(ToastService);
   appName = environment.appName;
   data = signal<any>(null);
@@ -39,9 +44,18 @@ export class HomePage implements OnInit {
   invoices = computed(() => this.data()?.invoices || []);
   manufacturers = computed(() => this.data()?.manufacturers || []);
   models = computed(() => this.data()?.manufacturerModels || []);
-  rentals = computed(() => this.data()?.rentals || []);
   users = computed(() => this.data()?.users || []);
   user = computed(() => this.authServ.user());
+
+  // RENTALS 
+  today = new Date();
+  rentals = computed(() => this.data()?.rentals || []);
+  activeRentals = computed(() => this.rentals()?.filter((rental:any) => 
+    !rental?.is_complete && 
+    rental?.end_date && 
+    new Date(rental?.end_date) > this.today
+  ));
+
   constructor() { 
     addIcons({addOutline})
   }
@@ -52,6 +66,21 @@ export class HomePage implements OnInit {
   async ionViewWillEnter() {
     const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
     this.data.set(data);
+  }
+
+  async deleteRental(rental:any){
+    const ok:any = await this.alert.present(
+      `Delete ${rental?.id || 'Unlinked Rental'}`, 
+      "Are you sure you want to delete this rental? This action can not be undone."
+    );
+    if(ok){
+      const results:any = await this.rentalServ.delete(rental?.uuid);
+      if(results?.success){
+        this.toast.present(results?.message || "Rental successfully deleted from the database.");
+        const filtered:any = this.rentals()?.filter((m:any) => m?.uuid !== rental?.uuid);
+        this.data.set({...this.data, rentals: filtered});
+      }
+    }
   }
 
   async enterDemoMode(){

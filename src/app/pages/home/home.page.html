@@ -52,26 +52,6 @@
                   {{invoices()?.length || 0}}
                 </ion-note>
               </ion-item>
-              <ion-item [routerLink]="['/manufacturers']">
-                <ion-label class="text-ellipsis">
-                  <ion-text color="primary">
-                    Manufacturers
-                  </ion-text>
-                </ion-label>
-                <ion-note slot="end">
-                  {{manufacturers()?.length || 0}}
-                </ion-note>
-              </ion-item>
-              <ion-item [routerLink]="['/models']">
-                <ion-label class="text-ellipsis">
-                  <ion-text color="primary">
-                    Models
-                  </ion-text>
-                </ion-label>
-                <ion-note slot="end">
-                  {{models()?.length || 0}}
-                </ion-note>
-              </ion-item>
               <ion-item [routerLink]="['/rentals']">
                 <ion-label class="text-ellipsis">
                   <ion-text color="primary">
@@ -187,8 +167,8 @@
             </ion-item>
           </ion-col>
         </ion-row>
-        <ion-row>
-          @if(!user()){
+        @if(!user()){
+          <ion-row>
             <ion-col size="12">
               <ion-item color="transparent" lines="none">
                 <ion-label>
@@ -199,61 +179,96 @@
                 </ion-label>
               </ion-item>
             </ion-col>
-          }
-          <ion-col size="12" size-sm="6">
+          </ion-row>
+        }
+        <ion-row>
+          <ion-col>
             <ion-card>
               <ion-card-header>
-                <ion-card-title>
-                  <a [routerLink]="['/equipment']">
-                    Equipment
-                  </a>
+                <ion-card-title color="primary">
+                  Rentals
                 </ion-card-title>
                 <ion-card-subtitle>
-                  {{equipment().length}} item{{equipment().length === 1 ? '' : 's'}}
+                  {{today | date: 'EEEE, MMMM d, y'}}
                 </ion-card-subtitle>
               </ion-card-header>
-            </ion-card>
-          </ion-col>
-          <ion-col size="12" size-sm="6">
-            <ion-card>
-              <ion-card-header>
-                <ion-card-title>
-                  <a [routerLink]="['/contracts']">
-                    Contracts
-                  </a>
-                </ion-card-title>
-                <ion-card-subtitle>
-                  {{contracts().length}} contract{{contracts().length === 1 ? '' : 's'}}
-                </ion-card-subtitle>
-              </ion-card-header>
-            </ion-card>
-          </ion-col>
-          <ion-col size="12" size-sm="6">
-            <ion-card>
-              <ion-card-header>
-                <ion-card-title>
-                  <a [routerLink]="['/rentals']">
-                    Rentals
-                  </a>
-                </ion-card-title>
-                <ion-card-subtitle>
-                  {{rentals().length}} rental{{rentals().length === 1 ? '' : 's'}}
-                </ion-card-subtitle>
-              </ion-card-header>
-            </ion-card>
-          </ion-col>
-          <ion-col size="12" size-sm="6">
-            <ion-card>
-              <ion-card-header>
-                <ion-card-title>
-                  <a [routerLink]="['/invoices']">
-                    Invoices
-                  </a>
-                </ion-card-title>
-                <ion-card-subtitle>
-                  {{invoices().length}} invoice{{invoices().length === 1 ? '' : 's'}}
-                </ion-card-subtitle>
-              </ion-card-header>
+              @for(rental of activeRentals(); track rental.uuid){
+                <ion-card-content>
+                  <ion-list>
+                    <ion-item>
+                      <ion-label>
+                        {{rental?.name}}
+                      </ion-label>
+                      <ion-note class="ion-padding-start" slot="end">
+                        {{rental?.start_date | date: 'MM/dd/yyyy'}} - {{rental?.end_date | date: 'MM/dd/yyyy'}}
+                      </ion-note>
+                    </ion-item>
+                    <ion-item>
+                      <ion-buttons slot="start">
+                        <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
+                          View
+                        </ion-button>
+                      </ion-buttons>
+                      <ion-label>
+                        <h2>
+                          <a [routerLink]="['/contracts', rental?.contract?.uuid]">
+                            {{rental?.contract?.name || 'Unknown Contract'}}
+                          </a>
+                        </h2>
+                        @if(rental?.contract?.primary_address && rental?.contract?.primary_address != ''){
+                          <p>
+                            {{rental?.contract?.primary_address}}
+                          </p>
+                        }
+                        @if(rental?.contract?.secondary_address && rental?.contract?.secondary_address != ''){
+                          <p>
+                            {{rental?.contract?.secondary_address}}
+                          </p>
+                        }
+                        @if(rental?.contract?.tertiary_address && rental?.contract?.tertiary_address != ''){
+                          <p>
+                            {{rental?.contract?.tertiary_address}}
+                          </p>
+                        }
+                        @if(rental?.contract?.city || rental?.contract?.state || rental?.contract?.zip){
+                          <p>
+                            {{rental?.contract?.city}}{{rental?.contract?.city && (rental?.contract?.state || rental?.contract?.zip) ? ', ' : ''}} {{rental?.contract?.state}} {{rental?.contract?.zip}}
+                          </p>
+                        }
+                      </ion-label>
+                      <ion-text class="ion-padding-start">
+                        <p>
+                          {{rental?.rental_equipment?.length || 0}} Item{{rental?.rental_equipment?.length == 1 ? '' : 's'}}
+                        </p>
+                        <p>
+                          {{rental?.invoices?.length || 0}} Invoice{{rental?.invoices?.length == 1 ? '' : 's'}}
+                        </p>
+                      </ion-text>
+                      <ion-buttons slot="end">
+                        <app-ellipsis-vertical-popover>
+                          <ion-item [routerLink]="['/rentals', rental?.uuid]" button>
+                            View
+                          </ion-item>
+                          <ion-item [routerLink]="['/rentals', rental?.uuid, 'edit']" button>
+                            Edit
+                          </ion-item>
+                          <ion-item (click)="deleteRental(rental)" button>
+                            <ion-text color="danger">
+                              Delete
+                            </ion-text>
+                          </ion-item>
+                        </app-ellipsis-vertical-popover>
+                      </ion-buttons>
+                    </ion-item>
+                  </ion-list>
+                </ion-card-content>
+              }
+              <ion-button [routerLink]="['/rentals']" fill="clear">
+                View
+              </ion-button>
+              <ion-button [routerLink]="['/rentals', 'create']" fill="clear" class="ion-float-end">
+                Create
+              </ion-button>
             </ion-card>
           </ion-col>
         </ion-row>
