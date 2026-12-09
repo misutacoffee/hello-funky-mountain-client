@@ -22,16 +22,6 @@
         <ion-card>
           <ion-card-content>
             <ion-list>
-              <ion-item [routerLink]="['/equipment']">
-                <ion-label class="text-ellipsis">
-                  <ion-text>
-                    Equipment
-                  </ion-text>
-                </ion-label>
-                <ion-note slot="end">
-                  {{equipment()?.length || 0}}
-                </ion-note>
-              </ion-item>
               <ion-item [routerLink]="['/contracts']">
                 <ion-label class="text-ellipsis">
                   <ion-text>
@@ -40,6 +30,16 @@
                 </ion-label>
                 <ion-note slot="end">
                   {{contracts()?.length || 0}}
+                </ion-note>
+              </ion-item>
+              <ion-item [routerLink]="['/equipment']">
+                <ion-label class="text-ellipsis">
+                  <ion-text>
+                    Equipment
+                  </ion-text>
+                </ion-label>
+                <ion-note slot="end">
+                  {{equipment()?.length || 0}}
                 </ion-note>
               </ion-item>
               <ion-item [routerLink]="['/invoices']">
@@ -169,44 +169,30 @@
         }
         <ion-row>
           <ion-col>
-            <ion-item color="transparent" lines="none">
-              <ion-label>
-                <ion-title>
-                  <a [routerLink]="['/rentals']">
-                    Rentals
-                  </a>
-                </ion-title>
-              </ion-label>
+            <ion-toolbar color="transparent">
+              <ion-title>
+                <a [routerLink]="['/rentals']">
+                  Rentals
+                </a>
+              </ion-title>
               <ion-buttons slot="end">
-                <ion-button [routerLink]="['/rentals', 'create']">
+                <ion-button [routerLink]="['/rentals', 'create']" color="primary">
                   Create
                 </ion-button>
               </ion-buttons>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col>
-            <ion-card>
-              <ion-card-header>
-                <ion-card-title color="primary">
-                  Active Rentals
-                </ion-card-title>
-                <ion-card-subtitle>
-                  {{today | date: 'EEEE, MMMM d, y'}}
-                </ion-card-subtitle>
-              </ion-card-header>
-              @for(rental of activeRentals(); track rental.uuid){
+            </ion-toolbar>
+            @for(rental of activeRentals(); track rental.uuid){
+              <ion-card [class]="$index != 0 ? 'ion-margin-top' : ''">
+                <ion-card-header>
+                  <ion-card-title>
+                    {{rental?.name}}
+                  </ion-card-title>
+                  <ion-card-subtitle>
+                    {{rental?.start_date | date: 'MM/dd/yyyy'}} - {{rental?.end_date | date: 'MM/dd/yyyy'}}
+                  </ion-card-subtitle>
+                </ion-card-header>
                 <ion-card-content>
                   <ion-list>
-                    <ion-item>
-                      <ion-label>
-                        {{rental?.name}}
-                      </ion-label>
-                      <ion-note class="ion-padding-start" slot="end">
-                        {{rental?.start_date | date: 'MM/dd/yyyy'}} - {{rental?.end_date | date: 'MM/dd/yyyy'}}
-                      </ion-note>
-                    </ion-item>
                     <ion-item>
                       <ion-buttons slot="start">
                         <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
@@ -266,8 +252,8 @@
                     </ion-item>
                   </ion-list>
                 </ion-card-content>
-              }
-            </ion-card>
+              </ion-card>
+            }
           </ion-col>
         </ion-row>
       </ion-col>

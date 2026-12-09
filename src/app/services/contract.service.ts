@@ -11,7 +11,7 @@ export class ContractService {
   private authServ = inject(AuthService);
   user = computed(() => this.authServ.user());
   
-  filterContracts(contracts:Contract[], filterOptions:any){
+  filterContracts(contracts:any[], filterOptions:any){
     return contracts
   }
 
@@ -27,6 +27,7 @@ export class ContractService {
       city: null, 
       state: null, 
       zip: null, 
+      website: null, 
       description: null, 
       note: null, 
       is_active: true, 
@@ -47,6 +48,7 @@ export class ContractService {
       city: new FormControl(contract?.city),
       state: new FormControl(contract?.state),
       zip: new FormControl(contract?.zip),
+      website: new FormControl(contract?.website),
       description: new FormControl(contract?.description),
       note: new FormControl(contract?.note),
       is_active: new FormControl(contract?.is_active, [Validators.required]),

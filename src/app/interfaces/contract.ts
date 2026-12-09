@@ -9,6 +9,7 @@ export interface Contract {
   city: string | null;
   state: string | null;
   zip: string | null;
+  website: string | null;
   description: string | null;
   note: string | null;
   is_active: boolean;

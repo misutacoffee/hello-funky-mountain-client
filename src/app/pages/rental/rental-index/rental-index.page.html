@@ -1,5 +1,5 @@
 <ion-content class="page-content">
-  <ion-grid>
+  <ion-grid fixed>
     <ion-row>
       <ion-col>
         <app-breadcrumbs>
@@ -17,13 +17,13 @@
     </ion-row>
     <ion-row>
       <ion-col size="12" size-md="9" size-xl="6">
-        <ion-item color="transparent" lines="none">
+        <ion-toolbar color="transparent">
           @if(contractUuid){
             <ion-title>
               {{contract()?.name || 'Unknown Contract'}} Rentals
             </ion-title>
             <ion-buttons slot="end">
-              <ion-button [routerLink]="['/contracts', contract()?.uuid, 'rentals', 'create']">
+              <ion-button [routerLink]="['/contracts', contract()?.uuid, 'rentals', 'create']" color="primary">
                 Create
               </ion-button>
             </ion-buttons>
@@ -32,12 +32,12 @@
               Rentals
             </ion-title>
             <ion-buttons slot="end">
-              <ion-button [routerLink]="['/rentals', 'create']">
+              <ion-button [routerLink]="['/rentals', 'create']" color="primary">
                 Create
               </ion-button>
             </ion-buttons>
           }
-        </ion-item>
+        </ion-toolbar>
         <ion-card>
           <ion-card-content>
             <ion-list>
@@ -51,7 +51,7 @@
                 @for(rental of displayRentals(); track rental?.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button color="primary" [routerLink]="['/rentals', rental?.uuid]">
+                      <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
                         View
                       </ion-button>
                     </ion-buttons>
@@ -81,7 +81,7 @@
                         <ion-item [routerLink]="['/rentals', rental?.uuid, 'edit']" button>
                           Edit
                         </ion-item>
-                        <ion-item (click)="delete(rental)" button>
+                        <ion-item (click)="delete(rental)" button> color="primary"
                           <ion-text color="danger">
                             Delete
                           </ion-text>

@@ -1,5 +1,5 @@
 <ion-content class="page-content">
-  <ion-grid>
+  <ion-grid fixed>
     <ion-row>
       <ion-col>
         <app-breadcrumbs>
@@ -22,26 +22,26 @@
     </ion-row>
     <ion-row>
       <ion-col size="12" size-md="9" size-xl="6">
-        <ion-item color="transparent" lines="none">
+        <ion-toolbar color="transparent">
           <ion-title>
             Invoices
           </ion-title>
           <ion-buttons slot="end">
             @if(contractUuid){
-              <ion-button [routerLink]="['/contracts', contractUuid, 'invoices', 'create']">
+              <ion-button [routerLink]="['/contracts', contractUuid, 'invoices', 'create']" color="primary">
                 Create
               </ion-button>
             }@else if(rentalUuid){
-              <ion-button [routerLink]="['/rentals', rentalUuid, 'invoices', 'create']">
+              <ion-button [routerLink]="['/rentals', rentalUuid, 'invoices', 'create']" color="primary">
                 Create
               </ion-button>
             }@else{
-              <ion-button [routerLink]="['/invoices', 'create']">
+              <ion-button [routerLink]="['/invoices', 'create']" color="primary">
                 Create
               </ion-button>
             }
           </ion-buttons>
-        </ion-item>
+        </ion-toolbar>
         <ion-card>
           <ion-card-content>
             <ion-list>

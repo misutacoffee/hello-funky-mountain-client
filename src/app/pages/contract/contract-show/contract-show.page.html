@@ -10,128 +10,79 @@
       </ion-col>
     </ion-row>
     <ion-row>
-      <ion-col size="12" size-md="9" size-xl="6">
-        <ion-item color="transparent" lines="none">
-          <ion-label>
-            <ion-title>
-              {{contract()?.name ?? 'Unknown Contract'}}
-            </ion-title>
-          </ion-label>
-          <ion-buttons slot="end">
-            <ion-button [routerLink]="['/contracts', contract()?.uuid, 'edit']">
-              Edit
-            </ion-button>
-            <app-caret-down-popover>
-              <ion-item [routerLink]="['/contracts', contract()?.uuid, 'edit']" button>
-                Edit
-              </ion-item>
-              <ion-item (click)="delete(contract())" button>
-                <ion-text color="danger">
-                  Delete
-                </ion-text>
-              </ion-item>
-            </app-caret-down-popover>
-          </ion-buttons>
-        </ion-item>
+      <ion-col size="12">
         <ion-card>
+          <ion-card-header>
+            <ion-card-title color="primary">
+              {{contract()?.display_name ?? contract()?.name ?? 'Unknown Contract'}}
+              <ion-buttons class="ion-float-end">
+                <ion-button [routerLink]="['/contracts', contract()?.uuid, 'edit']">
+                  Edit
+                </ion-button>
+                <app-caret-down-popover>
+                  <ion-item [routerLink]="['/contracts', contract()?.uuid, 'edit']" button>
+                    Edit
+                  </ion-item>
+                  <ion-item (click)="delete(contract())" button>
+                    <ion-text color="danger">
+                      Delete
+                    </ion-text>
+                  </ion-item>
+                </app-caret-down-popover>
+              </ion-buttons>
+            </ion-card-title>
+            <ion-card-subtitle>
+              {{contract()?.website}}
+            </ion-card-subtitle>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12" size-md="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              {{contract()?.display_name ?? contract()?.name ?? 'Unknown Contract'}}
+            </ion-card-title>
+          </ion-card-header>
           <ion-card-content>
-            <ion-list>
-              <ion-item>
-                <ion-label>
-                  Name
-                </ion-label>
-                <ion-text>
-                  {{contract()?.name || 'Unknown Contract'}}
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Display Name
-                </ion-label>
-                <ion-text>
-                  {{contract()?.display_name || contract()?.name || 'Unknown Contract'}}
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Phone
-                </ion-label>
-                <ion-text>
-                  {{contract()?.phone || 'N/A'}}
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Email
-                </ion-label>
-                <ion-text>
-                  {{contract()?.email || 'Unknown Email'}}
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Address
-                </ion-label>
-                <ion-text>
-                  <p>
-                    {{contract()?.primary_address || 'N/A'}}
-                    @if(contract()?.secondary_address){
-                      <br>
-                      {{contract()?.secondary_address}}
-                    }
-                    @if(contract()?.tertiary_address){
-                      <br>
-                      {{contract()?.tertiary_address}}
-                    }
-                    @if(contract()?.city || contract()?.state || contract()?.zip){
-                      <br>
-                      {{contract()?.city}}{{contract()?.city && contract()?.state ? ', ' : ''}}{{contract()?.state}} {{contract()?.zip}}
-                    }
-                  </p>
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Description
-                </ion-label>
-                <ion-text>
-                  {{contract()?.description || 'N/A'}}
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Note
-                </ion-label>
-                <ion-text>
-                  {{contract()?.note || 'N/A'}}
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Is Active
-                </ion-label>
-                <ion-text>
-                  {{contract()?.is_active ? 'True' : 'False'}}
-                </ion-text>
-              </ion-item>
-            </ion-list>
+            {{contract()?.primary_address || 'N/A'}}
+            @if(contract()?.secondary_address){
+              <br>
+              {{contract()?.secondary_address}}
+            }
+            @if(contract()?.tertiary_address){
+              <br>
+              {{contract()?.tertiary_address}}
+            }
+            @if(contract()?.city || contract()?.state || contract()?.zip){
+              <br>
+              {{contract()?.city}}{{contract()?.city && contract()?.state ? ', ' : ''}}{{contract()?.state}} {{contract()?.zip}}
+            }
+          </ion-card-content>
+          <ion-card-content>
+            {{contract()?.phone}}
+          </ion-card-content>
+          <ion-card-content>
+            {{contract()?.email}}
           </ion-card-content>
         </ion-card>
+      </ion-col>
+      <ion-col size="12" size-md="8">
         <!-- RENTALS -->
-        <ion-item color="transparent" lines="none">
-          <ion-label>
-            <ion-title>
-              <a [routerLink]="['/contracts', contract()?.uuid, 'rentals']">
-                Rentals
-              </a>
-            </ion-title>
-          </ion-label>
+         <ion-toolbar color="transparent">
+          <ion-title>
+            <a [routerLink]="['/contracts', contract()?.uuid, 'rentals']">
+              Rentals
+            </a>
+          </ion-title>
           <ion-buttons slot="end">
-            <ion-button [routerLink]="['/contracts', contract()?.uuid, 'rentals', 'create']">
+            <ion-button [routerLink]="['/contracts', contract()?.uuid, 'rentals', 'create']" color="primary">
               Create
             </ion-button>
           </ion-buttons>
-        </ion-item>
+        </ion-toolbar>
         <ion-card>
           <ion-card-content>
             <ion-list>
@@ -145,12 +96,12 @@
                 @for(rental of rentals(); track rental.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/rentals', rental?.uuid]">
+                      <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
                         View
                       </ion-button>
                     </ion-buttons>
                     <ion-label>
-                      {{rental?.name || (rental?.id ? `Rental ID#${rental?.id}` : 'Unlinked Rental')}}
+                      {{rental?.name || (rental?.id ? `Rental ID #${rental?.id}` : 'Unlinked Rental')}}
                     </ion-label>
                     <ion-buttons slot="end">
                       <app-ellipsis-vertical-popover>
@@ -174,20 +125,18 @@
           </ion-card-content>
         </ion-card>
         <!-- INVOICES -->
-        <ion-item color="transparent" lines="none">
-          <ion-label>
-            <ion-title>
-              <a [routerLink]="['/contracts', contract()?.uuid, 'invoices']">
-                Invoices
-              </a>
-            </ion-title>
-          </ion-label>
-          <ion-buttons>
-            <ion-button [routerLink]="['/contracts', contract()?.uuid, 'invoices', 'create']">
+         <ion-toolbar class="ion-margin-top" color="transparent">
+          <ion-title>
+            <a [routerLink]="['/contracts', contract()?.uuid, 'invoices']">
+              Invoices
+            </a>
+          </ion-title>
+          <ion-buttons slot="end">
+            <ion-button [routerLink]="['/contracts', contract()?.uuid, 'invoices', 'create']" color="primary">
               Create
             </ion-button>
           </ion-buttons>
-        </ion-item>
+        </ion-toolbar>
         <ion-card>
           <ion-card-content>
             <ion-list>
@@ -201,16 +150,16 @@
                 @for(invoice of invoices(); track invoice.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button color="primary" [routerLink]="['/invoices', invoice?.uuid]">
+                      <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
                         View
                       </ion-button>
-                      <ion-button (click)="downloadPdf(invoice.uuid)">
+                      <ion-button (click)="downloadPdf(invoice.uuid)" color="primary">
                         <ion-icon name="download-outline"></ion-icon>
                       </ion-button>
                     </ion-buttons>
                     <ion-label>
                       <h2>
-                        {{invoice?.id ? `Invoice ID#${invoice?.id}` : 'Unlinked Invoice'}}
+                        {{invoice?.id ? `Invoice ID #${invoice?.id}` : 'Unlinked Invoice'}}
                       </h2>
                       @if(invoice?.rental){
                         <p>

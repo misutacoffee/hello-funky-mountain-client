@@ -9,7 +9,7 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline } from 'ionicons/icons';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HomeService } from '../../services/home.service';
 import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
@@ -37,6 +37,7 @@ export class HomePage implements OnInit {
   private rentalServ = inject(RentalService);
   private alert = inject(AlertService);
   private toast = inject(ToastService);
+  private router = inject(Router);
   appName = environment.appName;
   data = signal<any>(null);
   contracts = computed(() => this.data()?.contracts || []);
@@ -87,6 +88,7 @@ export class HomePage implements OnInit {
     const results:any = await this.guestServ.enterDemoMode();
     if(results?.success){
       this.toast.present(results?.message || "Successfully entered demo mode.");
+      this.router.navigateByUrl('/');
     }else{
       this.toast.present(results?.message || "An error has occurred.");
     }

@@ -1,5 +1,5 @@
 <ion-content class="page-content">
-  <ion-grid>
+  <ion-grid fixed>
     <ion-row>
       <ion-col>
         <app-breadcrumbs>
@@ -33,7 +33,7 @@
                 @for(contract of displayContracts(); track contract?.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/contracts', contract?.uuid]">
+                      <ion-button [routerLink]="['/contracts', contract?.uuid]" color="primary">
                         View
                       </ion-button>
                     </ion-buttons>
@@ -41,12 +41,35 @@
                       <h2>
                         {{contract?.name ?? 'Unknown Contract'}}
                       </h2>
+                      <p>
+                        {{contract?.primary_address}}
+                      </p>
+                      @if(contract?.secondary_address && contract?.secondary_address != ''){
+                        <p>
+                          {{contract?.secondary_address}}
+                        </p>
+                      }
+                      <p>
+                        {{contract?.city}}, {{contract?.state}} {{contract?.zip}}
+                      </p>
                       @if(contract?.description && contract?.description != ''){
                         <p>
                           {{contract?.description}}
                         </p>
                       }
                     </ion-label>
+                    <ion-text>
+                      <p>
+                        <a [routerLink]="['/contracts', contract?.uuid, 'invoices']">
+                          {{contract?.invoices_count}} Invoice{{contract?.invoices_count == 1 ? '' : 's'}}
+                        </a>
+                      </p>
+                      <p>
+                        <a [routerLink]="['/contracts', contract?.uuid, 'rentals']">
+                          {{contract?.rentals_count}} Rental{{contract?.rentals_count == 1 ? '' : 's'}}
+                        </a>
+                      </p>
+                    </ion-text>
                     <ion-buttons slot="end">
                       <app-ellipsis-vertical-popover>
                         <ion-item [routerLink]="['/contracts', contract?.uuid]" button>

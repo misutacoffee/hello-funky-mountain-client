@@ -1,5 +1,5 @@
 <ion-content class="page-content">
-  <ion-grid>
+  <ion-grid fixed>
     <ion-row>
       <ion-col>
         <app-breadcrumbs>
@@ -17,7 +17,7 @@
     </ion-row>
     <ion-row>
       <ion-col size="12" size-md="9" size-xl="6">
-        <ion-item color="transparent" lines="none">
+        <ion-toolbar color="transparent">
           <ion-label>
             @if(manufacturerUuid){
               <ion-title>
@@ -30,11 +30,11 @@
             }
           </ion-label>
           <ion-buttons slot="end">
-            <ion-button [routerLink]="['/models', 'create']">
+            <ion-button [routerLink]="['/models', 'create']" color="primary">
               Create 
             </ion-button>
           </ion-buttons>
-        </ion-item>
+        </ion-toolbar>
         <ion-card>
           <ion-card-content>
             <ion-list>
@@ -42,7 +42,7 @@
                 @for(model of displayModels(); track model.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]">
+                      <ion-button [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]" color="primary">
                         View
                       </ion-button>
                     </ion-buttons>

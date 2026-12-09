@@ -1,5 +1,5 @@
 <ion-content class="page-content">
-  <ion-grid>
+  <ion-grid fixed>
     <ion-row>
       <ion-col>
         <app-breadcrumbs>
@@ -39,7 +39,7 @@
                   <ion-input label="Phone" type="phone" formControlName="phone"></ion-input>
                 </ion-item>
                 <ion-item>
-                  <ion-input label="email" type="email" formControlName="email"></ion-input>
+                  <ion-input label="Email" type="email" formControlName="email"></ion-input>
                 </ion-item>
                 <ion-item>
                   <ion-input label="Primary Address" formControlName="primary_address"></ion-input>
@@ -60,6 +60,9 @@
                   <ion-input label="Zip" formControlName="zip"></ion-input>
                 </ion-item>
                 <ion-item>
+                  <ion-input label="Website" formControlName="website"></ion-input>
+                </ion-item>
+                <ion-item>
                   <ion-textarea label="Description" formControlName="description" autoGrow></ion-textarea>
                 </ion-item>
                 <ion-item>
@@ -73,7 +76,7 @@
           </ion-card>
           <ion-item color="transparent" lines="none">
             <ion-buttons>
-              <ion-button type="submit" [disabled]="form()?.invalid" fill="solid">
+              <ion-button type="submit" [disabled]="form()?.invalid" color="primary">
                 {{uuid ? 'Update' : 'Create'}}
               </ion-button>
               <ion-button (click)="cancel()">
