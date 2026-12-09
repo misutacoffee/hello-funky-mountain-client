@@ -58,4 +58,8 @@ export class InvoiceShowPage implements OnInit {
     }
   }
 
+  async downloadPdf(invoice:any){
+    const results = await this.invoiceServ.download(invoice?.uuid);
+  }
+
 }

@@ -19,9 +19,9 @@ export class InvoiceService {
       title: values?.title || null, 
       purchase_order_number: values?.purchase_order_number || null, 
       invoice_date: values?.invoice_date ||  null, 
-      sub_total: values?.sub_total ||  null, 
-      tax: values?.tax ||  null, 
-      total: values?.total ||  null, 
+      sub_total: values?.sub_total ||  '$0.00', 
+      tax: values?.tax ||  '$0.00', 
+      total: values?.total ||  '$0.00', 
       due_date: values?.due_date || null, 
       paid_date: values?.paid_date || null, 
       rental_uuid: values?.rental_uuid || null, 
@@ -119,8 +119,8 @@ download(uuid: string) {
         resolve(true);
       },
       error: (error) => {
-        console.error('Error downloading invoice PDF:', error);
-        reject(false);
+        resolve(false);
+        reject(error);
       }
     });
   });

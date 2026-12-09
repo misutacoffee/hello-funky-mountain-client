@@ -14,10 +14,13 @@
         <ion-item color="transparent" lines="none">
           <ion-label>
             <ion-title>
-              {{invoice()?.id ? `Invoice ID#${invoice()?.id}` : 'Unlinked Invoice'}}
+              {{invoice()?.id ? `Invoice ID #${invoice()?.id}` : 'Unlinked Invoice'}}
             </ion-title>
           </ion-label>
           <ion-buttons slot="end">
+            <ion-button (click)="downloadPdf(invoice())" color="primary">
+              Download
+            </ion-button>
             <ion-button [routerLink]="['/invoices', invoice()?.uuid, 'edit']">
               Edit
             </ion-button>
@@ -70,7 +73,7 @@
                   Sub-Total
                 </ion-label>
                 <ion-text>
-                  {{invoice()?.sub_total || 'N/A'}}
+                  {{invoice()?.sub_total | currency: 'USD'}}
                 </ion-text>
               </ion-item>
               <ion-item>
@@ -78,7 +81,7 @@
                   Tax
                 </ion-label>
                 <ion-text>
-                  {{invoice()?.tax || 'N/A'}}
+                  {{(invoice()?.tax | currency: 'USD') || 'N/A'}}
                 </ion-text>
               </ion-item>
               <ion-item>
@@ -86,7 +89,7 @@
                   Total
                 </ion-label>
                 <ion-text>
-                  {{invoice()?.total || 'N/A'}}
+                  {{(invoice()?.total | currency: 'USD') || 'N/A'}}
                 </ion-text>
               </ion-item>
               <ion-item>
@@ -94,7 +97,7 @@
                   Due Date
                 </ion-label>
                 <ion-text>
-                  {{invoice()?.due_date || 'N/A'}}
+                  {{(invoice()?.due_date | date: 'MM/dd/yyyy') || 'N/A'}}
                 </ion-text>
               </ion-item>
               <ion-item>
@@ -102,7 +105,7 @@
                   Paid Date
                 </ion-label>
                 <ion-text>
-                  {{invoice()?.paid_date || 'N/A'}}
+                  {{(invoice()?.paid_date | date: 'MM/dd/yyyy') || 'N/A'}}
                 </ion-text>
               </ion-item>
             </ion-list>
@@ -121,7 +124,7 @@
               <ion-list>
                 <ion-item>
                   <ion-buttons slot="start">
-                    <ion-button [routerLink]="['/contracts', contract()?.uuid]">
+                    <ion-button color="primary" [routerLink]="['/contracts', contract()?.uuid]">
                       View
                     </ion-button>
                   </ion-buttons>
@@ -156,7 +159,7 @@
               <ion-list>
                 <ion-item>
                   <ion-buttons slot="start">
-                    <ion-button [routerLink]="['/rentals', rental()?.uuid]">
+                    <ion-button color="primary" [routerLink]="['/rentals', rental()?.uuid]">
                       View
                     </ion-button>
                   </ion-buttons>

@@ -9,6 +9,8 @@ import { InvoiceService } from '../../../services/invoice.service';
 import { NavService } from '../../../services/nav.service';
 import { addIcons } from 'ionicons';
 import { addOutline, closeOutline } from 'ionicons/icons';
+import { MaskitoService } from '../../../services/maskito.service';
+import { MaskitoDirective } from '@maskito/angular';
 
 @Component({
   selector: 'app-invoice-create-edit',
@@ -19,6 +21,7 @@ import { addOutline, closeOutline } from 'ionicons/icons';
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonItem, IonTitle, 
     IonCard, IonCardContent, IonList, IonButtons, IonButton, IonIcon, IonLabel, IonNote, IonText, 
     IonInput, IonCheckbox, IonTextarea, IonSelect, IonSelectOption, IonBreadcrumb, 
+    MaskitoDirective, 
   ]
 })
 export class InvoiceCreateEditPage implements OnInit {
@@ -27,6 +30,8 @@ export class InvoiceCreateEditPage implements OnInit {
   private invoiceServ = inject(InvoiceService);
   private toast = inject(ToastService);
   private navServ = inject(NavService);
+  private maskitoServ = inject(MaskitoService);
+  currencyMask = this.maskitoServ.currencyMaskOptions;
 
   uuid:any;
   contractUuid:any;
@@ -112,7 +117,12 @@ export class InvoiceCreateEditPage implements OnInit {
 
   async onSubmit(){
     if(this.form()?.valid){
-      const invoice = this.form()?.value;
+      const invoice = {
+        ...this.form()?.value, 
+        sub_total: this.maskitoServ.currencyToNumber(this.form()?.get('sub_total')?.value), 
+        tax: this.maskitoServ.currencyToNumber(this.form()?.get('tax')?.value), 
+        total: this.maskitoServ.currencyToNumber(this.form()?.get('total')?.value), 
+      };
       const results:any = this.uuid ? await this.invoiceServ.update(invoice) : await this.invoiceServ.store(invoice);
       if(results?.success){
         this.toast.present(results?.message ?? `Invoice successfully ${this.uuid ? 'updated' : 'stored'} to the database.`);
