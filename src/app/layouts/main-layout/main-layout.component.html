@@ -18,17 +18,17 @@
         @if(user()){
           <app-nav-profile-popover [user]="user()">
             <ion-item [routerLink]="['profile']" button>
-              <ion-text color="primary">
+              <ion-text>
                 Profile
               </ion-text>
             </ion-item>
             <ion-item [routerLink]="['settings']" button>
-              <ion-text color="primary">
+              <ion-text>
                 Settings
               </ion-text>
             </ion-item>
             <ion-item [id]="logoutAlertTrigger" button>
-              <ion-text color="primary">
+              <ion-text>
                 Logout
               </ion-text>
             </ion-item>
@@ -36,7 +36,7 @@
           </app-nav-profile-popover>
         }@else{
           <ion-button [routerLink]="['/login']">
-            <ion-text color="primary">
+            <ion-text>
               Login
             </ion-text>
           </ion-button>
@@ -75,6 +75,9 @@
           </ion-item>
           <ion-item [routerLink]="'/settings'" routerDirection="root">
             <ion-label>Settings</ion-label>
+          </ion-item>
+          <ion-item [routerLink]="'/welcome'" routerDirection="root">
+            <ion-label>Welcome</ion-label>
           </ion-item>
         </ion-list>
       </ion-menu-toggle>
