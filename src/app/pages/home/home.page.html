@@ -175,84 +175,94 @@
                   Rentals
                 </a>
               </ion-title>
-              <ion-buttons slot="end">
-                <ion-button [routerLink]="['/rentals', 'create']" color="primary">
-                  Create
-                </ion-button>
-              </ion-buttons>
+              @if(user()){
+                <ion-buttons slot="end">
+                  <ion-button [routerLink]="['/rentals', 'create']" color="primary">
+                    Create
+                  </ion-button>
+                </ion-buttons>
+              }
             </ion-toolbar>
-            @for(rental of activeRentals(); track rental.uuid){
-              <ion-card [class]="$index != 0 ? 'ion-margin-top' : ''">
-                <ion-card-header>
-                  <ion-card-title>
-                    {{rental?.name}}
-                  </ion-card-title>
-                  <ion-card-subtitle>
-                    {{rental?.start_date | date: 'MM/dd/yyyy'}} - {{rental?.end_date | date: 'MM/dd/yyyy'}}
-                  </ion-card-subtitle>
-                </ion-card-header>
+            @if(!activeRentals() || activeRentals()?.length == 0){
+              <ion-card>
                 <ion-card-content>
-                  <ion-list>
-                    <ion-item>
-                      <ion-buttons slot="start">
-                        <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
-                          View
-                        </ion-button>
-                      </ion-buttons>
-                      <ion-label>
-                        <h2>
-                          <a [routerLink]="['/contracts', rental?.contract?.uuid]">
-                            {{rental?.contract?.name || 'Unknown Contract'}}
-                          </a>
-                        </h2>
-                        @if(rental?.contract?.primary_address && rental?.contract?.primary_address != ''){
-                          <p>
-                            {{rental?.contract?.primary_address}}
-                          </p>
-                        }
-                        @if(rental?.contract?.secondary_address && rental?.contract?.secondary_address != ''){
-                          <p>
-                            {{rental?.contract?.secondary_address}}
-                          </p>
-                        }
-                        @if(rental?.contract?.tertiary_address && rental?.contract?.tertiary_address != ''){
-                          <p>
-                            {{rental?.contract?.tertiary_address}}
-                          </p>
-                        }
-                        @if(rental?.contract?.city || rental?.contract?.state || rental?.contract?.zip){
-                          <p>
-                            {{rental?.contract?.city}}{{rental?.contract?.city && (rental?.contract?.state || rental?.contract?.zip) ? ', ' : ''}} {{rental?.contract?.state}} {{rental?.contract?.zip}}
-                          </p>
-                        }
-                      </ion-label>
-                      <ion-text class="ion-padding-start">
-                        <p>
-                          {{rental?.rental_equipment?.length || 0}} Item{{rental?.rental_equipment?.length == 1 ? '' : 's'}}
-                        </p>
-                        <p>
-                          {{rental?.invoices?.length || 0}} Invoice{{rental?.invoices?.length == 1 ? '' : 's'}}
-                        </p>
-                      </ion-text>
-                      <ion-buttons slot="end">
-                        <app-ellipsis-vertical-popover>
-                          <ion-item [routerLink]="['/rentals', rental?.uuid]" button>
-                            View
-                          </ion-item>
-                          <ion-item [routerLink]="['/rentals', rental?.uuid, 'edit']" button>
-                            Edit
-                          </ion-item>
-                          <ion-item (click)="deleteRental(rental)" button>
-                            <ion-text color="danger">
-                              Delete
-                            </ion-text>
-                          </ion-item>
-                        </app-ellipsis-vertical-popover>
-                      </ion-buttons>
-                    </ion-item>
-                  </ion-list>
+                  No Rentals Available
                 </ion-card-content>
               </ion-card>
+            }@else{
+              @for(rental of activeRentals(); track rental.uuid){
+                <ion-card [class]="$index != 0 ? 'ion-margin-top' : ''">
+                  <ion-card-header>
+                    <ion-card-title>
+                      {{rental?.name}}
+                    </ion-card-title>
+                    <ion-card-subtitle>
+                      {{rental?.start_date | date: 'MM/dd/yyyy'}} - {{rental?.end_date | date: 'MM/dd/yyyy'}}
+                    </ion-card-subtitle>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <ion-list>
+                      <ion-item>
+                        <ion-buttons slot="start">
+                          <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
+                            View
+                          </ion-button>
+                        </ion-buttons>
+                        <ion-label>
+                          <h2>
+                            <a [routerLink]="['/contracts', rental?.contract?.uuid]">
+                              {{rental?.contract?.name || 'Unknown Contract'}}
+                            </a>
+                          </h2>
+                          @if(rental?.contract?.primary_address && rental?.contract?.primary_address != ''){
+                            <p>
+                              {{rental?.contract?.primary_address}}
+                            </p>
+                          }
+                          @if(rental?.contract?.secondary_address && rental?.contract?.secondary_address != ''){
+                            <p>
+                              {{rental?.contract?.secondary_address}}
+                            </p>
+                          }
+                          @if(rental?.contract?.tertiary_address && rental?.contract?.tertiary_address != ''){
+                            <p>
+                              {{rental?.contract?.tertiary_address}}
+                            </p>
+                          }
+                          @if(rental?.contract?.city || rental?.contract?.state || rental?.contract?.zip){
+                            <p>
+                              {{rental?.contract?.city}}{{rental?.contract?.city && (rental?.contract?.state || rental?.contract?.zip) ? ', ' : ''}} {{rental?.contract?.state}} {{rental?.contract?.zip}}
+                            </p>
+                          }
+                        </ion-label>
+                        <ion-text class="ion-padding-start">
+                          <p>
+                            {{rental?.rental_equipment?.length || 0}} Item{{rental?.rental_equipment?.length == 1 ? '' : 's'}}
+                          </p>
+                          <p>
+                            {{rental?.invoices?.length || 0}} Invoice{{rental?.invoices?.length == 1 ? '' : 's'}}
+                          </p>
+                        </ion-text>
+                        <ion-buttons slot="end">
+                          <app-ellipsis-vertical-popover>
+                            <ion-item [routerLink]="['/rentals', rental?.uuid]" button>
+                              View
+                            </ion-item>
+                            <ion-item [routerLink]="['/rentals', rental?.uuid, 'edit']" button>
+                              Edit
+                            </ion-item>
+                            <ion-item (click)="deleteRental(rental)" button>
+                              <ion-text color="danger">
+                                Delete
+                              </ion-text>
+                            </ion-item>
+                          </app-ellipsis-vertical-popover>
+                        </ion-buttons>
+                      </ion-item>
+                    </ion-list>
+                  </ion-card-content>
+                </ion-card>
+              }
             }
           </ion-col>
         </ion-row>

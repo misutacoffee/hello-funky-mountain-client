@@ -88,7 +88,8 @@ export class HomePage implements OnInit {
     const results:any = await this.guestServ.enterDemoMode();
     if(results?.success){
       this.toast.present(results?.message || "Successfully entered demo mode.");
-      this.router.navigateByUrl('/');
+      const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
+      this.data.set(data);
     }else{
       this.toast.present(results?.message || "An error has occurred.");
     }

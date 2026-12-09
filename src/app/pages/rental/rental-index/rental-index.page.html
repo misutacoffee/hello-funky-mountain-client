@@ -22,20 +22,24 @@
             <ion-title>
               {{contract()?.name || 'Unknown Contract'}} Rentals
             </ion-title>
-            <ion-buttons slot="end">
-              <ion-button [routerLink]="['/contracts', contract()?.uuid, 'rentals', 'create']" color="primary">
-                Create
-              </ion-button>
-            </ion-buttons>
+            @if(user()){
+              <ion-buttons slot="end">
+                <ion-button [routerLink]="['/contracts', contract()?.uuid, 'rentals', 'create']" color="primary">
+                  Create
+                </ion-button>
+              </ion-buttons>
+            }
           }@else{
             <ion-title>
               Rentals
             </ion-title>
-            <ion-buttons slot="end">
-              <ion-button [routerLink]="['/rentals', 'create']" color="primary">
-                Create
-              </ion-button>
-            </ion-buttons>
+            @if(user()){
+              <ion-buttons slot="end">
+                <ion-button [routerLink]="['/rentals', 'create']" color="primary">
+                  Create
+                </ion-button>
+              </ion-buttons>
+            }
           }
         </ion-toolbar>
         <ion-card>
