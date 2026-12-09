@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { v4 as uuid } from 'uuid';
 import { ApiService } from './api.service';
 import { AuthService } from './auth.service';
+import { Equipment } from '../interfaces/equipment';
 
 @Service()
 export class EquipmentService {
@@ -10,19 +11,19 @@ export class EquipmentService {
   private authServ = inject(AuthService);
   user = computed(() => this.authServ.user());
 
-  selectEquipment(equipment:any, array:any){
-    equipment?.forEach((equipment:any) => {
+  selectEquipment(equipment:any[], array:any){
+    equipment?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name))?.forEach((equipment:any) => {
       const selected:any = array?.find((item:any) => item?.equipment_uuid === equipment?.uuid);
       if(selected){
         equipment.isSelected = true;
       }else{
         equipment.isSelected = false;
       }
-    })?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name));
+    });
     return equipment
   }
 
-  filterEquipment(equipment:any, filterOptions:any){
+  filterEquipment(equipment:Equipment[], filterOptions:any){
     let filtered:any = equipment;
     if(filterOptions?.activeOnly){
       filtered = filtered?.filter((equipment:any) => equipment?.is_active);
@@ -30,37 +31,37 @@ export class EquipmentService {
     return filtered
   }
 
-  createNew(){
+  createNew(): Equipment{
     return {
-      name: '',
-      serial_number: '',
-      type: '',
-      description: '',
-      note: '',
-      rental_rate: '',
-      rental_unit: '',
-      status: '', 
-      is_active: '',
-      user_uuid: this.user()?.uuid ?? '',
-      manufacturer_model_uuid: '',
+      name: null,
+      serial_number: null,
+      type: null,
+      description: null,
+      note: null,
+      rental_rate: null,
+      rental_unit: null,
+      status: null, 
+      is_active: true,
+      user_uuid: this.user()?.uuid ?? null,
+      manufacturer_model_uuid: null,
       uuid: uuid(), 
     }
   }
 
-  buildForm(equipment:any = null){
+  buildForm(equipment:Equipment){
     return new FormGroup({
-      name: new FormControl(equipment?.name || '', [Validators.required]),
-      serial_number: new FormControl(equipment?.serial_number || ''),
-      type: new FormControl(equipment?.type || ''),
-      description: new FormControl(equipment?.description || ''),
-      note: new FormControl(equipment?.note || ''),
-      rental_rate: new FormControl(equipment?.rental_rate || ''),
-      rental_unit: new FormControl(equipment?.rental_unit || ''),
-      status: new FormControl(equipment?.status || ''),
+      name: new FormControl(equipment?.name, [Validators.required]),
+      serial_number: new FormControl(equipment?.serial_number),
+      type: new FormControl(equipment?.type),
+      description: new FormControl(equipment?.description),
+      note: new FormControl(equipment?.note),
+      rental_rate: new FormControl(equipment?.rental_rate),
+      rental_unit: new FormControl(equipment?.rental_unit),
+      status: new FormControl(equipment?.status),
       is_active: new FormControl(equipment?.is_active || true, [Validators.required]),
-      user_uuid: new FormControl(equipment?.user_uuid || '', [Validators.required]),
-      manufacturer_model_uuid: new FormControl(equipment?.manufacturer_model_uuid || '', [Validators.required]),
-      uuid: new FormControl(equipment?.uuid || '', [Validators.required]),
+      user_uuid: new FormControl(equipment?.user_uuid, [Validators.required]),
+      manufacturer_model_uuid: new FormControl(equipment?.manufacturer_model_uuid, [Validators.required]),
+      uuid: new FormControl(equipment?.uuid, [Validators.required]),
     }); 
   }
 

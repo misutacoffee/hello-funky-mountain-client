@@ -3,6 +3,7 @@ import { ApiService } from './api.service';
 import { AuthService } from './auth.service';
 import { v4 as uuid } from 'uuid';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Contract } from '../interfaces/contract';
 
 @Service()
 export class ContractService {
@@ -10,11 +11,11 @@ export class ContractService {
   private authServ = inject(AuthService);
   user = computed(() => this.authServ.user());
   
-  filterContracts(contracts:any, filterOptions:any){
+  filterContracts(contracts:Contract[], filterOptions:any){
     return contracts
   }
 
-  createNew(){
+  createNew():Contract{
     return {
       name: null, 
       display_name: null, 
@@ -34,7 +35,7 @@ export class ContractService {
     }
   }
 
-  buildForm(contract:any){
+  buildForm(contract:Contract){
     return new FormGroup({
       name: new FormControl(contract?.name, [Validators.required]),
       display_name: new FormControl(contract?.display_name),
