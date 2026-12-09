@@ -183,10 +183,28 @@
         }
         <ion-row>
           <ion-col>
+            <ion-item color="transparent" lines="none">
+              <ion-label>
+                <ion-title>
+                  <a [routerLink]="['/rentals']">
+                    Rentals
+                  </a>
+                </ion-title>
+              </ion-label>
+              <ion-buttons slot="end">
+                <ion-button [routerLink]="['/rentals', 'create']">
+                  Create
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
             <ion-card>
               <ion-card-header>
                 <ion-card-title color="primary">
-                  Rentals
+                  Active Rentals
                 </ion-card-title>
                 <ion-card-subtitle>
                   {{today | date: 'EEEE, MMMM d, y'}}
@@ -263,12 +281,6 @@
                   </ion-list>
                 </ion-card-content>
               }
-              <ion-button [routerLink]="['/rentals']" fill="clear">
-                View
-              </ion-button>
-              <ion-button [routerLink]="['/rentals', 'create']" fill="clear" class="ion-float-end">
-                Create
-              </ion-button>
             </ion-card>
           </ion-col>
         </ion-row>
