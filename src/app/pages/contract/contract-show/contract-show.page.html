@@ -201,8 +201,11 @@
                 @for(invoice of invoices(); track invoice.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/invoices', invoice?.uuid]">
+                      <ion-button color="primary" [routerLink]="['/invoices', invoice?.uuid]">
                         View
+                      </ion-button>
+                      <ion-button (click)="downloadPdf(invoice.uuid)">
+                        <ion-icon name="download-outline"></ion-icon>
                       </ion-button>
                     </ion-buttons>
                     <ion-label>
@@ -222,7 +225,7 @@
                         PAID
                       </ion-text>
                     }@else{
-                      <ion-text color="danger" class="ion-padding-start">
+                      <ion-text color="secondary" class="ion-padding-start">
                         UNPAID
                       </ion-text>
                     }

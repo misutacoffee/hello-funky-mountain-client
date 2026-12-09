@@ -14,7 +14,7 @@
         <ion-item color="transparent" lines="none">
           <ion-label>
             <ion-title>
-              {{rental()?.name || (rental()?.id ? `Rental ID#${rental()?.id}` : 'Unlinked Rental')}}
+              {{rental()?.name || (rental()?.id ? `Rental ID #${rental()?.id}` : 'Unlinked Rental')}}
             </ion-title>
           </ion-label>
           <ion-buttons slot="end">
@@ -39,7 +39,7 @@
               {{rental()?.start_date | date: 'MM/dd/yyyy'}} - {{rental()?.end_date | date: 'MM/dd/yyyy'}}
             </ion-card-subtitle>
             <ion-card-title>
-              {{rental()?.name || (rental()?.id ? `Rental ID#${rental()?.id}` : 'Unlinked Rental')}}
+              {{rental()?.name || (rental()?.id ? `Rental ID #${rental()?.id}` : 'Unlinked Rental')}}
             </ion-card-title>
             <ion-card-subtitle>
               <a [routerLink]="['/contracts', contract()?.uuid]">
@@ -61,7 +61,7 @@
                   Start Date
                 </ion-label>
                 <ion-text>
-                  {{rental()?.start_date || 'N/A'}}
+                  {{(rental()?.start_date | date: 'MM/dd/yyyy') || 'N/A'}}
                 </ion-text>
               </ion-item>
               <ion-item>
@@ -69,7 +69,7 @@
                   End Date
                 </ion-label>
                 <ion-text>
-                  {{rental()?.end_date || 'N/A'}}
+                  {{(rental()?.end_date | date: 'MM/dd/yyyy') || 'N/A'}}
                 </ion-text>
               </ion-item>
               <ion-item>
@@ -77,7 +77,7 @@
                   Return Date
                 </ion-label>
                 <ion-text>
-                  {{rental()?.return_date || 'N/A'}}
+                  {{(rental()?.return_date | date: 'MM/dd/yyyy') || 'N/A'}}
                 </ion-text>
               </ion-item>
               <ion-item>

@@ -58,6 +58,9 @@
                       <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
                         View
                       </ion-button>
+                      <ion-button (click)="downloadInvoice(invoice?.uuid)" color="primary">
+                        <ion-icon name="download-outline"></ion-icon>
+                      </ion-button>
                     </ion-buttons>
                     <ion-label>
                       <h2>
@@ -66,7 +69,7 @@
                       @if(invoice?.rental){
                         <p>
                           <a [routerLink]="['/rentals', invoice?.rental?.uuid]">
-                            {{invoice?.rental?.name || (invoice?.rental?.id ? `Rental ID#${invoice?.rental?.id}` : 'Unlinked Rental')}}
+                            {{invoice?.rental?.name || (invoice?.rental?.id ? `Rental ID #${invoice?.rental?.id}` : 'Unlinked Rental')}}
                           </a>
                       </p>
                       }
@@ -77,9 +80,6 @@
                       </a>
                     </ion-text>
                     <ion-buttons slot="end">
-                      <ion-button (click)="downloadInvoice(invoice?.uuid)">
-                        <ion-icon name="download-outline"></ion-icon>
-                      </ion-button>
                       <app-ellipsis-vertical-popover>
                         <ion-item [routerLink]="['/invoices', invoice?.uuid]" button>
                           View

@@ -10,6 +10,9 @@ import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 import { NavService } from '../../../services/nav.service';
+import { InvoiceService } from '../../../services/invoice.service';
+import { addIcons } from 'ionicons';
+import { downloadOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-contract-show',
@@ -25,6 +28,7 @@ import { NavService } from '../../../services/nav.service';
 export class ContractShowPage implements OnInit {
   private activatedRoute = inject(ActivatedRoute);
   private contractServ = inject(ContractService);
+  private invoiceServ = inject(InvoiceService);
   private alert = inject(AlertService);
   private toast = inject(ToastService);
   private navServ = inject(NavService);
@@ -33,7 +37,9 @@ export class ContractShowPage implements OnInit {
   contract = computed(() => this.data()?.contract);
   rentals = computed(() => this.data()?.rentals);
   invoices = computed(() => this.data()?.invoices);
-  constructor() { }
+  constructor() { 
+    addIcons({downloadOutline});
+  }
 
   ngOnInit() {
   }
@@ -63,6 +69,10 @@ export class ContractShowPage implements OnInit {
 
   async deleteRental(rental:any){
 
+  }
+
+  downloadPdf(invoice:any){
+    this.invoiceServ.download(invoice?.uuid);
   }
 
 }
