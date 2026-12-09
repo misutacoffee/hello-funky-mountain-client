@@ -1,5 +1,5 @@
 <ion-content class="page-content">
-  <ion-grid>
+  <ion-grid fixed>
     <ion-row>
       <ion-col>
         <app-breadcrumbs>
@@ -65,7 +65,7 @@
                   Email
                 </ion-label>
                 <ion-text>
-                  {{contract()?.phone || 'Unknown Email'}}
+                  {{contract()?.email || 'Unknown Email'}}
                 </ion-text>
               </ion-item>
               <ion-item>

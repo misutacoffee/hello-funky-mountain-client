@@ -1,5 +1,5 @@
 <ion-content class="page-content">
-  <ion-grid>
+  <ion-grid fixed>
     <ion-row>
       <ion-col>
         <app-breadcrumbs>
@@ -10,8 +10,7 @@
       </ion-col>
     </ion-row>
     <ion-row>
-      <ion-col size="12" size-md="9" size-xl="6">
-        <!-- RENTAL -->
+      <ion-col>
         <ion-item color="transparent" lines="none">
           <ion-label>
             <ion-title>
@@ -35,38 +34,28 @@
           </ion-buttons>
         </ion-item>
         <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>
+              {{rental()?.start_date | date: 'MM/dd/yyyy'}} - {{rental()?.end_date | date: 'MM/dd/yyyy'}}
+            </ion-card-subtitle>
+            <ion-card-title>
+              {{rental()?.name || (rental()?.id ? `Rental ID#${rental()?.id}` : 'Unlinked Rental')}}
+            </ion-card-title>
+            <ion-card-subtitle>
+              <a [routerLink]="['/contracts', contract()?.uuid]">
+                {{contract()?.name || 'Unknown Contract'}}
+              </a>
+            </ion-card-subtitle>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <!-- RENTAL -->
+        <ion-card>
           <ion-card-content>
             <ion-list>
-              <ion-item>
-                <ion-label>
-                  ID
-                </ion-label>
-                <ion-text>
-                  {{rental()?.id ?? 'Unlinked Rental'}}
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Name
-                </ion-label>
-                <ion-text>
-                  {{rental()?.name || 'N/A'}}
-                </ion-text>
-              </ion-item>
-              <ion-item>
-                <ion-label>
-                  Contract
-                </ion-label>
-                <ion-text>
-                  @if(contract()){
-                    <a [routerLink]="['/contracts', contract()?.uuid]">
-                      {{contract()?.name || 'Unknown Contract'}}
-                    </a>
-                  }@else{
-                    N/A
-                  }
-                </ion-text>
-              </ion-item>
               <ion-item>
                 <ion-label>
                   Start Date
@@ -110,70 +99,6 @@
             </ion-list>
           </ion-card-content>
         </ion-card>
-        <!-- RENTAL EQUIPMENT -->
-        <ion-item color="transparent" lines="none">
-          <ion-label>
-            <ion-title>
-              Rental Equipment 
-            </ion-title>
-          </ion-label>
-          <ion-buttons slot="end">
-            <app-caret-down-popover>
-              <ion-item [routerLink]="['/equipment']" button>
-                View
-              </ion-item>
-              <ion-item [routerLink]="['/equipment', 'create']" button>
-                Create
-              </ion-item>
-            </app-caret-down-popover>
-          </ion-buttons>
-        </ion-item>
-        <ion-card>
-          <ion-card-content>
-            <ion-list>
-              @if(!rentalEquipment() || rentalEquipment()?.length == 0){
-                <ion-item>
-                  <ion-label>
-                    No Rental Equipment Selected 
-                  </ion-label>
-                </ion-item>
-              }@else{
-                @for(rentalEquipment of rentalEquipment(); track rentalEquipment.uuid){
-                  <ion-item>
-                    <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/rental-equipment', rentalEquipment?.uuid]">
-                        View
-                      </ion-button>
-                    </ion-buttons>
-                    <ion-label>
-                      <h2>
-                        <a [routerLink]="['/equipment', rentalEquipment?.equipment_uuid]">
-                          {{rentalEquipment?.equipment?.name || 'Unknown Equipment'}}
-                        </a>
-                      </h2>
-                      <p>
-                        {{rentalEquipment?.equipment?.model?.name || 'Unknown Model'}}
-                      </p>
-                    </ion-label>
-                    <ion-text>
-                      {{rentalEquipment?.total | currency: 'USD'}}
-                    </ion-text>
-                    <ion-buttons slot="end">
-                      <app-ellipsis-vertical-popover>
-                        <ion-item [routerLink]="['/rental-equipment', rentalEquipment?.uuid]" button>
-                          Details
-                        </ion-item>
-                        <ion-item [routerLink]="['/equipment', rentalEquipment?.equipment_uuid]" button>
-                          View
-                        </ion-item>
-                      </app-ellipsis-vertical-popover>
-                    </ion-buttons>
-                  </ion-item>
-                }
-              }
-            </ion-list>
-          </ion-card-content>
-        </ion-card>
         <!-- INVOICES -->
         <ion-item color="transparent" lines="none">
           <ion-label>
@@ -200,7 +125,7 @@
                 @for(invoice of invoices(); track invoice.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/invoices', invoice?.uuid]">
+                      <ion-button color="primary" [routerLink]="['/invoices', invoice?.uuid]">
                         View
                       </ion-button>
                     </ion-buttons>
@@ -240,6 +165,72 @@
                           <ion-text color="danger">
                             Delete
                           </ion-text>
+                        </ion-item>
+                      </app-ellipsis-vertical-popover>
+                    </ion-buttons>
+                  </ion-item>
+                }
+              }
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+        <!-- RENTAL EQUIPMENT -->
+        <ion-item color="transparent" lines="none">
+          <ion-label>
+            <ion-title>
+              Rental Equipment 
+            </ion-title>
+          </ion-label>
+          <ion-buttons slot="end">
+            <app-caret-down-popover>
+              <ion-item [routerLink]="['/equipment']" button>
+                View
+              </ion-item>
+              <ion-item [routerLink]="['/equipment', 'create']" button>
+                Create
+              </ion-item>
+            </app-caret-down-popover>
+          </ion-buttons>
+        </ion-item>
+        <ion-card>
+          <ion-card-content>
+            <ion-list>
+              @if(!rentalEquipment() || rentalEquipment()?.length == 0){
+                <ion-item>
+                  <ion-label>
+                    No Rental Equipment Selected 
+                  </ion-label>
+                </ion-item>
+              }@else{
+                @for(rentalEquipment of rentalEquipment(); track rentalEquipment.uuid){
+                  <ion-item>
+                    <ion-buttons slot="start">
+                      <ion-button color="primary" [routerLink]="['/rental-equipment', rentalEquipment?.uuid]">
+                        View
+                      </ion-button>
+                    </ion-buttons>
+                    <ion-label>
+                      <h2>
+                        <a [routerLink]="['/equipment', rentalEquipment?.equipment_uuid]">
+                          {{rentalEquipment?.equipment?.name || 'Unknown Equipment'}}
+                        </a>
+                      </h2>
+                      <p>
+                        {{rentalEquipment?.equipment?.model?.name || 'Unknown Model'}}
+                      </p>
+                    </ion-label>
+                    <ion-text>
+                      {{rentalEquipment?.total | currency: 'USD'}}
+                    </ion-text>
+                    <ion-buttons slot="end">
+                      <app-ellipsis-vertical-popover>
+                        <ion-item [routerLink]="['/rental-equipment', rentalEquipment?.uuid]" button>
+                          Details
+                        </ion-item>
+                        <ion-item [routerLink]="['/equipment', rentalEquipment?.equipment_uuid]" button>
+                          View
                         </ion-item>
                       </app-ellipsis-vertical-popover>
                     </ion-buttons>
