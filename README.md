@@ -42,10 +42,12 @@ cd project
 
 ## License 
 
-![License](https://img.shields.io/badge/license-MIT-green)
+This here project is open source.  Have at it. 
 
 ## Author  
 
 Wayne McLemore
+
+Wanna make cool stuff? Drop me a line via the contact form on my portfolio.
 
 [southerndojo.com/portfolio](https://southerndojo.com/portfolio)
