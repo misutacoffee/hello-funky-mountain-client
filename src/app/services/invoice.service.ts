@@ -104,27 +104,33 @@ export class InvoiceService {
     });
   }
 
-download(uuid: string) {
-  return new Promise((resolve, reject) => {
-    this.apiServ.download(`invoices/${uuid}/download`).subscribe({
-      next: (blob: Blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `invoice_${uuid}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
-        resolve(true);
-      },
-      error: (error) => {
-        resolve(false);
-        reject(error);
-      }
+  download(invoice: any) {
+    return new Promise((resolve, reject) => {
+      this.apiServ.download(`invoices/${invoice?.uuid}/download`).subscribe({
+        next: (blob: Blob) => {
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; 
+          a.download = this.generateFilename(invoice);
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+          resolve(true);
+        },
+        error: (error) => {
+          resolve(false);
+          reject(error);
+        }
+      });
     });
-  });
-}
+  }
+
+  generateFilename(invoice:any){
+    return `invoice_${invoice?.id}.pdf`
+  }
+
+
   async create(){
     return new Promise((resolve, reject) => {
       this.apiServ.get('invoices/create').subscribe({

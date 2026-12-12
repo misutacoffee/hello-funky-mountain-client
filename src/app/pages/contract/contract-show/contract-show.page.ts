@@ -72,7 +72,7 @@ export class ContractShowPage implements OnInit {
   }
 
   downloadPdf(invoice:any){
-    this.invoiceServ.download(invoice?.uuid);
+    this.invoiceServ.download(invoice);
   }
 
 }

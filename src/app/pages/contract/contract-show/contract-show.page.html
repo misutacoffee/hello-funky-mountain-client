@@ -11,6 +11,7 @@
     </ion-row>
     <ion-row>
       <ion-col size="12">
+        <!-- HEADER -->
         <ion-card>
           <ion-card-header>
             <ion-card-title color="primary">
@@ -40,6 +41,7 @@
     </ion-row>
     <ion-row>
       <ion-col size="12" size-md="4">
+        <!-- CONTRACT -->
         <ion-card>
           <ion-card-header>
             <ion-card-title>
@@ -153,7 +155,7 @@
                       <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
                         View
                       </ion-button>
-                      <ion-button (click)="downloadPdf(invoice.uuid)" color="primary">
+                      <ion-button (click)="downloadPdf(invoice)" color="primary">
                         <ion-icon name="download-outline"></ion-icon>
                       </ion-button>
                     </ion-buttons>
