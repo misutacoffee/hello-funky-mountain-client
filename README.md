@@ -1,6 +1,6 @@
 # Hello Funky Mountain Client
 
-## Forward
+## Foreward
 
 This is the client portion of a rental management application created solely as a portfolio piece for potential employment.
 
