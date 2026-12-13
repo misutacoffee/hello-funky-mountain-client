@@ -58,7 +58,7 @@ export class EquipmentService {
       rental_rate: new FormControl(equipment?.rental_rate),
       rental_unit: new FormControl(equipment?.rental_unit),
       status: new FormControl(equipment?.status),
-      is_active: new FormControl(equipment?.is_active || true, [Validators.required]),
+      is_active: new FormControl(equipment?.is_active ?? true, [Validators.required]),
       user_uuid: new FormControl(equipment?.user_uuid, [Validators.required]),
       manufacturer_model_uuid: new FormControl(equipment?.manufacturer_model_uuid, [Validators.required]),
       uuid: new FormControl(equipment?.uuid, [Validators.required]),

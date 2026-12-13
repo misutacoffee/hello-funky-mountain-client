@@ -51,6 +51,9 @@ export class InvoiceCreateEditPage implements OnInit {
   selectedContract = signal<any>(null);
   selectedRental = signal<any>(null);
 
+  // TO DO 
+  // look up the selection in rentals(), not contracts(), so selecting an existing rental populates selectedRental
+
   constructor() { 
     addIcons({addOutline, closeOutline});
     effect(() => {

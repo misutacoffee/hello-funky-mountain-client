@@ -6,9 +6,10 @@ import {
   IonCardTitle, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInput, IonItem,
   IonList, IonLabel, IonNote, IonRow, IonSelect, IonSelectOption, IonTextarea,
   IonTitle, IonToolbar, IonText,
+  IonSearchbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { addOutline } from 'ionicons/icons';
+import { addOutline, mailOutline, notificationsOutline } from 'ionicons/icons';
 import { Router, RouterLink } from '@angular/router';
 import { HomeService } from '../../services/home.service';
 import { AuthService } from '../../services/auth.service';
@@ -28,6 +29,7 @@ import { AlertService } from '../../services/alert.service';
     IonLabel, FormsModule, IonGrid, IonRow, IonCol, IonCard, IonCardHeader, IonCardTitle,
     IonCardSubtitle, IonCardContent, IonButton, IonButtons, IonIcon, IonInput, IonLabel, IonItem, 
     IonSelect, IonSelectOption, IonTextarea, RouterLink, IonNote, IonText, EllipsisVerticalPopoverComponent, 
+    IonSearchbar, 
   ]
 })
 export class HomePage implements OnInit {
@@ -47,6 +49,8 @@ export class HomePage implements OnInit {
   models = computed(() => this.data()?.manufacturerModels || []);
   users = computed(() => this.data()?.users || []);
   user = computed(() => this.authServ.user());
+  messages = computed(() => this.data()?.messages || []);
+  notifications = computed(() => this.data()?.notifications || []);
 
   // RENTALS 
   today = new Date();
@@ -58,7 +62,7 @@ export class HomePage implements OnInit {
   ));
 
   constructor() { 
-    addIcons({addOutline})
+    addIcons({addOutline, notificationsOutline, mailOutline})
   }
 
   ngOnInit() {
@@ -67,6 +71,10 @@ export class HomePage implements OnInit {
   async ionViewWillEnter() {
     const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
     this.data.set(data);
+  }
+
+  searchRentals(event:any){
+    
   }
 
   async deleteRental(rental:any){

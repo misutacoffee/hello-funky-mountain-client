@@ -125,6 +125,12 @@ readonly currencyMaskOptions: MaskitoOptions = {
   }
 
   onEquipmentSelectDismiss(event:any){
+    // TO DO 
+    // the equipment dismissal handler treats a cancellation with null data as an empty confirmed selection.
+    // cancel clears the selection on a new rental; existing items reappear after saving because server-side removal also fails.
+    // return without changing state unless event.detail.role equals confirm.
+    // changing equipment recreates the FormGroup from model signals that do not contain unsaved input 
+    // keep one form instance and patch the selected relationship or update its FormArray in place
     const uuids = event?.detail?.data || [];
     const selection:any = this.equipment()?.filter((equipment:any) => uuids.includes(equipment?.uuid)) || [];
     const rentalEquipment:any = selection?.map((equipment:any) => {
@@ -135,6 +141,9 @@ readonly currencyMaskOptions: MaskitoOptions = {
   }
 
   onContractSelectChange(event:any){
+    // TO DO 
+    // changing contract recreates the FormGroup from model signals that do not contain unsaved input 
+    // keep one form instance and patch the selected relationship or update its FormArray in place
     const contractUuid:any = event?.detail?.value || null;
     if(contractUuid){
       const contract:any = this.contracts()?.find((contract:any) => contract?.uuid == contractUuid);

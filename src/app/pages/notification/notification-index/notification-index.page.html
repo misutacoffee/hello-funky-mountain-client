@@ -2,13 +2,10 @@
   <ion-grid fixed>
     <ion-row>
       <ion-col>
-        <ion-item color="transparent" lines="none">
-          <ion-label>
-            <ion-title>
-              notification-index
-            </ion-title>
-          </ion-label>
-        </ion-item>
+        <app-breadcrumbs>
+          <ion-breadcrumb [routerLink]="['../']">Home</ion-breadcrumb>
+          <ion-breadcrumb>Notifications</ion-breadcrumb>
+        </app-breadcrumbs>
       </ion-col>
     </ion-row>
   </ion-grid>

@@ -138,6 +138,27 @@ export const routes: Routes = [
         ]
       }, 
       {
+        path: 'messages', 
+        children: [
+          {
+            path: '', 
+            loadComponent: () => import('./pages/message/message-index/message-index.page').then( m => m.MessageIndexPage), 
+          }, 
+          {
+            path: 'create',
+            loadComponent: () => import('./pages/message/message-create-edit/message-create-edit.page').then( m => m.MessageCreateEditPage), 
+          }, 
+          {
+            path: ':uuid',
+            loadComponent: () => import('./pages/message/message-show/message-show.page').then( m => m.MessageShowPage), 
+          }, 
+          {
+            path: ':uuid/edit',
+            loadComponent: () => import('./pages/message/message-create-edit/message-create-edit.page').then( m => m.MessageCreateEditPage), 
+          },
+        ], 
+      }, 
+      {
         path: 'models', 
         children: [
           {
@@ -157,6 +178,19 @@ export const routes: Routes = [
             loadComponent: () => import('./pages/model/model-create-edit/model-create-edit.page').then( m => m.ModelCreateEditPage)
           },
         ]
+      }, 
+      {
+        path: 'notifications', 
+        children: [
+          {
+            path: '', 
+            loadComponent: () => import('./pages/notification/notification-index/notification-index.page').then( m => m.NotificationIndexPage), 
+          }, 
+          {
+            path: ':uuid',
+            loadComponent: () => import('./pages/notification/notification-show/notification-show.page').then( m => m.NotificationShowPage), 
+          }, 
+        ], 
       }, 
       {
         path: 'profile',

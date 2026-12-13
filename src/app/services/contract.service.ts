@@ -64,6 +64,8 @@ export class ContractService {
           resolve(results);
         }, 
         error: (results:any) => {
+          // TO DO 
+          // let us only reject 
           resolve(results?.error);
           reject(results);
         }
@@ -78,6 +80,8 @@ export class ContractService {
           resolve(results);
         }, 
         error: (results:any) => {
+          // TO DO 
+          // let us only reject 
           resolve(results?.error);
           reject(results);
         }
@@ -93,6 +97,8 @@ export class ContractService {
           resolve(results);
         }, 
         error: (results:any) => {
+          // TO DO 
+          // let us only reject 
           resolve(results?.error);
           reject(results);
         }
@@ -106,7 +112,9 @@ export class ContractService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
+        error: (results:any) => { 
+          // TO DO 
+          // let us only reject 
           resolve(results?.error);
           reject(results);
         }
@@ -121,6 +129,8 @@ export class ContractService {
           resolve(results);
         }, 
         error: (results:any) => {
+          // TO DO 
+          // let us only reject 
           resolve(results?.error);
           reject(results);
         }
@@ -135,6 +145,8 @@ export class ContractService {
           resolve(results);
         }, 
         error: (results:any) => {
+          // TO DO 
+          // let us only reject 
           resolve(results?.error);
           reject(results);
         }
@@ -149,6 +161,8 @@ export class ContractService {
           resolve(results);
         }, 
         error: (results:any) => {
+          // TO DO 
+          // let us only reject 
           resolve(results?.error);
           reject(results);
         }

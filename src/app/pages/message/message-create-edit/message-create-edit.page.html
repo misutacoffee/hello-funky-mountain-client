@@ -2,13 +2,18 @@
   <ion-grid fixed>
     <ion-row>
       <ion-col>
-        <ion-item color="transparent" lines="none">
-          <ion-label>
-            <ion-title>
-              message-create-edit
-            </ion-title>
-          </ion-label>
-        </ion-item>
+        <app-breadcrumbs>
+          @if(!uuid){
+            <ion-breadcrumb [routerLink]="['../../']">Home</ion-breadcrumb>
+            <ion-breadcrumb [routerLink]="['../']">Messages</ion-breadcrumb>
+            <ion-breadcrumb>Create</ion-breadcrumb>
+          }@else{
+            <ion-breadcrumb [routerLink]="['../../../']">Home</ion-breadcrumb>
+            <ion-breadcrumb [routerLink]="['../../']">Messages</ion-breadcrumb>
+            <ion-breadcrumb [routerLink]="['../']">{{message()?.id || 'Unlinked Message'}}</ion-breadcrumb>
+            <ion-breadcrumb>Edit</ion-breadcrumb>
+          }
+        </app-breadcrumbs>
       </ion-col>
     </ion-row>
   </ion-grid>
