@@ -71,7 +71,7 @@ export class HomePage implements OnInit {
   });
   displayRentals = signal<any>(null);
   loadedRentals = signal<any>(null);
-  isLoading = signal<any>(false);
+  isLoading = signal<any>(true);
 
   constructor() { 
     addIcons({addOutline, notificationsOutline, mailOutline});

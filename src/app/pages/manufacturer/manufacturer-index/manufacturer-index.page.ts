@@ -39,6 +39,7 @@ export class ManufacturerIndexPage implements OnInit {
     activeOnly: true, 
   });
   activeOnly = signal<boolean>(true);
+  isLoading = signal<boolean>(true);
   constructor() { 
     addIcons({addOutline, ellipsisVerticalOutline});
     effect(() => {
@@ -52,8 +53,10 @@ export class ManufacturerIndexPage implements OnInit {
   }
 
   async ionViewWillEnter(){
+    this.isLoading.set(true);
     const data = await this.manufacturerServ.index();
     this.data.set(data);
+    this.isLoading.set(false);
   }
 
   async delete(manufacturer:any){

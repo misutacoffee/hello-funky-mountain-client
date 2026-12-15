@@ -1,3 +1,28 @@
-<p>
-  model-list-item-skeleton-text works!
-</p>
+@for(item of [].constructor(iterations()); track $index){
+  <ion-item>
+    <ion-buttons slot="start">
+      <ion-button>
+        <ion-skeleton-text style="width:34px;height:12px;" class="skeleton-primary" animated></ion-skeleton-text>
+      </ion-button>
+    </ion-buttons>
+    <ion-label>
+      <h2>
+        <ion-skeleton-text style="width:94px;" animated></ion-skeleton-text>
+      </h2>
+      <p>
+        <ion-skeleton-text style="width:324px;" animated></ion-skeleton-text>
+      </p>
+      <p>
+        <ion-skeleton-text style="width:298px;" animated></ion-skeleton-text>
+      </p>
+      <p>
+        <ion-skeleton-text style="width:208px;" animated></ion-skeleton-text>
+      </p>
+    </ion-label>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-skeleton-text style="width:18px;height:18px;" animated></ion-skeleton-text>
+      </ion-button>
+    </ion-buttons>
+  </ion-item>
+}

@@ -20,11 +20,11 @@
         <ion-toolbar color="transparent">
           <ion-label>
             @if(manufacturerUuid){
-              <ion-title>
+              <ion-title color="primary">
                 {{manufacturer()?.name ?? 'Unknown Manufacturer'}} Models
               </ion-title>
             }@else{
-              <ion-title>
+              <ion-title color="primary">
                 Models
               </ion-title>
             }
@@ -38,49 +38,53 @@
         <ion-card>
           <ion-card-content>
             <ion-list>
-              @if(displayModels() && displayModels()?.length !== 0){
-                @for(model of displayModels(); track model.uuid){
-                  <ion-item>
-                    <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]" color="primary">
-                        View
-                      </ion-button>
-                    </ion-buttons>
-                    <ion-label>
-                      <h2>
-                        {{model?.name ?? 'Unknown Model'}}
-                      </h2>
-                      @if(model?.description && model?.description !== ''){
-                        <p>
-                          {{model?.description}}
-                        </p>
-                      }
-                    </ion-label>
-                    <ion-buttons slot="end">
-                      <app-ellipsis-vertical-popover>
-                        <ion-item [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]" button>
-                          View
-                        </ion-item>
-                        <ion-item [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid, 'edit']" button>
-                          Edit
-                        </ion-item>
-                        <ion-item (click)="delete(model)" button>
-                          <ion-text color="danger">
-                            Delete
-                          </ion-text>
-                        </ion-item>
-                      </app-ellipsis-vertical-popover>
-                    </ion-buttons>
-                  </ion-item>
-                }
+              @if(isLoading()){
+                <app-model-list-item-skeleton-text></app-model-list-item-skeleton-text>
               }@else{
-                <ion-item>
-                  <ion-label>
-                    <ion-note>
-                      No Models Available
-                    </ion-note>
-                  </ion-label>
-                </ion-item>
+                @if(!displayModels() || displayModels()?.length == 0){
+                  <ion-item>
+                    <ion-label>
+                      <ion-note>
+                        No Models Available
+                      </ion-note>
+                    </ion-label>
+                  </ion-item>
+                }@else{
+                  @for(model of displayModels(); track model.uuid){
+                    <ion-item>
+                      <ion-buttons slot="start">
+                        <ion-button [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]" color="primary">
+                          View
+                        </ion-button>
+                      </ion-buttons>
+                      <ion-label>
+                        <h2>
+                          {{model?.name ?? 'Unknown Model'}}
+                        </h2>
+                        @if(model?.description && model?.description !== ''){
+                          <p>
+                            {{model?.description}}
+                          </p>
+                        }
+                      </ion-label>
+                      <ion-buttons slot="end">
+                        <app-ellipsis-vertical-popover>
+                          <ion-item [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]" button>
+                            View
+                          </ion-item>
+                          <ion-item [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid, 'edit']" button>
+                            Edit
+                          </ion-item>
+                          <ion-item (click)="delete(model)" button>
+                            <ion-text color="danger">
+                              Delete
+                            </ion-text>
+                          </ion-item>
+                        </app-ellipsis-vertical-popover>
+                      </ion-buttons>
+                    </ion-item>
+                  }
+                }
               }
             </ion-list>
           </ion-card-content>

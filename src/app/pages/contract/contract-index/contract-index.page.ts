@@ -38,6 +38,7 @@ export class ContractIndexPage implements OnInit {
   });
   filteredContracts = computed(() => this.contractServ.filterContracts(this.contracts(), this.filterOptions()));
   displayContracts = computed(() => this.filteredContracts()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  isLoading = signal<boolean>(true);
   constructor() { 
     addIcons({addOutline});
   }
@@ -46,8 +47,10 @@ export class ContractIndexPage implements OnInit {
   }
 
   async ionViewWillEnter(){
+    this.isLoading.set(true);
     const data = this.user() ? await this.contractServ.index() : null;
     this.data.set(data);
+    this.isLoading.set(false);
   }
 
   async delete(contract:any){

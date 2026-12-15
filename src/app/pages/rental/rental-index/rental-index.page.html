@@ -19,7 +19,7 @@
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-toolbar color="transparent">
           @if(contractUuid){
-            <ion-title>
+            <ion-title color="primary">
               {{contract()?.name || 'Unknown Contract'}} Rentals
             </ion-title>
             @if(user()){
@@ -30,7 +30,7 @@
               </ion-buttons>
             }
           }@else{
-            <ion-title>
+            <ion-title color="primary">
               Rentals
             </ion-title>
             @if(user()){
@@ -45,54 +45,58 @@
         <ion-card>
           <ion-card-content>
             <ion-list>
-              @if(!displayRentals() || displayRentals()?.length == 0){
-                <ion-item>
-                  <ion-label>
-                    No Rentals Available 
-                  </ion-label>
-                </ion-item>
+              @if(isLoading()){
+                <app-rental-list-item-skeleton-text></app-rental-list-item-skeleton-text>
               }@else{
-                @for(rental of displayRentals(); track rental?.uuid){
+                @if(!displayRentals() || displayRentals()?.length == 0){
                   <ion-item>
-                    <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
-                        View
-                      </ion-button>
-                    </ion-buttons>
                     <ion-label>
-                      <h2>
-                        {{rental?.name || (rental?.id ? `Rental ID#${rental?.id}` : 'Unlinked Rental')}}
-                      </h2>
-                      <p>
-                        {{rental?.start_date | date: 'MM/dd/yyyy'}} - {{rental?.end_date | date: 'MM/dd/yyyy'}}
-                      </p>
-                      @if(rental?.description && rental?.description != ''){
-                        <p>
-                          {{rental?.description}}
-                        </p>
-                      }
+                      No Rentals Available 
                     </ion-label>
-                    <ion-text>
-                      <a [routerLink]="['/contracts', rental?.contract_uuid]">
-                        {{rental?.contract?.name ?? 'Unknown Contract'}}
-                      </a>
-                    </ion-text>
-                    <ion-buttons slot="end">
-                      <app-ellipsis-vertical-popover>
-                        <ion-item [routerLink]="['/rentals', rental?.uuid]" button>
-                          View
-                        </ion-item>
-                        <ion-item [routerLink]="['/rentals', rental?.uuid, 'edit']" button>
-                          Edit
-                        </ion-item>
-                        <ion-item (click)="delete(rental)" button> color="primary"
-                          <ion-text color="danger">
-                            Delete
-                          </ion-text>
-                        </ion-item>
-                      </app-ellipsis-vertical-popover>
-                    </ion-buttons>
                   </ion-item>
+                }@else{
+                  @for(rental of displayRentals(); track rental?.uuid){
+                    <ion-item>
+                      <ion-buttons slot="start">
+                        <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
+                          View
+                        </ion-button>
+                      </ion-buttons>
+                      <ion-label>
+                        <h2>
+                          {{rental?.name || (rental?.id ? `Rental ID#${rental?.id}` : 'Unlinked Rental')}}
+                        </h2>
+                        <p>
+                          {{rental?.start_date | date: 'MM/dd/yyyy'}} - {{rental?.end_date | date: 'MM/dd/yyyy'}}
+                        </p>
+                        @if(rental?.description && rental?.description != ''){
+                          <p>
+                            {{rental?.description}}
+                          </p>
+                        }
+                      </ion-label>
+                      <ion-text>
+                        <a [routerLink]="['/contracts', rental?.contract_uuid]">
+                          {{rental?.contract?.name ?? 'Unknown Contract'}}
+                        </a>
+                      </ion-text>
+                      <ion-buttons slot="end">
+                        <app-ellipsis-vertical-popover>
+                          <ion-item [routerLink]="['/rentals', rental?.uuid]" button>
+                            View
+                          </ion-item>
+                          <ion-item [routerLink]="['/rentals', rental?.uuid, 'edit']" button>
+                            Edit
+                          </ion-item>
+                          <ion-item (click)="delete(rental)" button>
+                            <ion-text color="danger">
+                              Delete
+                            </ion-text>
+                          </ion-item>
+                        </app-ellipsis-vertical-popover>
+                      </ion-buttons>
+                    </ion-item>
+                  }
                 }
               }
             </ion-list>

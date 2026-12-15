@@ -41,6 +41,7 @@ export class RentalIndexPage implements OnInit {
   });
   filteredRentals = computed(() => this.rentalServ.filterRentals(this.rentals(), this.filterOptions()));
   displayRentals = computed(() => this.filteredRentals()?.sort((a:any, b:any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
+  isLoading = signal<boolean>(true);
   constructor() { 
     addIcons({addOutline});
   }
@@ -49,12 +50,15 @@ export class RentalIndexPage implements OnInit {
   }
 
   async ionViewWillEnter(){
+    this.isLoading.set(true);
     if(!this.user()){
       this.data.set(null);
+      this.isLoading.set(false);
     }else{
       this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
       const data = this.contractUuid ? await this.rentalServ.indexByContract(this.contractUuid) : await this.rentalServ.index();
       this.data.set(data);
+      this.isLoading.set(false);
     }
   }
 

@@ -1,3 +1,20 @@
-<p>
-  equipment-list-item-skeleton-text works!
-</p>
+@for(item of [].constructor(iterations()); track $index){
+  <ion-item>
+    <ion-buttons slot="start">
+      <ion-button>
+        <ion-skeleton-text style="width:34px;height:12px;" class="skeleton-primary" animated></ion-skeleton-text>
+      </ion-button>
+    </ion-buttons>
+    <ion-label>
+      <ion-skeleton-text style="width:192px" animated></ion-skeleton-text>
+    </ion-label>
+    <ion-text>
+      <ion-skeleton-text style="width:62px" class="skeleton-primary" animated></ion-skeleton-text>
+    </ion-text>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-skeleton-text style="width:18px;height:18px;" animated></ion-skeleton-text>
+      </ion-button>
+    </ion-buttons>
+  </ion-item>
+}

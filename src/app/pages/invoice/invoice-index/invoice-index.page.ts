@@ -11,9 +11,7 @@ import { InvoiceService } from '../../../services/invoice.service';
 import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
 import { AuthService } from '../../../services/auth.service';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { ApiService } from '../../../services/api.service';
+import { InvoiceListItemSkeletonTextComponent } from '../../../components/skeleton-text/invoice-list-item-skeleton-text/invoice-list-item-skeleton-text.component';
 
 @Component({
   selector: 'app-invoice-index',
@@ -23,7 +21,7 @@ import { ApiService } from '../../../services/api.service';
     CommonModule, FormsModule, BreadcrumbsComponent, RouterLink, EllipsisVerticalPopoverComponent, 
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
     IonCardContent, IonList, IonItem, IonTitle, IonButtons, IonButton, IonIcon, IonLabel, 
-    IonNote, IonText, IonBreadcrumb, 
+    IonNote, IonText, IonBreadcrumb, InvoiceListItemSkeletonTextComponent, 
   ]
 })
 export class InvoiceIndexPage implements OnInit {
@@ -32,8 +30,6 @@ export class InvoiceIndexPage implements OnInit {
   private authServ = inject(AuthService);
   private toast = inject(ToastService);
   private alert = inject(AlertService);
-  private http = inject(HttpClient);
-  private apiServ = inject(ApiService);
   user = computed(() => this.authServ.user());
   contractUuid:any;
   rentalUuid:any;
@@ -47,6 +43,7 @@ export class InvoiceIndexPage implements OnInit {
   });
   filteredInvoices = computed(() => this.invoiceServ.filterInvoices(this.invoices(), this.filterOptions()));
   displayInvoices = computed(() => this.filteredInvoices()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  isLoading = signal<boolean>(true);
   constructor() { 
     addIcons({addOutline, downloadOutline});
     effect(() => {
@@ -60,8 +57,10 @@ export class InvoiceIndexPage implements OnInit {
   }
 
   async ionViewWillEnter(){
+    this.isLoading.set(true);
     if(!this.user()){
       this.data.set(null);
+      this.isLoading.set(false);
     }else{
       this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
       this.rentalUuid = this.activatedRoute.snapshot.paramMap.get('rental_uuid');
@@ -73,6 +72,7 @@ export class InvoiceIndexPage implements OnInit {
       }
       const data = this.user() ? await promise : null;
       this.data.set(data);
+      this.isLoading.set(false);
     }
   }
 

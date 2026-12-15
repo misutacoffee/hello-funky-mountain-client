@@ -12,7 +12,7 @@
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-toolbar color="transparent">
           <ion-label>
-            <ion-title>
+            <ion-title color="primary">
               Equipment
             </ion-title>
           </ion-label>
@@ -25,49 +25,53 @@
         <ion-card>
           <ion-card-content>
             <ion-list>
-              @if(!displayEquipment() || displayEquipment()?.length === 0){
-                <ion-item>
-                  <ion-label>
-                    No equipment available
-                  </ion-label>
-                </ion-item>
+              @if(isLoading()){
+                <app-equipment-list-item-skeleton-text></app-equipment-list-item-skeleton-text>
               }@else{
-                @for (equipment of displayEquipment(); track equipment.uuid){
+                @if(!displayEquipment() || displayEquipment()?.length === 0){
                   <ion-item>
-                    <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/equipment', equipment.uuid]" color="primary">
-                        View
-                      </ion-button>
-                    </ion-buttons>
                     <ion-label>
-                      <h2>
-                        {{ equipment?.name }}
-                      </h2>
-                      @if(equipment?.description && equipment?.description != ''){
-                        <p>{{ equipment?.description }}</p>
-                      }
+                      No equipment available
                     </ion-label>
-                    <ion-text>
-                      <a [routerLink]="['/models', equipment?.manufacturer_model_uuid]">
-                        {{equipment?.model?.name || 'Unknown Model'}}
-                      </a>
-                    </ion-text>
-                    <ion-buttons slot="end">
-                      <app-ellipsis-vertical-popover>
-                        <ion-item [routerLink]="['/equipment', equipment.uuid]" button>
-                          View 
-                        </ion-item>
-                        <ion-item [routerLink]="['/equipment', equipment.uuid, 'edit']" button>
-                          Edit 
-                        </ion-item>
-                        <ion-item (click)="delete(equipment)" button>
-                          <ion-text color="danger">
-                            Delete 
-                          </ion-text>
-                        </ion-item>
-                      </app-ellipsis-vertical-popover>
-                    </ion-buttons>
                   </ion-item>
+                }@else{
+                  @for (equipment of displayEquipment(); track equipment.uuid){
+                    <ion-item>
+                      <ion-buttons slot="start">
+                        <ion-button [routerLink]="['/equipment', equipment.uuid]" color="primary">
+                          View
+                        </ion-button>
+                      </ion-buttons>
+                      <ion-label>
+                        <h2>
+                          {{ equipment?.name }}
+                        </h2>
+                        @if(equipment?.description && equipment?.description != ''){
+                          <p>{{ equipment?.description }}</p>
+                        }
+                      </ion-label>
+                      <ion-text>
+                        <a [routerLink]="['/models', equipment?.manufacturer_model_uuid]">
+                          {{equipment?.model?.name || 'Unknown Model'}}
+                        </a>
+                      </ion-text>
+                      <ion-buttons slot="end">
+                        <app-ellipsis-vertical-popover>
+                          <ion-item [routerLink]="['/equipment', equipment.uuid]" button>
+                            View 
+                          </ion-item>
+                          <ion-item [routerLink]="['/equipment', equipment.uuid, 'edit']" button>
+                            Edit 
+                          </ion-item>
+                          <ion-item (click)="delete(equipment)" button>
+                            <ion-text color="danger">
+                              Delete 
+                            </ion-text>
+                          </ion-item>
+                        </app-ellipsis-vertical-popover>
+                      </ion-buttons>
+                    </ion-item>
+                  }
                 }
               }
             </ion-list>

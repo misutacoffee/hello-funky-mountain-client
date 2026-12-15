@@ -47,6 +47,7 @@ export class ModelIndexPage implements OnInit {
   });
   filteredModels = computed(() => this.filterModels(this.models(), this.filterOptions()));
   displayModels = computed(() => this.filteredModels()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  isLoading = signal<boolean>(true);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
@@ -64,9 +65,11 @@ export class ModelIndexPage implements OnInit {
   }
 
   async ionViewWillEnter(){
+    this.isLoading.set(true);
     this.manufacturerUuid = this.activatedRoute.snapshot.paramMap.get('manufacturer_uuid') as unknown as string;
     const data = this.manufacturerUuid ? await this.modelServ.indexByManufacturer(this.manufacturerUuid) :  await this.modelServ.index();
     this.data.set(data);
+    this.isLoading.set(false);
   }
 
   filterModels(models:any, filterOptions:any){

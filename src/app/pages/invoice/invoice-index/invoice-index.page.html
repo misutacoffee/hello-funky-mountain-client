@@ -23,7 +23,7 @@
     <ion-row>
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-toolbar color="transparent">
-          <ion-title>
+          <ion-title color="primary">
             Invoices
           </ion-title>
           <ion-buttons slot="end">
@@ -45,56 +45,60 @@
         <ion-card>
           <ion-card-content>
             <ion-list>
-              @if(!displayInvoices() || displayInvoices()?.length == 0){
-                <ion-item>
-                  <ion-label>
-                    No Invoices Available 
-                  </ion-label>
-                </ion-item>
+              @if(isLoading()){
+                <app-invoice-list-item-skeleton-text></app-invoice-list-item-skeleton-text>
               }@else{
-                @for(invoice of displayInvoices(); track invoice?.uuid){
+                @if(!displayInvoices() || displayInvoices()?.length == 0){
                   <ion-item>
-                    <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
-                        View
-                      </ion-button>
-                      <ion-button (click)="downloadInvoice(invoice?.uuid)" color="primary">
-                        <ion-icon name="download-outline"></ion-icon>
-                      </ion-button>
-                    </ion-buttons>
                     <ion-label>
-                      <h2>
-                        {{invoice?.id ? `Invoice ID#${invoice?.id}` : 'Unlinked Invoice'}}
-                      </h2>
-                      @if(invoice?.rental){
-                        <p>
-                          <a [routerLink]="['/rentals', invoice?.rental?.uuid]">
-                            {{invoice?.rental?.name || (invoice?.rental?.id ? `Rental ID #${invoice?.rental?.id}` : 'Unlinked Rental')}}
-                          </a>
-                      </p>
-                      }
+                      No Invoices Available 
                     </ion-label>
-                    <ion-text>
-                      <a [routerLink]="['/contracts', invoice?.contract_uuid]">
-                        {{invoice?.contract?.name || 'Unknown Contract'}}
-                      </a>
-                    </ion-text>
-                    <ion-buttons slot="end">
-                      <app-ellipsis-vertical-popover>
-                        <ion-item [routerLink]="['/invoices', invoice?.uuid]" button>
-                          View
-                        </ion-item>
-                        <ion-item [routerLink]="['/invoices', invoice?.uuid, 'edit']" button>
-                          Edit
-                        </ion-item>
-                        <ion-item (click)="delete(invoice)" button>
-                          <ion-text color="danger">
-                            Delete
-                          </ion-text>
-                        </ion-item>
-                      </app-ellipsis-vertical-popover>
-                    </ion-buttons>
                   </ion-item>
+                }@else{
+                  @for(invoice of displayInvoices(); track invoice?.uuid){
+                    <ion-item>
+                      <ion-buttons slot="start">
+                        <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
+                          View
+                        </ion-button>
+                        <ion-button (click)="downloadInvoice(invoice?.uuid)" color="primary">
+                          <ion-icon name="download-outline"></ion-icon>
+                        </ion-button>
+                      </ion-buttons>
+                      <ion-label>
+                        <h2>
+                          {{invoice?.id ? `Invoice ID#${invoice?.id}` : 'Unlinked Invoice'}}
+                        </h2>
+                        @if(invoice?.rental){
+                          <p>
+                            <a [routerLink]="['/rentals', invoice?.rental?.uuid]">
+                              {{invoice?.rental?.name || (invoice?.rental?.id ? `Rental ID #${invoice?.rental?.id}` : 'Unlinked Rental')}}
+                            </a>
+                        </p>
+                        }
+                      </ion-label>
+                      <ion-text>
+                        <a [routerLink]="['/contracts', invoice?.contract_uuid]">
+                          {{invoice?.contract?.name || 'Unknown Contract'}}
+                        </a>
+                      </ion-text>
+                      <ion-buttons slot="end">
+                        <app-ellipsis-vertical-popover>
+                          <ion-item [routerLink]="['/invoices', invoice?.uuid]" button>
+                            View
+                          </ion-item>
+                          <ion-item [routerLink]="['/invoices', invoice?.uuid, 'edit']" button>
+                            Edit
+                          </ion-item>
+                          <ion-item (click)="delete(invoice)" button>
+                            <ion-text color="danger">
+                              Delete
+                            </ion-text>
+                          </ion-item>
+                        </app-ellipsis-vertical-popover>
+                      </ion-buttons>
+                    </ion-item>
+                  }
                 }
               }
             </ion-list>

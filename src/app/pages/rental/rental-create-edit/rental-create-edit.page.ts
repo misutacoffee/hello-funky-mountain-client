@@ -72,7 +72,7 @@ readonly currencyMaskOptions: MaskitoOptions = {
   contractModalTrigger:string = uuid();
   equipmentModalTrigger:string = uuid();
 
-  isLoading = signal<boolean>(false);
+  isLoading = signal<boolean>(true);
   data = signal<any>(null);
 
   contract = signal<any>(null);

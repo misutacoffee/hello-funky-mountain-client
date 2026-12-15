@@ -37,6 +37,7 @@ export class EquipmentIndexPage implements OnInit {
   });
   filteredEquipment = computed(() => this.equipmentServ.filterEquipment(this.equipment(), this.filterOptions()));
   displayEquipment = computed(() => this.filteredEquipment()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  isLoading = signal<boolean>(true);
   constructor() { 
     addIcons({addOutline});
   }
@@ -45,8 +46,10 @@ export class EquipmentIndexPage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.isLoading.set(true);
     const data:any = this.user() ? await this.equipmentServ.index() : null;
     this.data.set(data);
+    this.isLoading.set(false);
   }
 
   async delete(equipment:any){

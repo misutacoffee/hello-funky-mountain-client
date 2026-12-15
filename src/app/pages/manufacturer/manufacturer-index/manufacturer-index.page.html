@@ -12,7 +12,7 @@
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-toolbar color="transparent">
           <ion-label>
-            <ion-title>
+            <ion-title color="primary">
               Manufacturers
             </ion-title>
           </ion-label>
@@ -25,47 +25,51 @@
         <ion-card>
           <ion-card-content>
             <ion-list>
-              @if(displayManufacturers() && displayManufacturers()?.length !== 0){
-                @for(manufacturer of displayManufacturers(); track manufacturer.uuid){
-                  <ion-item>
-                    <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/manufacturers', manufacturer?.uuid]" color="primary">
-                        View
-                      </ion-button>
-                    </ion-buttons>
-                    <ion-label>
-                      <h2>
-                        {{manufacturer?.name ?? 'Unknown Manufacturer'}}
-                      </h2>
-                      @if(manufacturer?.description && manufacturer?.description != ''){
-                        <p>
-                          {{manufacturer?.description}}
-                        </p>
-                      }
-                    </ion-label>
-                    <ion-buttons slot="end">
-                      <app-ellipsis-vertical-popover>
-                        <ion-item [routerLink]="['/manufacturers', manufacturer?.uuid]" button>
-                          View 
-                        </ion-item>
-                        <ion-item [routerLink]="['/manufacturers', manufacturer?.uuid, 'edit']" button>
-                          Edit 
-                        </ion-item>
-                        <ion-item (click)="delete(manufacturer)" button>
-                          <ion-text color="danger">
-                            Delete
-                          </ion-text>
-                        </ion-item>
-                      </app-ellipsis-vertical-popover>
-                    </ion-buttons>
-                  </ion-item>
-                }
+              @if(isLoading()){
+                <app-manufacturer-list-item-skeleton-text></app-manufacturer-list-item-skeleton-text>
               }@else{
-                <ion-item>
-                  <ion-label>
-                    No Manufacturers Available
-                  </ion-label>
-                </ion-item>
+                @if(!displayManufacturers() || displayManufacturers()?.length == 0){
+                  <ion-item>
+                    <ion-label>
+                      No Manufacturers Available
+                    </ion-label>
+                  </ion-item>
+                }@else{
+                  @for(manufacturer of displayManufacturers(); track manufacturer.uuid){
+                    <ion-item>
+                      <ion-buttons slot="start">
+                        <ion-button [routerLink]="['/manufacturers', manufacturer?.uuid]" color="primary">
+                          View
+                        </ion-button>
+                      </ion-buttons>
+                      <ion-label>
+                        <h2>
+                          {{manufacturer?.name ?? 'Unknown Manufacturer'}}
+                        </h2>
+                        @if(manufacturer?.description && manufacturer?.description != ''){
+                          <p>
+                            {{manufacturer?.description}}
+                          </p>
+                        }
+                      </ion-label>
+                      <ion-buttons slot="end">
+                        <app-ellipsis-vertical-popover>
+                          <ion-item [routerLink]="['/manufacturers', manufacturer?.uuid]" button>
+                            View 
+                          </ion-item>
+                          <ion-item [routerLink]="['/manufacturers', manufacturer?.uuid, 'edit']" button>
+                            Edit 
+                          </ion-item>
+                          <ion-item (click)="delete(manufacturer)" button>
+                            <ion-text color="danger">
+                              Delete
+                            </ion-text>
+                          </ion-item>
+                        </app-ellipsis-vertical-popover>
+                      </ion-buttons>
+                    </ion-item>
+                  }
+                }
               }
             </ion-list>
           </ion-card-content>
