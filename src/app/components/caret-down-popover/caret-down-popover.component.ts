@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, input, OnInit } from '@angular/core';
 import { IonButton, IonContent, IonIcon, IonItem, IonList, IonPopover, IonText } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { caretDownOutline } from 'ionicons/icons';
@@ -14,6 +14,7 @@ import { v4 as uuid } from 'uuid';
 })
 export class CaretDownPopoverComponent  implements OnInit {
   trigger:string = uuid();
+  color = input<string>('');
   constructor() { 
     addIcons({caretDownOutline});
   }

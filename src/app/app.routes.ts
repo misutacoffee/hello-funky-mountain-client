@@ -201,7 +201,7 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/profile/profile-edit/profile-edit.page').then( m => m.ProfileEditPage)
       },
       {
-        path: 'rental-equipment', 
+        path: 'rentals/:uuid/rental-equipment', 
         children: [
           {
             path: '',

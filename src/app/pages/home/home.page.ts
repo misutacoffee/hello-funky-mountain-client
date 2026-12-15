@@ -71,7 +71,7 @@ export class HomePage implements OnInit {
   });
   displayRentals = signal<any>(null);
   loadedRentals = signal<any>(null);
-  isLoading:boolean = false;
+  isLoading = signal<any>(false);
 
   constructor() { 
     addIcons({addOutline, notificationsOutline, mailOutline});
@@ -86,8 +86,10 @@ export class HomePage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.isLoading.set(true);
     const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
     this.data.set(data);
+    this.isLoading.set(false);
   }
 
   items: string[] = [];

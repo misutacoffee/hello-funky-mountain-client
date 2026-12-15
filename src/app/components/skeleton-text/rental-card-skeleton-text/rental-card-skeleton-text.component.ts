@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, input, OnInit } from '@angular/core';
 import { IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonItem, IonLabel, IonList, IonSkeletonText, IonText } from '@ionic/angular';
 import { EllipsisVerticalPopoverComponent } from '../../ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 
@@ -12,7 +12,7 @@ import { EllipsisVerticalPopoverComponent } from '../../ellipsis-vertical-popove
   ],
 })
 export class RentalCardSkeletonTextComponent  implements OnInit {
-
+  iterations = input<any>(3);
   constructor() { 
   }
 
