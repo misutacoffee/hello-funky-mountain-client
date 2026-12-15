@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, computed } from '@angular/core';
+import { Component, inject, OnInit, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -7,6 +7,9 @@ import {
   IonList, IonLabel, IonNote, IonRow, IonSelect, IonSelectOption, IonTextarea,
   IonTitle, IonToolbar, IonText,
   IonSearchbar,
+  IonInfiniteScroll,
+  IonInfiniteScrollContent,
+  InfiniteScrollCustomEvent,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline, mailOutline, notificationsOutline } from 'ionicons/icons';
@@ -19,6 +22,7 @@ import { ToastService } from '../../services/toast.service';
 import { EllipsisVerticalPopoverComponent } from '../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 import { RentalService } from '../../services/rental.service';
 import { AlertService } from '../../services/alert.service';
+import { RentalCardSkeletonTextComponent } from '../../components/skeleton-text/rental-card-skeleton-text/rental-card-skeleton-text.component';
 
 @Component({
   selector: 'app-home',
@@ -29,7 +33,7 @@ import { AlertService } from '../../services/alert.service';
     IonLabel, FormsModule, IonGrid, IonRow, IonCol, IonCard, IonCardHeader, IonCardTitle,
     IonCardSubtitle, IonCardContent, IonButton, IonButtons, IonIcon, IonInput, IonLabel, IonItem, 
     IonSelect, IonSelectOption, IonTextarea, RouterLink, IonNote, IonText, EllipsisVerticalPopoverComponent, 
-    IonSearchbar, 
+    IonSearchbar, IonInfiniteScroll, IonInfiniteScrollContent, RentalCardSkeletonTextComponent, 
   ]
 })
 export class HomePage implements OnInit {
@@ -60,9 +64,22 @@ export class HomePage implements OnInit {
     rental?.end_date && 
     new Date(rental?.end_date) > this.today
   ));
+  batchSize:number = 12;
+  searchQuery = signal<any>(null);
+  filterOptions = signal<any>({
+    searchQuery: this.searchQuery(), 
+  });
+  displayRentals = signal<any>(null);
+  loadedRentals = signal<any>(null);
+  isLoading:boolean = false;
 
   constructor() { 
-    addIcons({addOutline, notificationsOutline, mailOutline})
+    addIcons({addOutline, notificationsOutline, mailOutline});
+    effect(() => {
+      if(this.searchQuery()){
+        this.filterOptions.set({...this.filterOptions(), searchQuery: this.searchQuery() || null});
+      }
+    });
   }
 
   ngOnInit() {
@@ -73,8 +90,27 @@ export class HomePage implements OnInit {
     this.data.set(data);
   }
 
+  items: string[] = [];
+  private generateItems() {
+    const count = this.items.length + 1;
+    for (let i = 0; i < 50; i++) {
+      this.items.push(`Item ${count + i}`);
+    }
+  }
+
+  loadRentals(){
+    const count = this.loadedRentals()?.length ?? 0 + 1;
+  }
+
+  onIonInfinite(event: InfiniteScrollCustomEvent) {
+    this.generateItems();
+    setTimeout(() => {
+      event.target.complete();
+    }, 500);
+  }
+
   searchRentals(event:any){
-    
+    const query = event.detail.value;
   }
 
   async deleteRental(rental:any){

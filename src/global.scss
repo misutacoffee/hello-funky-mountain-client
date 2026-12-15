@@ -9,6 +9,34 @@
  * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
+/* Scoped components require higher specificity to customize */
+
+ion-skeleton-text.skeleton-primary {
+  --background-rgb: var(--ion-color-primary-rgb);
+}
+
+ion-skeleton-text {
+  height: 12px;
+}
+
+ion-searchbar.searchbar {
+  --background: var(--ion-item-background);
+  // --color: #fff;
+  // --placeholder-color: #fff;
+  --icon-color: var(--ion-color-primary);
+  --clear-button-color: var(--ion-color-primary);
+  --box-shadow: none;
+  --border-radius: 4px;
+}
+
+ion-searchbar.ios.searchbar {
+  --cancel-button-color: #19422d;
+}
+
+ion-searchbar.md.searchbar {
+  --cancel-button-color: var(--ion-color-primary);
+}
+
  .transparent-card{
   
  }
