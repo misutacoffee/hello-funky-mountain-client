@@ -14,6 +14,7 @@ import { RouterLink } from '@angular/router';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
+import { ManufacturerListItemSkeletonTextComponent } from '../../../components/skeleton-text/manufacturer-list-item-skeleton-text/manufacturer-list-item-skeleton-text.component';
 
 @Component({
   selector: 'app-manufacturer-index',
@@ -23,7 +24,7 @@ import { ToastService } from '../../../services/toast.service';
     IonContent, IonHeader, RouterLink, IonTitle, IonBreadcrumb, BreadcrumbsComponent, 
     IonToolbar, IonGrid, IonRow, IonCol, IonItem, IonCard, IonCardContent, 
     IonList, IonLabel, IonButtons, IonButton, IonIcon, IonCardTitle, IonNote, IonText, 
-    CommonModule, FormsModule, EllipsisVerticalPopoverComponent, 
+    CommonModule, FormsModule, EllipsisVerticalPopoverComponent, ManufacturerListItemSkeletonTextComponent, 
   ]
 })
 export class ManufacturerIndexPage implements OnInit {

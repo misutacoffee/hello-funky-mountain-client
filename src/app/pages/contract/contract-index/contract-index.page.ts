@@ -11,6 +11,7 @@ import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-v
 import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
 import { AuthService } from '../../../services/auth.service';
+import { ContractListItemSkeletonTextComponent } from '../../../components/skeleton-text/contract-list-item-skeleton-text/contract-list-item-skeleton-text.component';
 
 @Component({
   selector: 'app-contract-index',
@@ -20,7 +21,7 @@ import { AuthService } from '../../../services/auth.service';
     CommonModule, FormsModule, BreadcrumbsComponent, RouterLink, EllipsisVerticalPopoverComponent, 
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
     IonCardContent, IonList, IonItem, IonTitle, IonButtons, IonButton, IonIcon, IonLabel, 
-    IonNote, IonText, IonBreadcrumb, 
+    IonNote, IonText, IonBreadcrumb, ContractListItemSkeletonTextComponent, 
   ]
 })
 export class ContractIndexPage implements OnInit {

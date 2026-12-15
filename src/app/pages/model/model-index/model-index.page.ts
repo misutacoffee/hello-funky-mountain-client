@@ -15,6 +15,7 @@ import { addOutline } from 'ionicons/icons';
 import { ManufacturerService } from '../../../services/manufacturer.service';
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
+import { ModelListItemSkeletonTextComponent } from '../../../components/skeleton-text/model-list-item-skeleton-text/model-list-item-skeleton-text.component';
 
 @Component({
   selector: 'app-model-index',
@@ -24,7 +25,7 @@ import { ToastService } from '../../../services/toast.service';
     CommonModule, FormsModule, BreadcrumbsComponent, RouterLink, 
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
     IonCardContent, IonList, IonItem, IonLabel, IonNote, IonButtons, IonButton, IonIcon, 
-    IonText, IonBreadcrumb, EllipsisVerticalPopoverComponent, 
+    IonText, IonBreadcrumb, EllipsisVerticalPopoverComponent, ModelListItemSkeletonTextComponent, 
   ]
 })
 export class ModelIndexPage implements OnInit {

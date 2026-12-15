@@ -11,6 +11,7 @@ import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-v
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
 import { AuthService } from '../../../services/auth.service';
+import { EquipmentListItemSkeletonTextComponent } from '../../../components/skeleton-text/equipment-list-item-skeleton-text/equipment-list-item-skeleton-text.component';
 
 @Component({
   selector: 'app-equipment-index',
@@ -19,7 +20,7 @@ import { AuthService } from '../../../services/auth.service';
   imports: [
     IonContent, IonHeader, IonCard, IonCardContent, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonList, 
     IonItem, IonLabel, CommonModule, FormsModule, RouterLink, IonIcon, EllipsisVerticalPopoverComponent, 
-    BreadcrumbsComponent, IonBreadcrumb, IonButtons, IonButton, IonText, 
+    BreadcrumbsComponent, IonBreadcrumb, IonButtons, IonButton, IonText, EquipmentListItemSkeletonTextComponent, 
   ]
 })
 export class EquipmentIndexPage implements OnInit {
