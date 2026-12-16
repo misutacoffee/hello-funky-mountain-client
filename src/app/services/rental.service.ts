@@ -13,18 +13,15 @@ export class RentalService {
   private rentalEquipmentServ = inject(RentalEquipmentService);
   user = computed(() => this.authServ.user());
   
-  filterRentals(rentals:any, filterOptions:any){
-    const startDate = filterOptions?.startDate || null;
-    const endDate = filterOptions?.endDate || null;
+  filterRentals(data:any, filterOptions:any){
+    let rentals:any = data?.sort((a:Rental, b:Rental) => a.name.localeCompare(b.name));
     const incompleteOnly = filterOptions?.incompleteOnly || false;
-    return rentals?.sort((a:Rental, b:Rental) => a.name.localeCompare(b.name));
-    // today = new Date();
-    // rentals = computed(() => this.data()?.rentals || []);
-    // activeRentals = computed(() => this.rentals()?.filter((rental:any) => 
-    //   !rental?.is_complete && 
-    //   rental?.end_date && 
-    //   new Date(rental?.end_date) > this.today
-    // ));
+    if(incompleteOnly){
+      rentals = rentals?.filter((rental:Rental) => !rental?.is_complete);
+      return rentals?.sort((a:any, b:any) => new Date(a?.end_date).getTime() > new Date().getTime());
+    }else{
+      return rentals
+    }
   }
 
   createNew(){

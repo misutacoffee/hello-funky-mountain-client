@@ -56,16 +56,10 @@ export class HomePage implements OnInit {
   user = computed(() => this.authServ.user());
   messages = computed(() => this.data()?.messages || []);
   notifications = computed(() => this.data()?.notifications || []);
-
-  // RENTALS 
   rentals = computed(() => this.data()?.rentals || []);
   batchSize:number = 12;
-  today = new Date();
   filterOptions = signal<any>({
     incompleteOnly: true, 
-    today: this.today, 
-    startDate: this.today, 
-    endDate: this.today, 
   });
   displayRentals = signal<any>(null);
   loadedRentals = signal<any>(null);
@@ -103,20 +97,12 @@ export class HomePage implements OnInit {
     }
   }
 
-  items: string[] = [];
-  private generateItems() {
-    const count = this.items.length + 1;
-    for (let i = 0; i < 50; i++) {
-      this.items.push(`Item ${count + i}`);
-    }
-  }
-
   loadRentals(){
-    const count = this.loadedRentals()?.length ?? 0 + 1;
+    // 
   }
 
   onIonInfinite(event: InfiniteScrollCustomEvent) {
-    this.generateItems();
+    // 
     setTimeout(() => {
       event.target.complete();
     }, 500);
