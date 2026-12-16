@@ -4,7 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { 
   IonContent, IonHeader, IonTitle, IonBreadcrumb, IonToolbar, IonGrid, 
   IonRow, IonCol, IonItem, IonCard, IonCardContent, IonList, IonLabel, 
-  IonButtons, IonButton, IonIcon, IonCardTitle, IonNote, IonText, 
+  IonButtons, IonButton, IonIcon, IonCardTitle, IonNote, IonText,
+  IonInfiniteScroll,
+  IonInfiniteScrollContent, 
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline, ellipsisVerticalOutline } from 'ionicons/icons';
@@ -25,6 +27,7 @@ import { ManufacturerListItemSkeletonTextComponent } from '../../../components/s
     IonToolbar, IonGrid, IonRow, IonCol, IonItem, IonCard, IonCardContent, 
     IonList, IonLabel, IonButtons, IonButton, IonIcon, IonCardTitle, IonNote, IonText, 
     CommonModule, FormsModule, EllipsisVerticalPopoverComponent, ManufacturerListItemSkeletonTextComponent, 
+    IonInfiniteScroll, IonInfiniteScrollContent, 
   ]
 })
 export class ManufacturerIndexPage implements OnInit {

@@ -4,7 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { 
   IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
   IonCardContent, IonList, IonItem, IonLabel, IonNote, IonButtons, IonButton, IonIcon, 
-  IonText, IonBreadcrumb, 
+  IonText, IonBreadcrumb,
+  IonInfiniteScroll,
+  IonInfiniteScrollContent, 
  } from '@ionic/angular';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -26,6 +28,7 @@ import { ModelListItemSkeletonTextComponent } from '../../../components/skeleton
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
     IonCardContent, IonList, IonItem, IonLabel, IonNote, IonButtons, IonButton, IonIcon, 
     IonText, IonBreadcrumb, EllipsisVerticalPopoverComponent, ModelListItemSkeletonTextComponent, 
+    IonInfiniteScroll, IonInfiniteScrollContent, 
   ]
 })
 export class ModelIndexPage implements OnInit {

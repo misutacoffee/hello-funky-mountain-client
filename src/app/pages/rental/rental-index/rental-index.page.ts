@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonRow, IonText, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline } from 'ionicons/icons';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
@@ -19,9 +19,9 @@ import { RentalListItemSkeletonTextComponent } from '../../../components/skeleto
   styleUrls: ['./rental-index.page.scss'],
   imports: [
     CommonModule, FormsModule, BreadcrumbsComponent, RouterLink, EllipsisVerticalPopoverComponent, 
-    IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
+    IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, IonInfiniteScrollContent, 
     IonCardContent, IonList, IonItem, IonTitle, IonButtons, IonButton, IonIcon, IonLabel, 
-    IonNote, IonText, IonBreadcrumb, RentalListItemSkeletonTextComponent, 
+    IonNote, IonText, IonBreadcrumb, RentalListItemSkeletonTextComponent, IonInfiniteScroll, 
   ]
 })
 export class RentalIndexPage implements OnInit {
@@ -42,6 +42,7 @@ export class RentalIndexPage implements OnInit {
   filteredRentals = computed(() => this.rentalServ.filterRentals(this.rentals(), this.filterOptions()));
   displayRentals = computed(() => this.filteredRentals()?.sort((a:any, b:any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
   isLoading = signal<boolean>(true);
+  pageInit = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline});
   }
@@ -54,12 +55,18 @@ export class RentalIndexPage implements OnInit {
     if(!this.user()){
       this.data.set(null);
       this.isLoading.set(false);
+      this.pageInit.set(true);
     }else{
       this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
       const data = this.contractUuid ? await this.rentalServ.indexByContract(this.contractUuid) : await this.rentalServ.index();
       this.data.set(data);
       this.isLoading.set(false);
+      this.pageInit.set(true);
     }
+  }
+
+  loadRentals(){
+    // 
   }
 
   async delete(rental:any){

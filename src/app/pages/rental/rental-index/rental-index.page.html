@@ -45,7 +45,7 @@
         <ion-card>
           <ion-card-content>
             <ion-list>
-              @if(isLoading()){
+              @if(!pageInit()){
                 <app-rental-list-item-skeleton-text></app-rental-list-item-skeleton-text>
               }@else{
                 @if(!displayRentals() || displayRentals()?.length == 0){
@@ -102,6 +102,11 @@
             </ion-list>
           </ion-card-content>
         </ion-card>
+        @if(isLoading()){
+          <ion-infinite-scroll>
+            <ion-infinite-scroll-content></ion-infinite-scroll-content>
+          </ion-infinite-scroll>
+        }
       </ion-col>
     </ion-row>
   </ion-grid>

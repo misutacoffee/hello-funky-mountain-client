@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonRow, IonText, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 import { ContractService } from '../../../services/contract.service';
 import { addIcons } from 'ionicons';
 import { addOutline } from 'ionicons/icons';
@@ -22,6 +22,7 @@ import { ContractListItemSkeletonTextComponent } from '../../../components/skele
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
     IonCardContent, IonList, IonItem, IonTitle, IonButtons, IonButton, IonIcon, IonLabel, 
     IonNote, IonText, IonBreadcrumb, ContractListItemSkeletonTextComponent, 
+    IonInfiniteScroll, IonInfiniteScrollContent, 
   ]
 })
 export class ContractIndexPage implements OnInit {

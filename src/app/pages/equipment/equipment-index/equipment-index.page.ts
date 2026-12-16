@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonCard, IonCardContent, IonTitle, IonToolbar, IonGrid, IonRow, IonIcon, IonCol, IonList, IonItem, IonLabel, IonBreadcrumb, IonButtons, IonButton, IonText } from '@ionic/angular';
+import { IonContent, IonHeader, IonCard, IonCardContent, IonTitle, IonToolbar, IonGrid, IonRow, IonIcon, IonCol, IonList, IonItem, IonLabel, IonBreadcrumb, IonButtons, IonButton, IonText, IonInfiniteScroll, IonInfiniteScrollContent } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { EquipmentService } from '../../../services/equipment.service';
@@ -21,6 +21,7 @@ import { EquipmentListItemSkeletonTextComponent } from '../../../components/skel
     IonContent, IonHeader, IonCard, IonCardContent, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonList, 
     IonItem, IonLabel, CommonModule, FormsModule, RouterLink, IonIcon, EllipsisVerticalPopoverComponent, 
     BreadcrumbsComponent, IonBreadcrumb, IonButtons, IonButton, IonText, EquipmentListItemSkeletonTextComponent, 
+    IonInfiniteScroll, IonInfiniteScrollContent, 
   ]
 })
 export class EquipmentIndexPage implements OnInit {
