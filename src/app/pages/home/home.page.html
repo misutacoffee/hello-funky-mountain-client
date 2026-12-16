@@ -96,33 +96,39 @@
               }
             </ion-card>
           </ion-col>
-          <ion-col size="12" size-sm="6" size-md="5" class="ion-padding">
-            <ion-item [routerLink]="['/notifications']" color="transparent" button>
-              <ion-note slot="start">
-                <ion-icon name="notifications-outline"></ion-icon>
-              </ion-note>
-              <ion-label class="text-ellipsis">
-                <ion-note>
-                  Notifications
-                </ion-note>
-              </ion-label>
-              <ion-note slot="end">
-                {{notifications()?.length || 0}}
-              </ion-note>
-            </ion-item>
-            <ion-item [routerLink]="['/messages']" color="transparent" button>
-              <ion-note slot="start">
-                <ion-icon name="mail-outline"></ion-icon>
-              </ion-note>
-              <ion-label class="text-ellipsis">
-                <ion-note>
-                  Messages
-                </ion-note>
-              </ion-label>
-              <ion-note slot="end">
-                {{messages()?.length || 0}}
-              </ion-note>
-            </ion-item>
+          <ion-col size="12" size-sm="6" size-md="5">
+            <ion-card>
+              <ion-card-content>
+                <ion-list>
+                  <ion-item [routerLink]="['/notifications']" button>
+                    <ion-note slot="start">
+                      <ion-icon name="notifications-outline"></ion-icon>
+                    </ion-note>
+                    <ion-label class="text-ellipsis">
+                      <ion-note>
+                        Notifications
+                      </ion-note>
+                    </ion-label>
+                    <ion-note slot="end">
+                      {{notifications()?.length || 0}}
+                    </ion-note>
+                  </ion-item>
+                  <ion-item [routerLink]="['/messages']" button>
+                    <ion-note slot="start">
+                      <ion-icon name="mail-outline"></ion-icon>
+                    </ion-note>
+                    <ion-label class="text-ellipsis">
+                      <ion-note>
+                        Messages
+                      </ion-note>
+                    </ion-label>
+                    <ion-note slot="end">
+                      {{messages()?.length || 0}}
+                    </ion-note>
+                  </ion-item>
+                </ion-list>
+              </ion-card-content>
+            </ion-card>
           </ion-col>
         </ion-row>
         @if(!user()){
