@@ -15,8 +15,8 @@
             Notifications
           </ion-title>
           <ion-buttons slot="end">
-            <ion-button (click)="dismissAllNotifications()" color="primary">
-              Clear All
+            <ion-button [disabled]="!notifications() || notifications()?.length == 0" (click)="dismissAllNotifications()" color="primary">
+              Dismiss All
             </ion-button>
           </ion-buttons>
         </ion-toolbar>

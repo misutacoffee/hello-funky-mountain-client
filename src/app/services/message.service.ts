@@ -18,21 +18,29 @@ export class MessageService {
 
   createNew(){
     return {
-      name: '',
-      description: '',
-      note: '',
-      is_active: '',
+      message: '',
+      sent_date: '',
+      read_date: '',
+      archived_date: '',
+      deleted_date: '',
+      marked_as_read: '',
+      sent_by_uuid: '',
+      sent_to_uuid: '',
       uuid: uuid(), 
     }
   }
 
   buildForm(message:any = null){
     return new FormGroup({
-      name: new FormControl(message?.name || '', [Validators.required]),
-      description: new FormControl(message?.description || ''),
-      note: new FormControl(message?.note || ''),
-      is_active: new FormControl(message?.is_active || true, [Validators.required]),
-      uuid: new FormControl(message?.uuid || '', [Validators.required]),
+      message: new FormControl(message?.message, [Validators.required]),
+      sent_date: new FormControl(message?.sent_date),
+      read_date: new FormControl(message?.read_date),
+      archived_date: new FormControl(message?.archived_date),
+      deleted_date: new FormControl(message?.deleted_date),
+      marked_as_read: new FormControl(message?.marked_as_read),
+      sent_by_uuid: new FormControl(message?.sent_by_uuid, [Validators.required]),
+      sent_to_uuid: new FormControl(message?.sent_to_uuid, [Validators.required]),
+      uuid: new FormControl(message?.uuid, [Validators.required]),
     }); 
   }
 

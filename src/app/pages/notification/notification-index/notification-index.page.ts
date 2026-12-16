@@ -47,12 +47,13 @@ export class NotificationIndexPage implements OnInit {
   }
 
   async dismissNotification(data:any){
+    const form = this.notificationServ.buildForm(data)?.value;
     const date = new Date().toISOString();
-    const notification = data;
+    const notification = {...form, dismissed_date: date};
     const results:any = await this.notificationServ.update(notification);
     if(results?.success){
-      this.toast.present(results?.message || "Notification successfully dismissed.");
-      // filter 
+      this.toast.present("Notification successfully dismissed.");
+        this.data.set({...this.data, notifications: this.notifications()?.filter((n:any) => n.uuid != notification.uuid)});
     }else{
       this.toast.present(results?.message || "An error has occurred.");
     }
@@ -68,6 +69,7 @@ export class NotificationIndexPage implements OnInit {
       if(results?.success){
         this.toast.present(results?.message || "All notifications successfully dismissed.");
         this.data.set({...this.data, notifications: []});
+        this.navServ.back();
       }
     }
   }

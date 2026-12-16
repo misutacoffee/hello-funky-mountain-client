@@ -18,21 +18,27 @@ export class NotificationService {
 
   createNew(){
     return {
-      name: '',
-      description: '',
-      note: '',
-      is_active: '',
+      url: null,
+      title: null,
+      description: null,
+      read_date: null,
+      dismissed_date: null,
+      is_read: null,
+      user_uuid: null,
       uuid: uuid(), 
     }
   }
 
   buildForm(notification:any = null){
     return new FormGroup({
-      name: new FormControl(notification?.name || '', [Validators.required]),
-      description: new FormControl(notification?.description || ''),
-      note: new FormControl(notification?.note || ''),
-      is_active: new FormControl(notification?.is_active || true, [Validators.required]),
-      uuid: new FormControl(notification?.uuid || '', [Validators.required]),
+      url: new FormControl(notification?.url),
+      title: new FormControl(notification?.title),
+      description: new FormControl(notification?.description),
+      read_date: new FormControl(notification?.read_date),
+      dismissed_date: new FormControl(notification?.dismissed_date),
+      is_read: new FormControl(notification?.is_read),
+      user_uuid: new FormControl(notification?.user_uuid, [Validators.required]),
+      uuid: new FormControl(notification?.uuid, [Validators.required]),
     }); 
   }
 

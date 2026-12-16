@@ -5,6 +5,8 @@ import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCardH
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NotificationService } from '../../../services/notification.service';
+import { ToastService } from '../../../services/toast.service';
+import { NavService } from '../../../services/nav.service';
 
 @Component({
   selector: 'app-notification-show',
@@ -20,6 +22,8 @@ import { NotificationService } from '../../../services/notification.service';
 export class NotificationShowPage implements OnInit {
   private activatedRoute = inject(ActivatedRoute);
   private notificationServ = inject(NotificationService);
+  private toast = inject(ToastService);
+  private navServ = inject(NavService);
   data = signal<any>(null);
   notification = computed(() => this.data()?.notification);
   constructor() { }
@@ -33,8 +37,16 @@ export class NotificationShowPage implements OnInit {
     this.data.set(data);
   }
 
-  dismissNotification(notification:any){
-    
+  async dismissNotification(data:any){
+    const form = this.notificationServ.buildForm(data).value;
+    const notification = {...form, dismissed_date: new Date().toISOString()}
+    const results:any = await this.notificationServ.update(notification);
+    if(results?.success){
+      this.toast.present("Notification successfully dismissed.");
+      this.navServ.back();
+    }else{
+      this.toast.present(results?.message || "An error has occured.");
+    }
   }
 
 }
