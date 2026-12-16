@@ -2,13 +2,14 @@ import { Service, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { v4 as uuid } from 'uuid';
 import { ApiService } from './api.service';
+import { Manufacturer } from '../interfaces/manufacturer';
 
 @Service()
 export class ManufacturerService {
   private apiServ = inject(ApiService);
 
   filterManufacturers(manufacturers:any, filterOptions:any){
-    let filtered:any = manufacturers;
+    let filtered:any = manufacturers?.sort((a:Manufacturer, b:Manufacturer) => a.name?.localeCompare(b.name));
     if(filterOptions?.activeOnly){
       filtered = filtered?.filter((manufacturer:any) => manufacturer?.is_active);
     }

@@ -1,5 +1,5 @@
 export interface Manufacturer {
-  name: string | null;
+  name: string;
   description: string | null;
   note: string | null;
   website: string | null;

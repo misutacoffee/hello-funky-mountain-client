@@ -1,5 +1,5 @@
 export interface Invoice {
-  title: string | null;
+  title: string;
   purchase_order_number: string | null; 
   invoice_date: string | null; 
   sub_total: string | null;

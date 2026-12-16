@@ -12,12 +12,12 @@ export class ContractService {
   user = computed(() => this.authServ.user());
   
   filterContracts(contracts:any[], filterOptions:any){
-    return contracts
+    return contracts?.sort((a:Contract, b:Contract) => a.name.localeCompare(b.name));
   }
 
   createNew():Contract{
     return {
-      name: null, 
+      name: '', 
       display_name: null, 
       phone: null, 
       email: null, 

@@ -68,7 +68,7 @@
                       </ion-buttons>
                       <ion-label>
                         <h2>
-                          {{invoice?.id ? `Invoice ID#${invoice?.id}` : 'Unlinked Invoice'}}
+                          {{invoice?.title || 'Unlinked Invoice'}}
                         </h2>
                         @if(invoice?.rental){
                           <p>

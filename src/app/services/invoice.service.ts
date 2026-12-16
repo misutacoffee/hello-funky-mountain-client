@@ -3,6 +3,7 @@ import { ApiService } from './api.service';
 import { AuthService } from './auth.service';
 import { v4 as uuid } from 'uuid';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Invoice } from '../interfaces/invoice';
 
 @Service()
 export class InvoiceService {
@@ -11,7 +12,7 @@ export class InvoiceService {
   user = computed(() => this.authServ.user());
   
   filterInvoices(invoices:any, filterOptions:any){
-    return invoices
+    return invoices?.sort((a:Invoice, b:Invoice) => a.title.localeCompare(b.title));
   }
 
   createNew(values:any = null){

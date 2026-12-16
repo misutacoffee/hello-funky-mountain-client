@@ -1,5 +1,5 @@
 export interface Rental {
-  name: string | null;
+  name: string;
   start_date: string | null;
   end_date: string | null;
   return_date: string | null;

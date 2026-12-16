@@ -19,6 +19,7 @@ import { ManufacturerService } from '../../../services/manufacturer.service';
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
 import { ModelListItemSkeletonTextComponent } from '../../../components/skeleton-text/model-list-item-skeleton-text/model-list-item-skeleton-text.component';
+import { Model } from '../../../interfaces/model';
 
 @Component({
   selector: 'app-model-index',
@@ -50,8 +51,9 @@ export class ModelIndexPage implements OnInit {
     activeOnly: this.activeOnly(), 
   });
   filteredModels = computed(() => this.filterModels(this.models(), this.filterOptions()));
-  displayModels = computed(() => this.filteredModels()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  displayModels = signal<any>(null);
   isLoading = signal<boolean>(true);
+  searchResults = signal<any>(null);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
@@ -61,6 +63,11 @@ export class ModelIndexPage implements OnInit {
       if(this.data()){
         this.manufacturer.set(this.data()?.manufacturer || null);
         this.models.set(this.data()?.models || null);
+      }
+      if(this.searchResults()){
+        this.displayModels.set(this.searchResults());
+      }else{
+        this.displayModels.set(this.filteredModels());
       }
     });
   }
@@ -77,11 +84,17 @@ export class ModelIndexPage implements OnInit {
   }
 
   searchModels(event:any){
-    // 
+    const query = event?.detail?.value;
+    if(query && query !== ''){
+      const results = this.models()?.filter((model:Model) => model.name?.toLowerCase().includes(query?.toLowerCase()));
+      this.searchResults.set(results ?? null);
+    }else{
+      this.searchResults.set(null);
+    }
   }
 
   filterModels(models:any, filterOptions:any){
-    let filtered:any = models;
+    let filtered:any = models?.sort((a:Model, b:Model) => a.name.localeCompare(b.name));
     if(filterOptions?.activeOnly){
       filtered = filtered?.filter((model:any) => model?.is_active);
     }

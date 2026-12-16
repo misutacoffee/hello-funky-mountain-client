@@ -1,5 +1,5 @@
 export interface Contract {
-  name: string | null;
+  name: string;
   display_name: string | null;
   phone: string | null; 
   email: string | null;

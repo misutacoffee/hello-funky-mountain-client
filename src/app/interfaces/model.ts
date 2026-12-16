@@ -1,5 +1,5 @@
 export interface Model {
-  name: string | null;
+  name: string;
   type: string | null;
   description: string | null;
   note: string | null;

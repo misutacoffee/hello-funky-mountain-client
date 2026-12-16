@@ -1,5 +1,5 @@
 export interface Equipment {
-  name: string | null;
+  name: string;
   serial_number: string | null;
   type: string | null; 
   description: string | null;

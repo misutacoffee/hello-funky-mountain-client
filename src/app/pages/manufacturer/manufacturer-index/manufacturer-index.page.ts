@@ -18,6 +18,7 @@ import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-v
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
 import { ManufacturerListItemSkeletonTextComponent } from '../../../components/skeleton-text/manufacturer-list-item-skeleton-text/manufacturer-list-item-skeleton-text.component';
+import { Manufacturer } from '../../../interfaces/manufacturer';
 
 @Component({
   selector: 'app-manufacturer-index',
@@ -38,18 +39,24 @@ export class ManufacturerIndexPage implements OnInit {
   data = signal<any>(null);
   manufacturers = computed(() => this.data()?.manufacturers);
   filteredManufacturers = computed(() => this.manufacturerServ.filterManufacturers(this.manufacturers(), this.filterOptions()));
-  displayManufacturers = computed(() => this.filteredManufacturers()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  displayManufacturers = signal<any>(null);
   filterOptions = signal<any>({
     activeOnly: true, 
   });
   activeOnly = signal<boolean>(true);
   isLoading = signal<boolean>(true);
+  searchResults = signal<any>(null);
   constructor() { 
     addIcons({addOutline, ellipsisVerticalOutline});
     effect(() => {
       this.filterOptions.set({
         activeOnly: this.activeOnly(), 
       });
+      if(this.searchResults()){
+        this.displayManufacturers.set(this.searchResults());
+      }else{
+        this.displayManufacturers.set(this.filteredManufacturers());
+      }
     });
   }
 
@@ -64,7 +71,13 @@ export class ManufacturerIndexPage implements OnInit {
   }
 
   searchManufacturers(event:any){
-    // 
+    const query = event?.detail?.value;
+    if(query && query !== ''){
+      const results = this.manufacturers()?.filter((manufacturer:Manufacturer) => manufacturer.name.toLowerCase().includes(query.toLowerCase()));
+      this.searchResults.set(results);
+    }else{
+      this.searchResults.set(null);
+    }
   }
 
   async delete(manufacturer:any){

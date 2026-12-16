@@ -4,6 +4,7 @@ import { AuthService } from './auth.service';
 import { v4 as uuid } from 'uuid';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { RentalEquipmentService } from './rental-equipment.service';
+import { Rental } from '../interfaces/rental';
 
 @Service()
 export class RentalService {
@@ -13,8 +14,17 @@ export class RentalService {
   user = computed(() => this.authServ.user());
   
   filterRentals(rentals:any, filterOptions:any){
-    let filtered:any = rentals;
-    return filtered
+    const startDate = filterOptions?.startDate || null;
+    const endDate = filterOptions?.endDate || null;
+    const incompleteOnly = filterOptions?.incompleteOnly || false;
+    return rentals?.sort((a:Rental, b:Rental) => a.name.localeCompare(b.name));
+    // today = new Date();
+    // rentals = computed(() => this.data()?.rentals || []);
+    // activeRentals = computed(() => this.rentals()?.filter((rental:any) => 
+    //   !rental?.is_complete && 
+    //   rental?.end_date && 
+    //   new Date(rental?.end_date) > this.today
+    // ));
   }
 
   createNew(){

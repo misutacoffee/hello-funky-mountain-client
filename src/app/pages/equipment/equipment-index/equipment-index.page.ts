@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonCard, IonCardContent, IonTitle, IonToolbar, IonGrid, IonRow, IonIcon, IonCol, IonList, IonItem, IonLabel, IonBreadcrumb, IonButtons, IonButton, IonText, IonInfiniteScroll, IonInfiniteScrollContent, IonSearchbar } from '@ionic/angular';
@@ -12,6 +12,7 @@ import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
 import { AuthService } from '../../../services/auth.service';
 import { EquipmentListItemSkeletonTextComponent } from '../../../components/skeleton-text/equipment-list-item-skeleton-text/equipment-list-item-skeleton-text.component';
+import { Equipment } from '../../../interfaces/equipment';
 
 @Component({
   selector: 'app-equipment-index',
@@ -37,10 +38,18 @@ export class EquipmentIndexPage implements OnInit {
     activeOnly: this.activeOnly(), 
   });
   filteredEquipment = computed(() => this.equipmentServ.filterEquipment(this.equipment(), this.filterOptions()));
-  displayEquipment = computed(() => this.filteredEquipment()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  displayEquipment = signal<any>(null);
   isLoading = signal<boolean>(true);
+  searchResults = signal<any>(null);
   constructor() { 
     addIcons({addOutline});
+    effect(() => {
+      if(this.searchResults()){
+        this.displayEquipment.set(this.searchResults());
+      }else{
+        this.displayEquipment.set(this.filteredEquipment());
+      }
+    })
   }
 
   ngOnInit() {
@@ -54,7 +63,13 @@ export class EquipmentIndexPage implements OnInit {
   }
 
   searchEquipment(event:any){
-    // 
+    const query = event?.detail?.value;
+    if(query && query !== ''){
+      const results = this.equipment()?.filter((equipment:Equipment) => equipment?.name?.toLowerCase().includes(query.toLowerCase()));
+      this.searchResults.set(results);
+    }else{
+      this.searchResults.set(null);
+    }
   }
 
   async delete(equipment:any){

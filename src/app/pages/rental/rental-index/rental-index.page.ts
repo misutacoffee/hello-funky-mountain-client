@@ -12,6 +12,7 @@ import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
 import { AuthService } from '../../../services/auth.service';
 import { RentalListItemSkeletonTextComponent } from '../../../components/skeleton-text/rental-list-item-skeleton-text/rental-list-item-skeleton-text.component';
+import { Rental } from '../../../interfaces/rental';
 
 @Component({
   selector: 'app-rental-index',
@@ -76,7 +77,13 @@ export class RentalIndexPage implements OnInit {
   }
 
   searchRentals(event:any){
-    // 
+    const query = event?.detail?.value;
+    if(query && query !== ''){
+      const results = this.rentals()?.filter((rental:Rental) => rental.name?.toLowerCase().includes(query?.toLowerCase()));
+      this.searchResults.set(results ?? null);
+    }else{
+      this.searchResults.set(null);
+    }
   }
 
   loadRentals(){

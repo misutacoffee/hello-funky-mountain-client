@@ -23,6 +23,7 @@ import { EllipsisVerticalPopoverComponent } from '../../components/ellipsis-vert
 import { RentalService } from '../../services/rental.service';
 import { AlertService } from '../../services/alert.service';
 import { RentalCardSkeletonTextComponent } from '../../components/skeleton-text/rental-card-skeleton-text/rental-card-skeleton-text.component';
+import { Rental } from '../../interfaces/rental';
 
 @Component({
   selector: 'app-home',
@@ -57,27 +58,27 @@ export class HomePage implements OnInit {
   notifications = computed(() => this.data()?.notifications || []);
 
   // RENTALS 
-  today = new Date();
   rentals = computed(() => this.data()?.rentals || []);
-  activeRentals = computed(() => this.rentals()?.filter((rental:any) => 
-    !rental?.is_complete && 
-    rental?.end_date && 
-    new Date(rental?.end_date) > this.today
-  ));
   batchSize:number = 12;
-  searchQuery = signal<any>(null);
+  today = new Date();
   filterOptions = signal<any>({
-    searchQuery: this.searchQuery(), 
+    incompleteOnly: true, 
+    today: this.today, 
+    startDate: this.today, 
+    endDate: this.today, 
   });
   displayRentals = signal<any>(null);
   loadedRentals = signal<any>(null);
   isLoading = signal<any>(true);
-
+  filteredRentals = computed(() => this.rentalServ.filterRentals(this.rentals(), this.filterOptions()));
+  searchResults = signal<any>(null);
   constructor() { 
     addIcons({addOutline, notificationsOutline, mailOutline});
     effect(() => {
-      if(this.searchQuery()){
-        this.filterOptions.set({...this.filterOptions(), searchQuery: this.searchQuery() || null});
+      if(this.searchResults()){
+        this.displayRentals.set(this.searchResults());
+      }else{
+        this.displayRentals.set(this.filteredRentals());
       }
     });
   }
@@ -90,6 +91,16 @@ export class HomePage implements OnInit {
     const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
     this.data.set(data);
     this.isLoading.set(false);
+  }
+
+  searchRentals(event:any){
+    const query = event?.detail?.value;
+    if(query && query !== ''){
+      const results = this.rentals()?.filter((rental:Rental) => rental.name?.toLowerCase().includes(query?.toLowerCase()));
+      this.searchResults.set(results);
+    }else{
+      this.searchResults.set(null);
+    }
   }
 
   items: string[] = [];
@@ -109,10 +120,6 @@ export class HomePage implements OnInit {
     setTimeout(() => {
       event.target.complete();
     }, 500);
-  }
-
-  searchRentals(event:any){
-    const query = event.detail.value;
   }
 
   async deleteRental(rental:any){

@@ -12,6 +12,7 @@ import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
 import { AuthService } from '../../../services/auth.service';
 import { InvoiceListItemSkeletonTextComponent } from '../../../components/skeleton-text/invoice-list-item-skeleton-text/invoice-list-item-skeleton-text.component';
+import { Invoice } from '../../../interfaces/invoice';
 
 @Component({
   selector: 'app-invoice-index',
@@ -43,14 +44,20 @@ export class InvoiceIndexPage implements OnInit {
     activeOnly: true, 
   });
   filteredInvoices = computed(() => this.invoiceServ.filterInvoices(this.invoices(), this.filterOptions()));
-  displayInvoices = computed(() => this.filteredInvoices()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  displayInvoices = signal<any>(null);
   isLoading = signal<boolean>(true);
+  searchResults = signal<any>(null);
   constructor() { 
     addIcons({addOutline, downloadOutline});
     effect(() => {
       this.filterOptions.set({
         activeOnly: this.activeOnly(), 
       });
+      if(this.searchResults()){
+        this.displayInvoices.set(this.searchResults());
+      }else{
+        this.displayInvoices.set(this.filteredInvoices());
+      }
     });
   }
 
@@ -78,7 +85,13 @@ export class InvoiceIndexPage implements OnInit {
   }
 
   searchInvoices(event:any){
-    // 
+    const query = event?.detail?.value;
+    if(query && query !== ''){
+      const results = this.invoices()?.filter((invoice:Invoice) => invoice.title?.toLowerCase().includes(query?.toLowerCase()));
+      this.searchResults.set(results ?? null);
+    }else{
+      this.searchResults.set(null);
+    }
   }
 
   async downloadInvoice(uuid:any){

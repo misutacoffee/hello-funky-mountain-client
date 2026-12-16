@@ -11,6 +11,14 @@ export class EquipmentService {
   private authServ = inject(AuthService);
   user = computed(() => this.authServ.user());
 
+  filterEquipment(equipment:any, filterOptions:any){
+    let filtered:any = equipment?.sort((a:Equipment, b:Equipment) => a.name.localeCompare(b.name));
+    if(filterOptions?.activeOnly){
+      filtered = filtered?.filter((equipment:any) => equipment?.is_active);
+    }
+    return filtered
+  }
+
   selectEquipment(equipment:any[], array:any){
     equipment?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name))?.forEach((equipment:any) => {
       const selected:any = array?.find((item:any) => item?.equipment_uuid === equipment?.uuid);
@@ -23,17 +31,9 @@ export class EquipmentService {
     return equipment
   }
 
-  filterEquipment(equipment:Equipment[], filterOptions:any){
-    let filtered:any = equipment;
-    if(filterOptions?.activeOnly){
-      filtered = filtered?.filter((equipment:any) => equipment?.is_active);
-    }
-    return filtered
-  }
-
   createNew(): Equipment{
     return {
-      name: null,
+      name: '',
       serial_number: null,
       type: null,
       description: null,

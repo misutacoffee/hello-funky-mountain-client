@@ -159,14 +159,14 @@
             @if(isLoading()){
               <app-rental-card-skeleton-text></app-rental-card-skeleton-text>
             }@else{
-              @if(!activeRentals() || activeRentals()?.length == 0){
+              @if(!displayRentals() || displayRentals()?.length == 0){
                 <ion-card>
                   <ion-card-content>
                     No Rentals Available
                   </ion-card-content>
                 </ion-card>
               }@else{
-                @for(rental of rentals(); track rental.uuid){
+                @for(rental of displayRentals(); track rental.uuid){
                   <ion-card [class]="$index != 0 ? 'ion-margin-top' : ''">
                     <ion-card-header>
                       <ion-card-title>

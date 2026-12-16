@@ -12,6 +12,7 @@ import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
 import { AuthService } from '../../../services/auth.service';
 import { ContractListItemSkeletonTextComponent } from '../../../components/skeleton-text/contract-list-item-skeleton-text/contract-list-item-skeleton-text.component';
+import { Contract } from '../../../interfaces/contract';
 
 @Component({
   selector: 'app-contract-index',
@@ -38,10 +39,18 @@ export class ContractIndexPage implements OnInit {
     activeOnly: this.activeOnly(), 
   });
   filteredContracts = computed(() => this.contractServ.filterContracts(this.contracts(), this.filterOptions()));
-  displayContracts = computed(() => this.filteredContracts()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
+  displayContracts = signal<any>(null);
   isLoading = signal<boolean>(true);
+  searchResults = signal<any>(null);
   constructor() { 
     addIcons({addOutline});
+    effect(() => {
+      if(this.searchResults()){
+        this.displayContracts.set(this.searchResults());
+      }else{
+        this.displayContracts.set(this.filteredContracts());
+      }
+    });
   }
 
   ngOnInit() {
@@ -55,7 +64,13 @@ export class ContractIndexPage implements OnInit {
   }
 
   searchContracts(event:any){
-    // 
+    const query = event?.detail?.value;
+    if(query && query !== ''){
+      const results = this.contracts()?.filter((contract:Contract) => contract.name.toLowerCase().includes(query.toLowerCase()));
+      this.searchResults.set(results);
+    }else{
+      this.searchResults.set(null);
+    }
   }
 
   async delete(contract:any){
