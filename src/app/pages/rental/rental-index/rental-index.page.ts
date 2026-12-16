@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonText, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonSearchbar, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline } from 'ionicons/icons';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
@@ -20,7 +20,7 @@ import { RentalListItemSkeletonTextComponent } from '../../../components/skeleto
   imports: [
     CommonModule, FormsModule, BreadcrumbsComponent, RouterLink, EllipsisVerticalPopoverComponent, 
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, IonInfiniteScrollContent, 
-    IonCardContent, IonList, IonItem, IonTitle, IonButtons, IonButton, IonIcon, IonLabel, 
+    IonCardContent, IonList, IonItem, IonTitle, IonButtons, IonButton, IonIcon, IonLabel, IonSearchbar, 
     IonNote, IonText, IonBreadcrumb, RentalListItemSkeletonTextComponent, IonInfiniteScroll, 
   ]
 })
@@ -39,12 +39,22 @@ export class RentalIndexPage implements OnInit {
   filterOptions = signal<any>({
     activeOnly: this.activeOnly(), 
   });
+  loadedRentals = signal<any>(null);
   filteredRentals = computed(() => this.rentalServ.filterRentals(this.rentals(), this.filterOptions()));
-  displayRentals = computed(() => this.filteredRentals()?.sort((a:any, b:any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
+  // displayRentals = computed(() => this.filteredRentals()?.sort((a:any, b:any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
+  displayRentals = signal<any>(null);
   isLoading = signal<boolean>(true);
   pageInit = signal<boolean>(false);
+  searchResults = signal<any>(null);
   constructor() { 
     addIcons({addOutline});
+    effect(() => {
+      if(this.searchResults()){
+        this.displayRentals.set(this.searchResults());
+      }else{
+        this.displayRentals.set(this.filteredRentals());
+      }
+    });
   }
 
   ngOnInit() {
@@ -63,6 +73,10 @@ export class RentalIndexPage implements OnInit {
       this.isLoading.set(false);
       this.pageInit.set(true);
     }
+  }
+
+  searchRentals(event:any){
+    // 
   }
 
   loadRentals(){

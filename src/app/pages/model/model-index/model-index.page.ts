@@ -6,7 +6,8 @@ import {
   IonCardContent, IonList, IonItem, IonLabel, IonNote, IonButtons, IonButton, IonIcon, 
   IonText, IonBreadcrumb,
   IonInfiniteScroll,
-  IonInfiniteScrollContent, 
+  IonInfiniteScrollContent,
+  IonSearchbar, 
  } from '@ionic/angular';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -28,7 +29,7 @@ import { ModelListItemSkeletonTextComponent } from '../../../components/skeleton
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
     IonCardContent, IonList, IonItem, IonLabel, IonNote, IonButtons, IonButton, IonIcon, 
     IonText, IonBreadcrumb, EllipsisVerticalPopoverComponent, ModelListItemSkeletonTextComponent, 
-    IonInfiniteScroll, IonInfiniteScrollContent, 
+    IonInfiniteScroll, IonInfiniteScrollContent, IonSearchbar, 
   ]
 })
 export class ModelIndexPage implements OnInit {
@@ -73,6 +74,10 @@ export class ModelIndexPage implements OnInit {
     const data = this.manufacturerUuid ? await this.modelServ.indexByManufacturer(this.manufacturerUuid) :  await this.modelServ.index();
     this.data.set(data);
     this.isLoading.set(false);
+  }
+
+  searchModels(event:any){
+    // 
   }
 
   filterModels(models:any, filterOptions:any){

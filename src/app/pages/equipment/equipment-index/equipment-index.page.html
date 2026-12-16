@@ -17,6 +17,7 @@
             </ion-title>
           </ion-label>
           <ion-buttons slot="end">
+            <ion-searchbar (ionInput)="searchEquipment($event)" debounce="220" class="searchbar"></ion-searchbar>
             <ion-button [routerLink]="['/equipment', 'create']" color="primary">
               Create
             </ion-button>

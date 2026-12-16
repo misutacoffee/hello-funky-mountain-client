@@ -6,7 +6,8 @@ import {
   IonRow, IonCol, IonItem, IonCard, IonCardContent, IonList, IonLabel, 
   IonButtons, IonButton, IonIcon, IonCardTitle, IonNote, IonText,
   IonInfiniteScroll,
-  IonInfiniteScrollContent, 
+  IonInfiniteScrollContent,
+  IonSearchbar, 
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline, ellipsisVerticalOutline } from 'ionicons/icons';
@@ -27,7 +28,7 @@ import { ManufacturerListItemSkeletonTextComponent } from '../../../components/s
     IonToolbar, IonGrid, IonRow, IonCol, IonItem, IonCard, IonCardContent, 
     IonList, IonLabel, IonButtons, IonButton, IonIcon, IonCardTitle, IonNote, IonText, 
     CommonModule, FormsModule, EllipsisVerticalPopoverComponent, ManufacturerListItemSkeletonTextComponent, 
-    IonInfiniteScroll, IonInfiniteScrollContent, 
+    IonInfiniteScroll, IonInfiniteScrollContent, IonSearchbar, 
   ]
 })
 export class ManufacturerIndexPage implements OnInit {
@@ -60,6 +61,10 @@ export class ManufacturerIndexPage implements OnInit {
     const data = await this.manufacturerServ.index();
     this.data.set(data);
     this.isLoading.set(false);
+  }
+
+  searchManufacturers(event:any){
+    // 
   }
 
   async delete(manufacturer:any){

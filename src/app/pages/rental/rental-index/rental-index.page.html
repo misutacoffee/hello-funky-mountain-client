@@ -35,6 +35,7 @@
             </ion-title>
             @if(user()){
               <ion-buttons slot="end">
+                <ion-searchbar (ionInput)="searchRentals($event)" debounce="220" class="searchbar"></ion-searchbar>
                 <ion-button [routerLink]="['/rentals', 'create']" color="primary">
                   Create
                 </ion-button>

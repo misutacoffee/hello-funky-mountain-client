@@ -30,6 +30,7 @@
             }
           </ion-label>
           <ion-buttons slot="end">
+            <ion-searchbar (ionInput)="searchModels($event)" debounce="220" class="searchbar"></ion-searchbar>
             <ion-button [routerLink]="['/models', 'create']" color="primary">
               Create 
             </ion-button>

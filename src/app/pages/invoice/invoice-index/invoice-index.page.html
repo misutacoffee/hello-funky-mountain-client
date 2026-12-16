@@ -27,6 +27,7 @@
             Invoices
           </ion-title>
           <ion-buttons slot="end">
+            <ion-searchbar (ionInput)="searchInvoices($event)" debounce="220" class="searchbar"></ion-searchbar>
             @if(contractUuid){
               <ion-button [routerLink]="['/contracts', contractUuid, 'invoices', 'create']" color="primary">
                 Create
@@ -61,7 +62,7 @@
                         <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
                           View
                         </ion-button>
-                        <ion-button (click)="downloadInvoice(invoice?.uuid)" color="primary">
+                        <ion-button (click)="downloadInvoice(invoice)" color="primary">
                           <ion-icon name="download-outline"></ion-icon>
                         </ion-button>
                       </ion-buttons>

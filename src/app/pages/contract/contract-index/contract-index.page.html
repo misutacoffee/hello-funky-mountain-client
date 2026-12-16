@@ -15,6 +15,7 @@
             Contracts
           </ion-title>
           <ion-buttons slot="end">
+            <ion-searchbar (ionInput)="searchContracts($event)" debounce="220" class="searchbar"></ion-searchbar>
             <ion-button [routerLink]="['/contracts', 'create']" color="primary">
               Create
             </ion-button>
