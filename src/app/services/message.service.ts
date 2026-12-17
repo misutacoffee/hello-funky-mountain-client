@@ -1,15 +1,18 @@
-import { Service, inject } from '@angular/core';
+import { Service, computed, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { v4 as uuid } from 'uuid';
 import { ApiService } from './api.service';
 import { Message } from '../interfaces/message';
+import { AuthService } from './auth.service';
 
 @Service()
 export class MessageService {
   private apiServ = inject(ApiService);
+  private authServ = inject(AuthService);
+  user = computed(() => this.authServ.user());
 
   filterMessages(messages:any, filterOptions:any){
-    let filtered:any = messages?.sort((a:Message, b:Message) => a.name?.localeCompare(b.name));
+    let filtered:any = messages?.sort((a:Message, b:Message) => a.title.localeCompare(b.title));
     if(filterOptions?.activeOnly){
       filtered = filtered?.filter((message:any) => message?.is_active);
     }
@@ -18,21 +21,23 @@ export class MessageService {
 
   createNew(){
     return {
-      message: '',
-      sent_date: '',
-      read_date: '',
-      archived_date: '',
-      deleted_date: '',
-      marked_as_read: '',
-      sent_by_uuid: '',
-      sent_to_uuid: '',
+      title: null,
+      body: null,
+      sent_date: null,
+      read_date: null,
+      archived_date: null,
+      deleted_date: null,
+      marked_as_read: null,
+      sent_by_uuid: this.user()?.uuid,
+      user_uuid: this.user()?.uuid,
       uuid: uuid(), 
     }
   }
 
   buildForm(message:any = null){
     return new FormGroup({
-      message: new FormControl(message?.message, [Validators.required]),
+      title: new FormControl(message?.title, [Validators.required]),
+      body: new FormControl(message?.body, [Validators.required]),
       sent_date: new FormControl(message?.sent_date),
       read_date: new FormControl(message?.read_date),
       archived_date: new FormControl(message?.archived_date),
@@ -40,6 +45,7 @@ export class MessageService {
       marked_as_read: new FormControl(message?.marked_as_read),
       sent_by_uuid: new FormControl(message?.sent_by_uuid, [Validators.required]),
       sent_to_uuid: new FormControl(message?.sent_to_uuid, [Validators.required]),
+      user_uuid: new FormControl(message?.user_uuid, [Validators.required]),
       uuid: new FormControl(message?.uuid, [Validators.required]),
     }); 
   }

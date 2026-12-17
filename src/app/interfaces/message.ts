@@ -1,6 +1,6 @@
 export interface Message {
-  name: string;
-  message: string | null;
+  title: string;
+  body: string | null;
   sent_date: string | null;
   archived_date: string | null;
   deleted_date: boolean;
