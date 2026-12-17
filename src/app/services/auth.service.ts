@@ -108,10 +108,9 @@ export class AuthService {
           }
           resolve(results);
         }, 
-        error: (results:any) => {
+        error: (error:any) => {
           this.clearSession();
-          resolve(results?.error);
-          reject(results);
+          reject(error);
         }, 
       });
     });

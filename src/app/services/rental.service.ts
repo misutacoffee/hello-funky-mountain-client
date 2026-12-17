@@ -60,9 +60,8 @@ export class RentalService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       })
     });
@@ -74,9 +73,8 @@ export class RentalService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -88,9 +86,8 @@ export class RentalService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -105,9 +102,8 @@ export class RentalService {
             rental: this.createNew(), 
           });
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -119,9 +115,8 @@ export class RentalService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -133,9 +128,8 @@ export class RentalService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -147,9 +141,8 @@ export class RentalService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -161,9 +154,8 @@ export class RentalService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });

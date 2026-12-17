@@ -13,8 +13,8 @@ export class GuestService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -29,8 +29,8 @@ export class GuestService {
           this.authServ.setAuth(token, user);
           resolve(results);
         }, 
-        error: (results:any) => {
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });

@@ -63,11 +63,8 @@ export class ContractService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          // TO DO 
-          // let us only reject 
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       })
     });
@@ -79,11 +76,8 @@ export class ContractService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          // TO DO 
-          // let us only reject 
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -96,11 +90,8 @@ export class ContractService {
           resolve(this.createNew());
           resolve(results);
         }, 
-        error: (results:any) => {
-          // TO DO 
-          // let us only reject 
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -112,11 +103,8 @@ export class ContractService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => { 
-          // TO DO 
-          // let us only reject 
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => { 
+          reject(error);
         }
       });
     });
@@ -128,11 +116,8 @@ export class ContractService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          // TO DO 
-          // let us only reject 
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -144,11 +129,8 @@ export class ContractService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          // TO DO 
-          // let us only reject 
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -160,11 +142,8 @@ export class ContractService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          // TO DO 
-          // let us only reject 
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });

@@ -95,9 +95,8 @@ export class ManufacturerService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -109,9 +108,8 @@ export class ManufacturerService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -123,9 +121,8 @@ export class ManufacturerService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });

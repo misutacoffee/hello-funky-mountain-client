@@ -109,9 +109,8 @@ export class MessageService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -123,9 +122,8 @@ export class MessageService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -137,9 +135,8 @@ export class MessageService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });

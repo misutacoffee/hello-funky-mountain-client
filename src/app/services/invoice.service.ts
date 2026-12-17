@@ -55,9 +55,8 @@ export class InvoiceService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       })
     });
@@ -69,9 +68,8 @@ export class InvoiceService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -83,9 +81,8 @@ export class InvoiceService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -97,9 +94,8 @@ export class InvoiceService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -142,9 +138,8 @@ export class InvoiceService {
           });
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -159,9 +154,8 @@ export class InvoiceService {
             invoice: this.createNew(), 
           });
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -176,9 +170,8 @@ export class InvoiceService {
             invoice: this.createNew(), 
           });
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -190,9 +183,8 @@ export class InvoiceService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -204,9 +196,8 @@ export class InvoiceService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -218,9 +209,8 @@ export class InvoiceService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -232,9 +222,8 @@ export class InvoiceService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });

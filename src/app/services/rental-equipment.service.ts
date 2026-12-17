@@ -83,9 +83,8 @@ export class RentalEquipmentService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       })
     });
@@ -97,9 +96,8 @@ export class RentalEquipmentService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -114,9 +112,8 @@ export class RentalEquipmentService {
             rental: this.createNew(), 
           });
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -128,9 +125,8 @@ export class RentalEquipmentService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -142,9 +138,8 @@ export class RentalEquipmentService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -156,9 +151,8 @@ export class RentalEquipmentService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
@@ -170,9 +164,8 @@ export class RentalEquipmentService {
         next: (results:any) => {
           resolve(results);
         }, 
-        error: (results:any) => {
-          resolve(results?.error);
-          reject(results);
+        error: (error:any) => {
+          reject(error);
         }
       });
     });
