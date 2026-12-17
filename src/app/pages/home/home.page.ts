@@ -122,6 +122,9 @@ export class HomePage implements OnInit {
       this.toast.present(results?.message || "Successfully entered demo mode.");
       const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
       this.data.set(data);
+      if(!this.loadedRentals()){
+        this.loadRentals();
+      }
     }else{
       this.toast.present(results?.message || "An error has occurred.");
     }
