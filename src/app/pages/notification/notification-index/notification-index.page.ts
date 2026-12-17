@@ -10,7 +10,6 @@ import { addIcons } from 'ionicons';
 import { closeOutline } from 'ionicons/icons';
 import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
-import { NavService } from '../../../services/nav.service';
 
 @Component({
   selector: 'app-notification-index',
@@ -28,7 +27,6 @@ export class NotificationIndexPage implements OnInit {
   private notificationServ = inject(NotificationService);
   private toast = inject(ToastService);
   private alert = inject(AlertService);
-  private navServ = inject(NavService);
   data = signal<any>(null);
   notifications = computed(() => this.data()?.notifications);
   isLoading = signal<boolean>(true);
@@ -69,7 +67,6 @@ export class NotificationIndexPage implements OnInit {
       if(results?.success){
         this.toast.present(results?.message || "All notifications successfully dismissed.");
         this.data.set({...this.data, notifications: []});
-        this.navServ.back();
       }
     }
   }
