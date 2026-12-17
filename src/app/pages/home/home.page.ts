@@ -57,22 +57,23 @@ export class HomePage implements OnInit {
   messages = computed(() => this.data()?.messages || []);
   notifications = computed(() => this.data()?.notifications || []);
   rentals = computed(() => this.data()?.rentals || []);
-  batchSize:number = 12;
   filterOptions = signal<any>({
     incompleteOnly: true, 
   });
   displayRentals = signal<any>(null);
-  loadedRentals = signal<any>(null);
   isLoading = signal<any>(true);
   filteredRentals = computed(() => this.rentalServ.filterRentals(this.rentals(), this.filterOptions()));
   searchResults = signal<any>(null);
+  loadedRentals = signal<any>(null);
+  batchSize:number = 48;
+  loadComplete = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline, notificationsOutline, mailOutline});
     effect(() => {
       if(this.searchResults()){
         this.displayRentals.set(this.searchResults());
       }else{
-        this.displayRentals.set(this.filteredRentals());
+        this.displayRentals.set(this.loadedRentals());
       }
     });
   }
@@ -84,6 +85,9 @@ export class HomePage implements OnInit {
     this.isLoading.set(true);
     const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
     this.data.set(data);
+    if(!this.loadedRentals()){
+      this.loadRentals();
+    }
     this.isLoading.set(false);
   }
 
@@ -95,17 +99,6 @@ export class HomePage implements OnInit {
     }else{
       this.searchResults.set(null);
     }
-  }
-
-  loadRentals(){
-    // 
-  }
-
-  onIonInfinite(event: InfiniteScrollCustomEvent) {
-    // 
-    setTimeout(() => {
-      event.target.complete();
-    }, 500);
   }
 
   async deleteRental(rental:any){
@@ -133,5 +126,23 @@ export class HomePage implements OnInit {
       this.toast.present(results?.message || "An error has occurred.");
     }
   }
-  
+
+  onIonInfinite(event: InfiniteScrollCustomEvent) {
+    this.loadRentals();
+    setTimeout(() => {
+      event.target.complete();
+    }, 220);
+  }
+
+  loadRentals(){
+    const loadedCount:number = this.loadedRentals()?.length || 0;
+    const totalCount:number = this.filteredRentals()?.length || 0;
+    if(loadedCount >= totalCount){
+      this.loadComplete.set(true);
+    }else{
+      const update = this.filteredRentals()?.slice(loadedCount, loadedCount+this.batchSize);
+      this.loadedRentals.set([...this.loadedRentals() || [], ...update || []]);
+    }
+  }
+
 }
