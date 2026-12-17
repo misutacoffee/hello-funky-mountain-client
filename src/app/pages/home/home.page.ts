@@ -65,7 +65,7 @@ export class HomePage implements OnInit {
   filteredRentals = computed(() => this.rentalServ.filterRentals(this.rentals(), this.filterOptions()));
   searchResults = signal<any>(null);
   loadedRentals = signal<any>(null);
-  batchSize:number = 48;
+  batchSize:number = 12;
   loadComplete = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline, notificationsOutline, mailOutline});
