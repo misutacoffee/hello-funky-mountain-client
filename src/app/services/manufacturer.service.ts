@@ -18,21 +18,21 @@ export class ManufacturerService {
 
   createNew(){
     return {
-      name: '',
-      description: '',
-      note: '',
-      is_active: '',
+      name: null,
+      description: null,
+      note: null,
+      is_active: true,
       uuid: uuid(), 
     }
   }
 
   buildForm(manufacturer:any = null){
     return new FormGroup({
-      name: new FormControl(manufacturer?.name || '', [Validators.required]),
-      description: new FormControl(manufacturer?.description || ''),
-      note: new FormControl(manufacturer?.note || ''),
-      is_active: new FormControl(manufacturer?.is_active || true, [Validators.required]),
-      uuid: new FormControl(manufacturer?.uuid || '', [Validators.required]),
+      name: new FormControl(manufacturer?.name, [Validators.required]),
+      description: new FormControl(manufacturer?.description),
+      note: new FormControl(manufacturer?.note),
+      is_active: new FormControl(manufacturer?.is_active, [Validators.required]),
+      uuid: new FormControl(manufacturer?.uuid, [Validators.required]),
     }); 
   }
 

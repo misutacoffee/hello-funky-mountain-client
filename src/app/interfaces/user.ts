@@ -1,5 +1,5 @@
 export interface User {
-  name: string | null;
+  name: string;
   email: string | null;
   is_active: boolean;
   is_approved: boolean;

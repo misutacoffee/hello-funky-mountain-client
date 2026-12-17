@@ -17,12 +17,12 @@
       <ion-buttons slot="end">
         @if(user()){
           <app-nav-profile-popover [user]="user()">
-            <ion-item [routerLink]="['profile']" button>
+            <ion-item [routerLink]="['/profile']" button>
               <ion-text>
                 Profile
               </ion-text>
             </ion-item>
-            <ion-item [routerLink]="['settings']" button>
+            <ion-item [routerLink]="['/settings']" button>
               <ion-text>
                 Settings
               </ion-text>
@@ -35,7 +35,7 @@
             <ion-alert [trigger]="logoutAlertTrigger" header="Logout?" message="Log out of Equipment Rental?" [buttons]="alertButtons"></ion-alert>
           </app-nav-profile-popover>
         }@else{
-          <ion-button [routerLink]="['/login']">
+          <ion-button color="primary" [routerLink]="['/login']">
             <ion-text>
               Login
             </ion-text>
