@@ -60,12 +60,14 @@
                     <ion-item>
                       <ion-buttons slot="start">
                         <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
-                          View
+                          <ion-icon name="chevron-forward-outline"></ion-icon>
                         </ion-button>
                       </ion-buttons>
                       <ion-label>
                         <h2>
-                          {{rental?.name || (rental?.id ? `Rental ID#${rental?.id}` : 'Unlinked Rental')}}
+                          <a [routerLink]="['/rentals', rental?.uuid]" class="ion-color-secondary">
+                            {{rental?.name || (rental?.id ? `Rental ID#${rental?.id}` : 'Unlinked Rental')}}
+                          </a>
                         </h2>
                         <p>
                           {{rental?.start_date | date: 'MM/dd/yyyy'}} - {{rental?.end_date | date: 'MM/dd/yyyy'}}

@@ -55,12 +55,14 @@
                     <ion-item>
                       <ion-buttons slot="start">
                         <ion-button [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]" color="primary">
-                          View
+                          <ion-icon name="chevron-forward-outline"></ion-icon>
                         </ion-button>
                       </ion-buttons>
                       <ion-label>
                         <h2>
-                          {{model?.name ?? 'Unknown Model'}}
+                          <a [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]" class="ion-color-secondary">
+                            {{model?.name ?? 'Unknown Model'}}
+                          </a>
                         </h2>
                         @if(model?.description && model?.description !== ''){
                           <p>

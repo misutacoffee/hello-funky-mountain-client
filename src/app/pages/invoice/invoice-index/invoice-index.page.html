@@ -60,7 +60,7 @@
                     <ion-item>
                       <ion-buttons slot="start">
                         <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
-                          View
+                          <ion-icon name="chevron-forward-outline"></ion-icon>
                         </ion-button>
                         <ion-button (click)="downloadInvoice(invoice)" color="primary">
                           <ion-icon name="download-outline"></ion-icon>
@@ -68,7 +68,9 @@
                       </ion-buttons>
                       <ion-label>
                         <h2>
-                          {{invoice?.title || 'Unlinked Invoice'}}
+                          <a [routerLink]="['/invoices', invoice?.uuid]" class="ion-color-secondary">
+                            {{invoice?.title || 'Unlinked Invoice'}}
+                          </a>
                         </h2>
                         @if(invoice?.rental){
                           <p>

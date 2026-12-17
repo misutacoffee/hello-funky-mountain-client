@@ -11,7 +11,7 @@ import {
   InfiniteScrollCustomEvent, 
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { addOutline, ellipsisVerticalOutline } from 'ionicons/icons';
+import { addOutline, chevronForwardOutline, ellipsisVerticalOutline } from 'ionicons/icons';
 import { ManufacturerService } from '../../../services/manufacturer.service';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { RouterLink } from '@angular/router';
@@ -51,7 +51,7 @@ export class ManufacturerIndexPage implements OnInit {
   batchSize:number = 48;
   loadComplete = signal<boolean>(false);
   constructor() { 
-    addIcons({addOutline, ellipsisVerticalOutline});
+    addIcons({addOutline, ellipsisVerticalOutline, chevronForwardOutline});
     effect(() => {
       this.filterOptions.set({
         activeOnly: this.activeOnly(), 

@@ -7,7 +7,8 @@ import {
   IonInput, IonButtons, IonButton, IonBreadcrumb,
   IonCardTitle,
   IonCardSubtitle,
-  IonCardHeader
+  IonCardHeader,
+  IonText
  } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { BreadcrumbsComponent } from '../../components/breadcrumbs/breadcrumbs.component';
@@ -22,7 +23,7 @@ import { SettingsService } from '../../services/settings.service';
     IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, IonCard, 
     IonCardContent, IonList, IonRadio, IonRadioGroup, IonItem, IonLabel, IonNote, 
     IonInput, IonButtons, IonButton, IonBreadcrumb, IonCardTitle, IonCardSubtitle, 
-    IonCardHeader, 
+    IonCardHeader, IonText, 
   ]
 })
 export class SettingsPage implements OnInit {

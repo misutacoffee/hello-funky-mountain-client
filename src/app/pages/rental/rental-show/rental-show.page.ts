@@ -16,6 +16,8 @@ import { EquipmentService } from '../../../services/equipment.service';
 import { v4 as uuid } from 'uuid';
 import { InvoiceService } from '../../../services/invoice.service';
 import { MaskitoElementPredicate, MaskitoOptions } from '@maskito/core';
+import { addIcons } from 'ionicons';
+import { chevronForwardOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-rental-show',
@@ -68,6 +70,7 @@ export class RentalShowPage implements OnInit {
   displayEquipment = computed(() => this.filteredEquipment()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
   selectableEquipment = computed(() => this.rentalEquipmentServ.prepareSelectableEquipment(this.displayEquipment(), this.rental()));
   constructor() { 
+    addIcons({chevronForwardOutline});
     effect(() => {
       if(this.data()){
         this.rental.set(this.data()?.rental || null);

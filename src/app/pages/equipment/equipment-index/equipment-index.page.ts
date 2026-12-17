@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { EquipmentService } from '../../../services/equipment.service';
 import { addIcons } from 'ionicons';
-import { addOutline } from 'ionicons/icons';
+import { addOutline, chevronForwardOutline } from 'ionicons/icons';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
@@ -45,7 +45,7 @@ export class EquipmentIndexPage implements OnInit {
   batchSize:number = 24;
   loadComplete = signal<boolean>(false);
   constructor() { 
-    addIcons({addOutline});
+    addIcons({addOutline, chevronForwardOutline});
     effect(() => {
       if(this.searchResults()){
         this.displayEquipment.set(this.searchResults());

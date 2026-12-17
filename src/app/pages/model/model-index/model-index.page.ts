@@ -15,7 +15,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ManufacturerModelService } from '../../../services/manufacturer-model.service';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 import { addIcons } from 'ionicons';
-import { addOutline } from 'ionicons/icons';
+import { addOutline, chevronForwardOutline } from 'ionicons/icons';
 import { ManufacturerService } from '../../../services/manufacturer.service';
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
@@ -56,7 +56,7 @@ export class ModelIndexPage implements OnInit {
   batchSize:number = 48;
   loadComplete = signal<boolean>(false);
   constructor() { 
-    addIcons({addOutline});
+    addIcons({addOutline, chevronForwardOutline});
     effect(() => {
       this.filterOptions.set({
         activeOnly: this.activeOnly(), 

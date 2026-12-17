@@ -20,7 +20,7 @@
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-item color="transparent" lines="none">
           <ion-label>
-            <ion-title class="title-medium">
+            <ion-title class="title-medium" color="primary">
               {{uuid ? 'Edit' : 'Create'}} Equipment 
             </ion-title>
           </ion-label>
@@ -130,7 +130,7 @@
           </ion-card>
           <ion-item color="transparent" lines="none">
             <ion-buttons slot="start">
-              <ion-button type="submit" fill="solid" [disabled]="form()?.invalid">
+              <ion-button type="submit" [disabled]="form()?.invalid" color="primary">
                 {{uuid ? 'Update' : 'Create'}}
               </ion-button>
               <ion-button (click)="cancel()">

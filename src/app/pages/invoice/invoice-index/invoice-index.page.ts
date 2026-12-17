@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InfiniteScrollCustomEvent, IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonSearchbar, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { addOutline, downloadOutline } from 'ionicons/icons';
+import { addOutline, chevronForwardOutline, downloadOutline } from 'ionicons/icons';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
@@ -51,7 +51,7 @@ export class InvoiceIndexPage implements OnInit {
   batchSize:number = 48;
   loadComplete = signal<boolean>(false);
   constructor() { 
-    addIcons({addOutline, downloadOutline});
+    addIcons({addOutline, downloadOutline, chevronForwardOutline});
     effect(() => {
       this.filterOptions.set({
         activeOnly: this.activeOnly(), 

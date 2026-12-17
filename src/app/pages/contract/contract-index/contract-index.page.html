@@ -38,12 +38,14 @@
                     <ion-item>
                       <ion-buttons slot="start">
                         <ion-button [routerLink]="['/contracts', contract?.uuid]" color="primary">
-                          View
+                          <ion-icon name="chevron-forward-outline"></ion-icon>
                         </ion-button>
                       </ion-buttons>
                       <ion-label>
                         <h2>
-                          {{contract?.name ?? 'Unknown Contract'}}
+                          <a [routerLink]="['/contracts', contract?.uuid]" class="ion-color-secondary">
+                            {{contract?.name ?? 'Unknown Contract'}}
+                          </a>
                         </h2>
                         <p>
                           {{contract?.primary_address}}
@@ -54,7 +56,7 @@
                           </p>
                         }
                         <p>
-                          {{contract?.city}}, {{contract?.state}} {{contract?.zip}}
+                          {{contract?.city}}{{contract?.city && (contract?.state || contract?.zip) ? ',' : ''}} {{contract?.state}} {{contract?.zip}}
                         </p>
                         @if(contract?.description && contract?.description != ''){
                           <p>

@@ -10,16 +10,16 @@
     </ion-row>
     <ion-row>
       <ion-col size="12">
-        <ion-title>
+        <ion-title color="primary">
           Settings
         </ion-title>
       </ion-col>
     </ion-row>
     <ion-row>
-      <ion-col size="12" size-md="6" size-lg="4">
+      <ion-col size="12" size-md="9" size-lg="6">
         <ion-card>
           <ion-card-header>
-            <ion-card-title>
+            <ion-card-title color="secondary">
               Color Scheme
             </ion-card-title>
           </ion-card-header>
@@ -28,9 +28,21 @@
               <ion-item>
                 <ion-label>
                   <ion-radio-group [value]="colorScheme()" (ionChange)="onColorSchemeChange($event)" value="system">
-                    <ion-radio value="light" labelPlacement="end">Light</ion-radio><br />
-                    <ion-radio value="dark" labelPlacement="end">Dark</ion-radio><br />
-                    <ion-radio value="system" labelPlacement="end">System</ion-radio><br />
+                    <ion-radio value="light" labelPlacement="end">
+                      <ion-text color="primary">
+                        Light
+                      </ion-text>
+                    </ion-radio><br />
+                    <ion-radio value="dark" labelPlacement="end">
+                      <ion-text color="primary">
+                        Dark
+                      </ion-text>
+                    </ion-radio><br />
+                    <ion-radio value="system" labelPlacement="end">
+                      <ion-text color="primary">
+                        System
+                      </ion-text>
+                    </ion-radio><br />
                   </ion-radio-group>
                 </ion-label>
               </ion-item>

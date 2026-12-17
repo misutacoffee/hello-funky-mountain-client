@@ -40,12 +40,14 @@
                     <ion-item>
                       <ion-buttons slot="start">
                         <ion-button [routerLink]="['/equipment', equipment.uuid]" color="primary">
-                          View
+                          <ion-icon name="chevron-forward-outline"></ion-icon>
                         </ion-button>
                       </ion-buttons>
                       <ion-label>
                         <h2>
-                          {{ equipment?.name }}
+                          <a [routerLink]="['/equipment', equipment.uuid]" class="ion-color-secondary">
+                            {{ equipment?.name }}
+                          </a>
                         </h2>
                         @if(equipment?.description && equipment?.description != ''){
                           <p>{{ equipment?.description }}</p>
