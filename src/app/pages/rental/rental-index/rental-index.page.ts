@@ -34,26 +34,27 @@ export class RentalIndexPage implements OnInit {
   user = computed(() => this.authServ.user());
   contractUuid:any;
   data = signal<any>(null);
-  contract = computed(() => this.data()?.contract || null);
-  rentals = computed(() => this.data()?.rentals || null);
+  contract = computed(() => this.data()?.contract);
+  rentals = computed(() => this.data()?.rentals);
   activeOnly = signal<boolean>(true);
   filterOptions = signal<any>({
     activeOnly: this.activeOnly(), 
   });
   filteredRentals = computed(() => this.rentalServ.filterRentals(this.rentals(), this.filterOptions()));
-  // displayRentals = computed(() => this.filteredRentals()?.sort((a:any, b:any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
   displayRentals = signal<any>(null);
   isLoading = signal<boolean>(true);
   pageInit = signal<boolean>(false);
   searchResults = signal<any>(null);
   loadedRentals = signal<any>(null);
+  batchSize:number = 12;
+  loadComplete = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
       if(this.searchResults()){
         this.displayRentals.set(this.searchResults());
       }else{
-        this.displayRentals.set(this.filteredRentals());
+        this.displayRentals.set(this.loadedRentals());
       }
     });
   }
@@ -65,12 +66,16 @@ export class RentalIndexPage implements OnInit {
     this.isLoading.set(true);
     if(!this.user()){
       this.data.set(null);
+      this.loadedRentals.set(null);
       this.isLoading.set(false);
       this.pageInit.set(true);
     }else{
       this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
       const data = this.contractUuid ? await this.rentalServ.indexByContract(this.contractUuid) : await this.rentalServ.index();
       this.data.set(data);
+      if(!this.loadedRentals()){
+        this.loadRentals();
+      }
       this.isLoading.set(false);
       this.pageInit.set(true);
     }
@@ -84,10 +89,6 @@ export class RentalIndexPage implements OnInit {
     }else{
       this.searchResults.set(null);
     }
-  }
-
-  loadRentals(){
-    // 
   }
 
   async delete(rental:any){
@@ -106,12 +107,21 @@ export class RentalIndexPage implements OnInit {
   }
 
   onIonInfinite(event:InfiniteScrollCustomEvent){
-    const loadedCount:number = this.loadedRentals()?.length || 0;
-    const totalCount:number = this.rentals()?.length || 0;
-    // 
+    this.loadRentals();
     setTimeout(() => {
       event.target.complete();
-    }, 500);
+    }, 220);
+  }
+
+  loadRentals(){
+    const loadedCount:number = this.loadedRentals()?.length || 0;
+    const totalCount:number = this.filteredRentals()?.length || 0;
+    if(loadedCount >= totalCount){
+      this.loadComplete.set(true);
+    }else{
+      const update = this.filteredRentals()?.slice(loadedCount, loadedCount+this.batchSize);
+      this.loadedRentals.set([...this.loadedRentals() || [], ...update || []]);
+    }
   }
 
 }

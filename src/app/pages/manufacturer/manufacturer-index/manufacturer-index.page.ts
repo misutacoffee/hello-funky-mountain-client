@@ -48,6 +48,8 @@ export class ManufacturerIndexPage implements OnInit {
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
   loadedManufacturers = signal<any>(null);
+  batchSize:number = 48;
+  loadComplete = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline, ellipsisVerticalOutline});
     effect(() => {
@@ -57,7 +59,7 @@ export class ManufacturerIndexPage implements OnInit {
       if(this.searchResults()){
         this.displayManufacturers.set(this.searchResults());
       }else{
-        this.displayManufacturers.set(this.filteredManufacturers());
+        this.displayManufacturers.set(this.loadedManufacturers());
       }
     });
   }
@@ -69,6 +71,9 @@ export class ManufacturerIndexPage implements OnInit {
     this.isLoading.set(true);
     const data = await this.manufacturerServ.index();
     this.data.set(data);
+    if(!this.loadedManufacturers()){
+      this.loadManufacturers();
+    }
     this.isLoading.set(false);
   }
 
@@ -97,12 +102,21 @@ export class ManufacturerIndexPage implements OnInit {
   }
 
   onIonInfinite(event:InfiniteScrollCustomEvent){
-    const loadedManufacturers:number = this.loadedManufacturers()?.length || 0;
-    const totalManufacturers:number = this.manufacturers()?.length || 0;
-    // 
+    this.loadManufacturers();
     setTimeout(() => {
       event.target.complete();
-    }, 500);
+    }, 220);
+  }
+
+  loadManufacturers(){
+    const loadedCount:number = this.loadedManufacturers()?.length || 0;
+    const totalCount:number = this.filteredManufacturers()?.length || 0;
+    if(loadedCount >= totalCount){
+      this.loadComplete.set(true);
+    }else{
+      const update = this.filteredManufacturers()?.slice(loadedCount, loadedCount+this.batchSize);
+      this.loadedManufacturers.set([...this.loadedManufacturers() || [], ...update || []]);
+    }
   }
 
 }

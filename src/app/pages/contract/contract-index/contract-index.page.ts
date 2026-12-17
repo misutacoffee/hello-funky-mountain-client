@@ -43,13 +43,15 @@ export class ContractIndexPage implements OnInit {
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
   loadedContracts = signal<any>(null);
+  batchSize:number = 24;
+  loadComplete = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
       if(this.searchResults()){
         this.displayContracts.set(this.searchResults());
       }else{
-        this.displayContracts.set(this.filteredContracts());
+        this.displayContracts.set(this.loadedContracts());
       }
     });
   }
@@ -61,6 +63,9 @@ export class ContractIndexPage implements OnInit {
     this.isLoading.set(true);
     const data = this.user() ? await this.contractServ.index() : null;
     this.data.set(data);
+    if(!this.loadedContracts()){
+      this.loadContracts();
+    }
     this.isLoading.set(false);
   }
 
@@ -89,12 +94,21 @@ export class ContractIndexPage implements OnInit {
   }
 
   onIonInfinite(event:InfiniteScrollCustomEvent){
-    const loadedCount:number = this.loadedContracts()?.length || 0;
-    const totalCount:number = this.contracts()?.length || 0;
-    // 
+    this.loadContracts();
     setTimeout(() => {
       event.target.complete();
-    }, 500);
+    }, 220);
+  }
+
+  loadContracts(){
+    const loadedCount:number = this.loadedContracts()?.length || 0;
+    const totalCount:number = this.filteredContracts()?.length || 0;
+    if(loadedCount >= totalCount){
+      this.loadComplete.set(true);
+    }else{
+      const update = this.filteredContracts()?.slice(loadedCount, loadedCount+this.batchSize);
+      this.loadedContracts.set([...this.loadedContracts() || [], ...update || []]);
+    }
   }
 
 }

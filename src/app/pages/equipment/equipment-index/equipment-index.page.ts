@@ -42,13 +42,15 @@ export class EquipmentIndexPage implements OnInit {
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
   loadedEquipment = signal<any>(null);
+  batchSize:number = 24;
+  loadComplete = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
       if(this.searchResults()){
         this.displayEquipment.set(this.searchResults());
       }else{
-        this.displayEquipment.set(this.filteredEquipment());
+        this.displayEquipment.set(this.loadedEquipment());
       }
     })
   }
@@ -60,6 +62,9 @@ export class EquipmentIndexPage implements OnInit {
     this.isLoading.set(true);
     const data:any = this.user() ? await this.equipmentServ.index() : null;
     this.data.set(data);
+    if(!this.loadedEquipment()){
+      this.loadEquipment();
+    }
     this.isLoading.set(false);
   }
 
@@ -91,12 +96,21 @@ export class EquipmentIndexPage implements OnInit {
   }
 
   onIonInfinite(event:InfiniteScrollCustomEvent){
-    const loadedCount:number = this.loadedEquipment()?.length || 0;
-    const totalCount:number = this.equipment()?.length || 0;
-    // 
+    this.loadEquipment();
     setTimeout(() => {
       event.target.complete();
-    }, 500);
+    }, 220);
+  }
+
+  loadEquipment(){
+    const loadedCount:number = this.loadedEquipment()?.length || 0;
+    const totalCount:number = this.filteredEquipment()?.length || 0;
+    if(loadedCount >= totalCount){
+      this.loadComplete.set(true);
+    }else{
+      const update = this.filteredEquipment()?.slice(loadedCount, totalCount);
+      this.loadedEquipment.set([...this.loadedEquipment() || [], ...update || []]);
+    }
   }
 
 }

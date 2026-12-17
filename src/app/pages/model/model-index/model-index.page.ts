@@ -42,8 +42,8 @@ export class ModelIndexPage implements OnInit {
   private toast = inject(ToastService);
   manufacturerUuid:any;
   data = signal<any>(null);
-  models = signal<any>(null);
-  manufacturer = signal<any>(null);
+  models = computed(() => this.data()?.models || null);
+  manufacturer = computed(() => this.data()?.manufacturer || null);
   activeOnly = signal<boolean>(true);
   filterOptions = signal<any>({
     activeOnly: this.activeOnly(), 
@@ -53,20 +53,18 @@ export class ModelIndexPage implements OnInit {
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
   loadedModels = signal<any>(null);
+  batchSize:number = 48;
+  loadComplete = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
       this.filterOptions.set({
         activeOnly: this.activeOnly(), 
       });
-      if(this.data()){
-        this.manufacturer.set(this.data()?.manufacturer || null);
-        this.models.set(this.data()?.models || null);
-      }
       if(this.searchResults()){
         this.displayModels.set(this.searchResults());
       }else{
-        this.displayModels.set(this.filteredModels());
+        this.displayModels.set(this.loadedModels());
       }
     });
   }
@@ -79,6 +77,9 @@ export class ModelIndexPage implements OnInit {
     this.manufacturerUuid = this.activatedRoute.snapshot.paramMap.get('manufacturer_uuid') as unknown as string;
     const data = this.manufacturerUuid ? await this.modelServ.indexByManufacturer(this.manufacturerUuid) :  await this.modelServ.index();
     this.data.set(data);
+    if(!this.loadedModels()){
+      this.loadModels();
+    }
     this.isLoading.set(false);
   }
 
@@ -109,18 +110,27 @@ export class ModelIndexPage implements OnInit {
       const results:any = await this.modelServ.delete(model?.uuid);
       if(results?.success){
         this.toast.present(results?.message || "Model successfully deleted from the database.");
-        this.models.set(this.models()?.filter((m:any) => m?.uuid !== model?.uuid));
+        this.data.set({...this.data(), models: this.models()?.filter((m:any) => m.uuid !== model?.uuid)});
       }
     }
   }
 
   onIonInfinite(event:InfiniteScrollCustomEvent){
-    const loadedCount:number = this.loadedModels()?.length || 0;
-    const totalCount:number = this.models()?.length || 0;
-    // 
+    this.loadModels();
     setTimeout(() => {
       event.target.complete();
-    }, 500);
+    }, 220);
+  }
+
+  loadModels(){
+    const loadedCount:number = this.loadedModels()?.length || 0;
+    const totalCount:number = this.filteredModels()?.length || 0;
+    if(loadedCount >= totalCount){
+      this.loadComplete.set(true);
+    }else{
+      const update = this.filteredModels()?.slice(loadedCount, loadedCount+this.batchSize);
+      this.loadedModels.set([...this.loadedModels() || [], ...update || []]);
+    }
   }
 
 }

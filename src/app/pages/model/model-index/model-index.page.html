@@ -90,9 +90,11 @@
             </ion-list>
           </ion-card-content>
         </ion-card>
-        <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
-          <ion-infinite-scroll-content></ion-infinite-scroll-content>
-        </ion-infinite-scroll>
+        @if(!loadComplete()){
+          <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+            <ion-infinite-scroll-content></ion-infinite-scroll-content>
+          </ion-infinite-scroll>
+        }
       </ion-col>
     </ion-row>
   </ion-grid>

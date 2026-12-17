@@ -48,6 +48,8 @@ export class InvoiceIndexPage implements OnInit {
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
   loadedInvoices = signal<any>(null);
+  batchSize:number = 48;
+  loadComplete = signal<boolean>(false);
   constructor() { 
     addIcons({addOutline, downloadOutline});
     effect(() => {
@@ -57,7 +59,7 @@ export class InvoiceIndexPage implements OnInit {
       if(this.searchResults()){
         this.displayInvoices.set(this.searchResults());
       }else{
-        this.displayInvoices.set(this.filteredInvoices());
+        this.displayInvoices.set(this.loadedInvoices());
       }
     });
   }
@@ -69,6 +71,7 @@ export class InvoiceIndexPage implements OnInit {
     this.isLoading.set(true);
     if(!this.user()){
       this.data.set(null);
+      this.loadedInvoices.set(null);
       this.isLoading.set(false);
     }else{
       this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
@@ -81,6 +84,9 @@ export class InvoiceIndexPage implements OnInit {
       }
       const data = this.user() ? await promise : null;
       this.data.set(data);
+      if(!this.loadedInvoices()){
+        this.loadInvoices();
+      }
       this.isLoading.set(false);
     }
   }
@@ -120,12 +126,21 @@ export class InvoiceIndexPage implements OnInit {
   }
 
   onIonInfinite(event:InfiniteScrollCustomEvent) {
-    const loadedCount:number = this.loadedInvoices()?.length || 0;
-    const totalCount:number = this.invoices()?.length || 0;
-    console.log(loadedCount, totalCount);
+    this.loadInvoices();
     setTimeout(() => {
       event.target.complete();
-    }, 500);
+    }, 220);
+  }
+
+  loadInvoices(){
+    const loadedCount:number = this.loadedInvoices()?.length || 0;
+    const totalCount:number = this.filteredInvoices()?.length || 0;
+    if(loadedCount >= totalCount){
+      this.loadComplete.set(true);
+    }else{
+      const update = this.filteredInvoices()?.slice(loadedCount, loadedCount+this.batchSize);
+      this.loadedInvoices.set([...this.loadedInvoices() || [], ...update || []]);
+    }
   }
 
 }
