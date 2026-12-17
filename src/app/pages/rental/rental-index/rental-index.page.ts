@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonSearchbar, IonText, IonTitle, IonToolbar } from '@ionic/angular';
+import { InfiniteScrollCustomEvent, IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonSearchbar, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline } from 'ionicons/icons';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
@@ -40,13 +40,13 @@ export class RentalIndexPage implements OnInit {
   filterOptions = signal<any>({
     activeOnly: this.activeOnly(), 
   });
-  loadedRentals = signal<any>(null);
   filteredRentals = computed(() => this.rentalServ.filterRentals(this.rentals(), this.filterOptions()));
   // displayRentals = computed(() => this.filteredRentals()?.sort((a:any, b:any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
   displayRentals = signal<any>(null);
   isLoading = signal<boolean>(true);
   pageInit = signal<boolean>(false);
   searchResults = signal<any>(null);
+  loadedRentals = signal<any>(null);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
@@ -103,6 +103,15 @@ export class RentalIndexPage implements OnInit {
         this.data.set({...this.data, rentals: filtered});
       }
     }
+  }
+
+  onIonInfinite(event:InfiniteScrollCustomEvent){
+    const loadedCount:number = this.loadedRentals()?.length || 0;
+    const totalCount:number = this.rentals()?.length || 0;
+    // 
+    setTimeout(() => {
+      event.target.complete();
+    }, 500);
   }
 
 }

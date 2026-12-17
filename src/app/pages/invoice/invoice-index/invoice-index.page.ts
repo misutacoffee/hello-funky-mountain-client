@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonSearchbar, IonText, IonTitle, IonToolbar } from '@ionic/angular';
+import { InfiniteScrollCustomEvent, IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonSearchbar, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline, downloadOutline } from 'ionicons/icons';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
@@ -47,6 +47,7 @@ export class InvoiceIndexPage implements OnInit {
   displayInvoices = signal<any>(null);
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
+  loadedInvoices = signal<any>(null);
   constructor() { 
     addIcons({addOutline, downloadOutline});
     effect(() => {
@@ -116,6 +117,15 @@ export class InvoiceIndexPage implements OnInit {
         this.data.set({...this.data, invoices: filtered});
       }
     }
+  }
+
+  onIonInfinite(event:InfiniteScrollCustomEvent) {
+    const loadedCount:number = this.loadedInvoices()?.length || 0;
+    const totalCount:number = this.invoices()?.length || 0;
+    console.log(loadedCount, totalCount);
+    setTimeout(() => {
+      event.target.complete();
+    }, 500);
   }
 
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonCard, IonCardContent, IonTitle, IonToolbar, IonGrid, IonRow, IonIcon, IonCol, IonList, IonItem, IonLabel, IonBreadcrumb, IonButtons, IonButton, IonText, IonInfiniteScroll, IonInfiniteScrollContent, IonSearchbar } from '@ionic/angular';
+import { IonContent, IonHeader, IonCard, IonCardContent, IonTitle, IonToolbar, IonGrid, IonRow, IonIcon, IonCol, IonList, IonItem, IonLabel, IonBreadcrumb, IonButtons, IonButton, IonText, IonInfiniteScroll, IonInfiniteScrollContent, IonSearchbar, InfiniteScrollCustomEvent } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { EquipmentService } from '../../../services/equipment.service';
@@ -41,6 +41,7 @@ export class EquipmentIndexPage implements OnInit {
   displayEquipment = signal<any>(null);
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
+  loadedEquipment = signal<any>(null);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
@@ -87,6 +88,15 @@ export class EquipmentIndexPage implements OnInit {
         this.toast.present(results?.error || "An error has occurred.");
       }
     }
+  }
+
+  onIonInfinite(event:InfiniteScrollCustomEvent){
+    const loadedCount:number = this.loadedEquipment()?.length || 0;
+    const totalCount:number = this.equipment()?.length || 0;
+    // 
+    setTimeout(() => {
+      event.target.complete();
+    }, 500);
   }
 
 }

@@ -7,7 +7,8 @@ import {
   IonButtons, IonButton, IonIcon, IonCardTitle, IonNote, IonText,
   IonInfiniteScroll,
   IonInfiniteScrollContent,
-  IonSearchbar, 
+  IonSearchbar,
+  InfiniteScrollCustomEvent, 
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addOutline, ellipsisVerticalOutline } from 'ionicons/icons';
@@ -46,6 +47,7 @@ export class ManufacturerIndexPage implements OnInit {
   activeOnly = signal<boolean>(true);
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
+  loadedManufacturers = signal<any>(null);
   constructor() { 
     addIcons({addOutline, ellipsisVerticalOutline});
     effect(() => {
@@ -92,6 +94,15 @@ export class ManufacturerIndexPage implements OnInit {
         this.data.set({...this.data, manufacturers: this.manufacturers()?.filter((m:any) => m?.uuid !== manufacturer?.uuid)});
       }
     }
+  }
+
+  onIonInfinite(event:InfiniteScrollCustomEvent){
+    const loadedManufacturers:number = this.loadedManufacturers()?.length || 0;
+    const totalManufacturers:number = this.manufacturers()?.length || 0;
+    // 
+    setTimeout(() => {
+      event.target.complete();
+    }, 500);
   }
 
 }

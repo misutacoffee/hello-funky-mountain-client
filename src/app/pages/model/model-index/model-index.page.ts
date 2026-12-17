@@ -7,7 +7,8 @@ import {
   IonText, IonBreadcrumb,
   IonInfiniteScroll,
   IonInfiniteScrollContent,
-  IonSearchbar, 
+  IonSearchbar,
+  InfiniteScrollCustomEvent, 
  } from '@ionic/angular';
 import { BreadcrumbsComponent } from '../../../components/breadcrumbs/breadcrumbs.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -40,12 +41,9 @@ export class ModelIndexPage implements OnInit {
   private alert = inject(AlertService);
   private toast = inject(ToastService);
   manufacturerUuid:any;
-
   data = signal<any>(null);
-
   models = signal<any>(null);
   manufacturer = signal<any>(null);
-  
   activeOnly = signal<boolean>(true);
   filterOptions = signal<any>({
     activeOnly: this.activeOnly(), 
@@ -54,6 +52,7 @@ export class ModelIndexPage implements OnInit {
   displayModels = signal<any>(null);
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
+  loadedModels = signal<any>(null);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
@@ -113,6 +112,15 @@ export class ModelIndexPage implements OnInit {
         this.models.set(this.models()?.filter((m:any) => m?.uuid !== model?.uuid));
       }
     }
+  }
+
+  onIonInfinite(event:InfiniteScrollCustomEvent){
+    const loadedCount:number = this.loadedModels()?.length || 0;
+    const totalCount:number = this.models()?.length || 0;
+    // 
+    setTimeout(() => {
+      event.target.complete();
+    }, 500);
   }
 
 }

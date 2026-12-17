@@ -104,7 +104,7 @@
           </ion-card-content>
         </ion-card>
         @if(isLoading()){
-          <ion-infinite-scroll>
+          <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
             <ion-infinite-scroll-content></ion-infinite-scroll-content>
           </ion-infinite-scroll>
         }

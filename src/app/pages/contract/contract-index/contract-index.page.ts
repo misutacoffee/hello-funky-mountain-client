@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonSearchbar, IonText, IonTitle, IonToolbar } from '@ionic/angular';
+import { InfiniteScrollCustomEvent, IonBreadcrumb, IonButton, IonButtons, IonCard, IonCardContent, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonItem, IonLabel, IonList, IonNote, IonRow, IonSearchbar, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 import { ContractService } from '../../../services/contract.service';
 import { addIcons } from 'ionicons';
 import { addOutline } from 'ionicons/icons';
@@ -42,6 +42,7 @@ export class ContractIndexPage implements OnInit {
   displayContracts = signal<any>(null);
   isLoading = signal<boolean>(true);
   searchResults = signal<any>(null);
+  loadedContracts = signal<any>(null);
   constructor() { 
     addIcons({addOutline});
     effect(() => {
@@ -85,6 +86,15 @@ export class ContractIndexPage implements OnInit {
         this.toast.present("An error has occurred.");
       }
     }
+  }
+
+  onIonInfinite(event:InfiniteScrollCustomEvent){
+    const loadedCount:number = this.loadedContracts()?.length || 0;
+    const totalCount:number = this.contracts()?.length || 0;
+    // 
+    setTimeout(() => {
+      event.target.complete();
+    }, 500);
   }
 
 }
