@@ -59,7 +59,7 @@ export class ManufacturerIndexPage implements OnInit {
       if(this.searchResults()){
         this.displayManufacturers.set(this.searchResults());
       }else{
-        this.displayManufacturers.set(this.loadedManufacturers());
+        this.displayManufacturers.set(this.filteredManufacturers());
       }
     });
   }
@@ -71,9 +71,6 @@ export class ManufacturerIndexPage implements OnInit {
     this.isLoading.set(true);
     const data = await this.manufacturerServ.index();
     this.data.set(data);
-    if(!this.loadedManufacturers()){
-      this.loadManufacturers();
-    }
     this.isLoading.set(false);
   }
 

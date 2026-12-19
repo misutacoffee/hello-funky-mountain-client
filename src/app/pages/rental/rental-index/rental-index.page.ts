@@ -54,7 +54,7 @@ export class RentalIndexPage implements OnInit {
       if(this.searchResults()){
         this.displayRentals.set(this.searchResults());
       }else{
-        this.displayRentals.set(this.loadedRentals());
+        this.displayRentals.set(this.filteredRentals());
       }
     });
   }
@@ -73,9 +73,6 @@ export class RentalIndexPage implements OnInit {
       this.contractUuid = this.activatedRoute.snapshot.paramMap.get('contract_uuid');
       const data = this.contractUuid ? await this.rentalServ.indexByContract(this.contractUuid) : await this.rentalServ.index();
       this.data.set(data);
-      if(!this.loadedRentals()){
-        this.loadRentals();
-      }
       this.isLoading.set(false);
       this.pageInit.set(true);
     }

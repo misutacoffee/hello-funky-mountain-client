@@ -4,7 +4,7 @@
       <ion-col>
         <ion-card>
           <ion-card-header>
-            <ion-card-title color="primary">
+            <ion-card-title color="secondary">
               Welcome to {{appName}}
             </ion-card-title>
             <ion-card-subtitle>
@@ -21,47 +21,47 @@
             <ion-list>
               <ion-item [routerLink]="['/contracts']">
                 <ion-label class="text-ellipsis">
-                  <ion-text>
+                  <ion-text color="primary">
                     Contracts
                   </ion-text>
                 </ion-label>
-                <ion-note slot="end">
+                <ion-note color="primary" slot="end">
                   {{contracts()?.length || 0}}
                 </ion-note>
               </ion-item>
               <ion-item [routerLink]="['/equipment']">
                 <ion-label class="text-ellipsis">
-                  <ion-text>
+                  <ion-text color="primary">
                     Equipment
                   </ion-text>
                 </ion-label>
-                <ion-note slot="end">
+                <ion-note color="primary" slot="end">
                   {{equipment()?.length || 0}}
                 </ion-note>
               </ion-item>
               <ion-item [routerLink]="['/invoices']">
                 <ion-label class="text-ellipsis">
-                  <ion-text>
+                  <ion-text color="primary">
                     Invoices
                   </ion-text>
                 </ion-label>
-                <ion-note slot="end">
+                <ion-note color="primary" slot="end">
                   {{invoices()?.length || 0}}
                 </ion-note>
               </ion-item>
               <ion-item [routerLink]="['/rentals']">
                 <ion-label class="text-ellipsis">
-                  <ion-text>
+                  <ion-text color="primary">
                     Rentals
                   </ion-text>
                 </ion-label>
-                <ion-note slot="end">
+                <ion-note color="primary" slot="end">
                   {{rentals()?.length || 0}}
                 </ion-note>
               </ion-item>
               <ion-item [routerLink]="['/settings']">
                 <ion-label class="text-ellipsis">
-                  <ion-text>
+                  <ion-text color="primary">
                     Settings
                   </ion-text>
                 </ion-label>

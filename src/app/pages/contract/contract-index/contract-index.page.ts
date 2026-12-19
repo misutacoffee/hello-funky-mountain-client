@@ -51,7 +51,7 @@ export class ContractIndexPage implements OnInit {
       if(this.searchResults()){
         this.displayContracts.set(this.searchResults());
       }else{
-        this.displayContracts.set(this.loadedContracts());
+        this.displayContracts.set(this.filteredContracts());
       }
     });
   }
@@ -63,10 +63,8 @@ export class ContractIndexPage implements OnInit {
     this.isLoading.set(true);
     const data = this.user() ? await this.contractServ.index() : null;
     this.data.set(data);
-    if(!this.loadedContracts()){
-      this.loadContracts();
-    }
     this.isLoading.set(false);
+    console.log(data);
   }
 
   searchContracts(event:any){

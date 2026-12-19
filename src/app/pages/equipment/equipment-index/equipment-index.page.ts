@@ -50,7 +50,7 @@ export class EquipmentIndexPage implements OnInit {
       if(this.searchResults()){
         this.displayEquipment.set(this.searchResults());
       }else{
-        this.displayEquipment.set(this.loadedEquipment());
+        this.displayEquipment.set(this.filteredEquipment());
       }
     })
   }
@@ -62,9 +62,6 @@ export class EquipmentIndexPage implements OnInit {
     this.isLoading.set(true);
     const data:any = this.user() ? await this.equipmentServ.index() : null;
     this.data.set(data);
-    if(!this.loadedEquipment()){
-      this.loadEquipment();
-    }
     this.isLoading.set(false);
   }
 

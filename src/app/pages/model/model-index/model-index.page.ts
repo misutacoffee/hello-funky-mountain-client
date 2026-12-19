@@ -64,7 +64,7 @@ export class ModelIndexPage implements OnInit {
       if(this.searchResults()){
         this.displayModels.set(this.searchResults());
       }else{
-        this.displayModels.set(this.loadedModels());
+        this.displayModels.set(this.filteredModels());
       }
     });
   }
@@ -77,9 +77,6 @@ export class ModelIndexPage implements OnInit {
     this.manufacturerUuid = this.activatedRoute.snapshot.paramMap.get('manufacturer_uuid') as unknown as string;
     const data = this.manufacturerUuid ? await this.modelServ.indexByManufacturer(this.manufacturerUuid) :  await this.modelServ.index();
     this.data.set(data);
-    if(!this.loadedModels()){
-      this.loadModels();
-    }
     this.isLoading.set(false);
   }
 
