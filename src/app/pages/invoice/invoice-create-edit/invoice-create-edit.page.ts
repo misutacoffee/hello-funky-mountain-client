@@ -39,17 +39,20 @@ export class InvoiceCreateEditPage implements OnInit {
 
   data = signal<any>(null);
 
-  contract = signal<any>(null);
-  contracts = signal<any>(null);
-  invoice = signal<any>(null);
-  rental = signal<any>(null);
-  rentals = signal<any>(null);
+  contract = computed(() => this.data()?.contract);
+  contracts = computed(() => this.data()?.contracts);
+  invoice = computed(() => this.data()?.invoice);
+  rental = computed(() => this.data()?.rental);
+  rentals = computed(() => this.data()?.rentals);
 
   form = computed<FormGroup>(() => this.invoiceServ.buildForm(this.invoice()));
   errors = signal<any>(null);
 
   selectedContract = signal<any>(null);
   selectedRental = signal<any>(null);
+  selectedContractUuid = computed(() => this.selectedContract()?.uuid ?? null);
+  selectedRentalUuid = computed(() => this.selectedRental()?.uuid ?? null);
+  filteredRentals = signal<any>(null); // based on which contract is selected 
 
   // TO DO 
   // look up the selection in rentals(), not contracts(), so selecting an existing rental populates selectedRental
@@ -57,13 +60,6 @@ export class InvoiceCreateEditPage implements OnInit {
   constructor() { 
     addIcons({addOutline, closeOutline});
     effect(() => {
-      if(this.data()){
-        this.contract.set(this.data()?.contract);
-        this.contracts.set(this.data()?.contracts);
-        this.invoice.set(this.data()?.invoice);
-        this.rental.set(this.data()?.rental);
-        this.rentals.set(this.data()?.rentals);
-      }
       if(this.contract()){
         this.selectedContract.set(this.contract());
         this.form()?.patchValue({contract_uuid: this.contract()?.uuid || null});
@@ -71,6 +67,11 @@ export class InvoiceCreateEditPage implements OnInit {
       if(this.rental()){
         this.selectedRental.set(this.rental());
         this.form()?.patchValue({rental_uuid: this.rental()?.uuid || null});
+      }
+      if(this.selectedContract()){
+        this.filteredRentals.set(this.rentals()?.filter((rental:any) => rental?.contract_uuid == this.selectedContract()?.uuid));
+      }else{
+        this.filteredRentals.set(this.rentals());
       }
     });
   }
@@ -96,26 +97,37 @@ export class InvoiceCreateEditPage implements OnInit {
 
   clearSelectedContract(){
     this.selectedContract.set(null);
-    this.invoice.set({...this.invoice(), contract_uuid: null});
+    this.form()?.patchValue({contract_uuid: null});
   }
 
   clearSelectedRental(){
     this.selectedRental.set(null);
-    this.invoice.set({...this.invoice(), rental_uuid: null});
+    this.form()?.patchValue({rental_uuid: null});
   }
 
   onContractSelectChange(event:any){
     const contractUuid:any = event?.detail?.value;
-    const contract = this.contracts()?.find((contract:any) =>contract?.uuid == contractUuid);
+    const contract = this.contracts()?.find((contract:any) => contract.uuid === contractUuid);
     this.selectedContract.set(contract || null);
-    this.invoice.set({...this.invoice(), contract_uuid: contractUuid || null});
+    this.form()?.patchValue({contract_uuid: contract?.uuid})
+    if(this.selectedRental() && this.selectedRental()?.contract_uuid !== contract?.uuid){
+      this.selectedRental.set(null);
+      this.form()?.patchValue({
+        rental_uuid: null, 
+      });
+    }
   }
 
   onRentalSelectChange(event:any){
-    const rentalUuid:any = event?.detail?.value;
-    const rental = this.contracts()?.find((contract:any) =>contract?.uuid == rentalUuid);
+    const uuid:any = event?.detail?.value;
+    const rental = this.rentals()?.find((rental:any) => rental?.uuid == uuid);
+    const contract = this.contracts()?.find((contract:any) => contract?.uuid === rental?.contract_uuid);
     this.selectedRental.set(rental || null);
-    this.invoice.set({...this.invoice(), rental_uuid: rentalUuid || null});
+    this.selectedContract.set(contract || null);
+    this.form()?.patchValue({
+      rental_uuid: this.selectedRental()?.uuid || null, 
+      contract_uuid: this.selectedContract()?.uuid || null, 
+    });
   }
 
   async onSubmit(){

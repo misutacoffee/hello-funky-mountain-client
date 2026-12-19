@@ -120,8 +120,8 @@ export class EquipmentCreateEditPage implements OnInit {
     const modelUuid = event?.detail?.value;
     const model:any = this.models()?.find((model:any) => model.uuid === modelUuid);
     const manufacturer:any = this.manufacturers()?.find((manufacturer:any) => manufacturer.uuid === model?.manufacturer_uuid);
-    this.selectedManufacturer.set(manufacturer ?? null);
-    this.selectedModel.set(model ?? null);
+    this.selectedManufacturer.set(manufacturer || null);
+    this.selectedModel.set(model || null);
     this.form()?.patchValue({manufacturer_model_uuid: this.selectedModel()?.uuid ?? null});
   }
 

@@ -47,7 +47,7 @@
                   }@else{
                     <ion-select 
                       label="Contract" placeholder="Select a Contract"
-                      [value]="selectedContract()?.uuid || null"
+                      [value]="selectedContractUuid()"
                       (ionChange)="onContractSelectChange($event)"
                     >
                       @for(contract of contracts(); track contract.uuid){
@@ -70,15 +70,15 @@
                   </ion-buttons>
                 </ion-item>
                 <ion-item>
-                  @if(!rentals() || rentals()?.length == 0){
+                  @if(!rentals() || filteredRentals()?.length == 0){
                     <ion-select label="Rental" placeholder="No Rentals Available" disabled></ion-select>
                   }@else{
                     <ion-select 
                       label="Rental" placeholder="Select a Rental"
-                      [value]="selectedRental()?.uuid || null"
+                      [value]="selectedRentalUuid()"
                       (ionChange)="onRentalSelectChange($event)"
                     >
-                      @for(rental of rentals(); track rental.uuid){
+                      @for(rental of filteredRentals(); track rental.uuid){
                         <ion-select-option [value]="rental?.uuid">
                           {{rental?.name || (rental?.id ? `Rental ID#${rental?.id}` : 'Unlinked Rental')}}
                         </ion-select-option>

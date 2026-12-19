@@ -4,11 +4,13 @@ import { AuthService } from './auth.service';
 import { v4 as uuid } from 'uuid';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Invoice } from '../interfaces/invoice';
+import { GlobalService } from './global.service';
 
 @Service()
 export class InvoiceService {
   private apiServ = inject(ApiService);
   private authServ = inject(AuthService);
+  private globalServ = inject(GlobalService);
   user = computed(() => this.authServ.user());
   
   filterInvoices(invoices:any, filterOptions:any){
@@ -17,10 +19,10 @@ export class InvoiceService {
 
   createNew(values:any = null){
     return {
-      title: values?.title || null, 
+      title: values?.title || 'New Invoice', 
       purchase_order_number: values?.purchase_order_number || null, 
       invoice_date: values?.invoice_date ||  null, 
-      sub_total: values?.sub_total ||  '$0.00', 
+      sub_total: values?.sub_total || '$0.00', 
       tax: values?.tax ||  '$0.00', 
       total: values?.total ||  '$0.00', 
       due_date: values?.due_date || null, 
@@ -34,7 +36,7 @@ export class InvoiceService {
 
   buildForm(invoice:any){
     return new FormGroup({
-      title: new FormControl(invoice?.title),
+      title: new FormControl(invoice?.title, Validators.required),
       purchase_order_number: new FormControl(invoice?.purchase_order_number),
       invoice_date: new FormControl(invoice?.invoice_date),
       sub_total: new FormControl(invoice?.sub_total),

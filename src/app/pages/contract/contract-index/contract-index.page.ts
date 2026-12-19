@@ -64,7 +64,6 @@ export class ContractIndexPage implements OnInit {
     const data = this.user() ? await this.contractServ.index() : null;
     this.data.set(data);
     this.isLoading.set(false);
-    console.log(data);
   }
 
   searchContracts(event:any){

@@ -59,7 +59,7 @@ export class InvoiceIndexPage implements OnInit {
       if(this.searchResults()){
         this.displayInvoices.set(this.searchResults());
       }else{
-        this.displayInvoices.set(this.loadedInvoices());
+        this.displayInvoices.set(this.filteredInvoices());
       }
     });
   }
@@ -84,9 +84,6 @@ export class InvoiceIndexPage implements OnInit {
       }
       const data = this.user() ? await promise : null;
       this.data.set(data);
-      if(!this.loadedInvoices()){
-        this.loadInvoices();
-      }
       this.isLoading.set(false);
     }
   }
