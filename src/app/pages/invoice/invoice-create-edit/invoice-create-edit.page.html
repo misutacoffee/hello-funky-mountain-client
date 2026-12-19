@@ -32,7 +32,7 @@
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-item color="transparent" lines="none">
           <ion-label>
-            <ion-title>
+            <ion-title color="primary">
               {{uuid ? 'Edit' : 'Create'}} Invoice 
             </ion-title>
           </ion-label>
@@ -41,6 +41,9 @@
           <ion-card>
             <ion-card-content>
               <ion-list>
+                <ion-item>
+                  <ion-input label="Title" formControlName="title"></ion-input>
+                </ion-item>
                 <ion-item>
                   @if(!contracts() || contracts()?.length == 0){
                     <ion-select label="Contract" placeholder="No Contracts Available" disabled></ion-select>
@@ -96,9 +99,6 @@
                       </ion-button>
                     }
                   </ion-buttons>
-                </ion-item>
-                <ion-item>
-                  <ion-input label="Title" formControlName="title"></ion-input>
                 </ion-item>
                 <ion-item>
                   <ion-input label="PO Number" formControlName="purchase_order_number"></ion-input>

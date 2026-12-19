@@ -73,7 +73,7 @@ export class HomePage implements OnInit {
       if(this.searchResults()){
         this.displayRentals.set(this.searchResults());
       }else{
-        this.displayRentals.set(this.loadedRentals());
+        this.displayRentals.set(this.filteredRentals());
       }
     });
   }
@@ -85,9 +85,6 @@ export class HomePage implements OnInit {
     this.isLoading.set(true);
     const data = this.user() ? await this.homeServ.getHomeData() : await this.guestServ.getHomeData();
     this.data.set(data);
-    if(!this.loadedRentals()){
-      this.loadRentals();
-    }
     this.isLoading.set(false);
   }
 
