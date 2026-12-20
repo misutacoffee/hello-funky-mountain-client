@@ -98,8 +98,8 @@ export class InvoiceIndexPage implements OnInit {
     }
   }
 
-  async downloadInvoice(uuid:any){
-    const success:any = await this.invoiceServ.download(uuid);
+  async downloadInvoice(invoice:any){
+    const success:any = await this.invoiceServ.download(invoice);
     if(success){
       this.toast.present("Invoice download started.");
     }else{

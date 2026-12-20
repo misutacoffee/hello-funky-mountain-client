@@ -17,7 +17,7 @@ import { v4 as uuid } from 'uuid';
 import { InvoiceService } from '../../../services/invoice.service';
 import { MaskitoElementPredicate, MaskitoOptions } from '@maskito/core';
 import { addIcons } from 'ionicons';
-import { chevronForwardOutline } from 'ionicons/icons';
+import { chevronForwardOutline, downloadOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-rental-show',
@@ -70,7 +70,7 @@ export class RentalShowPage implements OnInit {
   displayEquipment = computed(() => this.filteredEquipment()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
   selectableEquipment = computed(() => this.rentalEquipmentServ.prepareSelectableEquipment(this.displayEquipment(), this.rental()));
   constructor() { 
-    addIcons({chevronForwardOutline});
+    addIcons({chevronForwardOutline, downloadOutline});
     effect(() => {
       if(this.data()){
         this.rental.set(this.data()?.rental || null);
@@ -89,6 +89,15 @@ export class RentalShowPage implements OnInit {
     const uuid:any = this.activatedRoute.snapshot.paramMap.get('uuid');
     const data:any = await this.rentalServ.show(uuid);
     this.data.set(data);
+  }
+
+  async downloadInvoice(invoice:any){
+    const success:any = await this.invoiceServ.download(invoice);
+    if(success){
+      this.toast.present("Invoice download started.");
+    }else{
+      this.toast.present("An error has occurred.");
+    }
   }
 
   async delete(rental:any){
