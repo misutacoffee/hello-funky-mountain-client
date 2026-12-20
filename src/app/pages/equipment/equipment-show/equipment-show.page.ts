@@ -10,6 +10,8 @@ import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
 import { NavService } from '../../../services/nav.service';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
+import { addIcons } from 'ionicons';
+import { chevronForwardOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-equipment-show',
@@ -33,6 +35,7 @@ export class EquipmentShowPage implements OnInit {
   equipment = signal<any>(null);
   rentals = signal<any>(null);
   constructor() { 
+    addIcons({chevronForwardOutline});
     effect(() => {
       if(this.data()){
         this.equipment.set(this.data()?.equipment);

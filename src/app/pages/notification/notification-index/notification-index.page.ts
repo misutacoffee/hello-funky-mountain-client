@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { NotificationListItemSkeletonTextComponent } from '../../../components/skeleton-text/notification-list-item-skeleton-text/notification-list-item-skeleton-text.component';
 import { NotificationService } from '../../../services/notification.service';
 import { addIcons } from 'ionicons';
-import { closeOutline } from 'ionicons/icons';
+import { chevronForwardOutline, closeOutline } from 'ionicons/icons';
 import { ToastService } from '../../../services/toast.service';
 import { AlertService } from '../../../services/alert.service';
 
@@ -31,7 +31,7 @@ export class NotificationIndexPage implements OnInit {
   notifications = computed(() => this.data()?.notifications);
   isLoading = signal<boolean>(true);
   constructor() { 
-    addIcons({closeOutline})
+    addIcons({closeOutline, chevronForwardOutline});
   }
 
   ngOnInit() {
@@ -51,7 +51,7 @@ export class NotificationIndexPage implements OnInit {
     const results:any = await this.notificationServ.update(notification);
     if(results?.success){
       this.toast.present("Notification successfully dismissed.");
-        this.data.set({...this.data, notifications: this.notifications()?.filter((n:any) => n.uuid != notification.uuid)});
+        this.data.set({...this.data(), notifications: this.notifications()?.filter((n:any) => n.uuid != notification.uuid)});
     }else{
       this.toast.present(results?.message || "An error has occurred.");
     }
@@ -66,7 +66,7 @@ export class NotificationIndexPage implements OnInit {
       const results:any = await this.notificationServ.dismissAllNotifications();
       if(results?.success){
         this.toast.present(results?.message || "All notifications successfully dismissed.");
-        this.data.set({...this.data, notifications: []});
+        this.data.set({...this.data(), notifications: []});
       }
     }
   }

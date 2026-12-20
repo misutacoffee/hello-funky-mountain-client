@@ -12,7 +12,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ManufacturerService } from '../../../services/manufacturer.service';
 import { CaretDownPopoverComponent } from '../../../components/caret-down-popover/caret-down-popover.component';
 import { addIcons } from 'ionicons';
-import { addOutline } from 'ionicons/icons';
+import { addOutline, chevronForwardOutline } from 'ionicons/icons';
 import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-vertical-popover/ellipsis-vertical-popover.component';
 import { ManufacturerModelService } from '../../../services/manufacturer-model.service';
 
@@ -41,7 +41,7 @@ export class ManufacturerShowPage implements OnInit {
   filteredModels = computed(() => this.modelServ.filterModels(this.models(), this.filterOptions()));
   displayModels = computed(() => this.filteredModels()?.sort((a:any, b:any) => a?.name?.localeCompare(b?.name)));
   constructor() { 
-    addIcons({addOutline});
+    addIcons({addOutline, chevronForwardOutline});
   }
 
   ngOnInit() {

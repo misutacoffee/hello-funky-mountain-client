@@ -10,6 +10,8 @@ import { EllipsisVerticalPopoverComponent } from '../../../components/ellipsis-v
 import { AlertService } from '../../../services/alert.service';
 import { ToastService } from '../../../services/toast.service';
 import { NavService } from '../../../services/nav.service';
+import { addIcons } from 'ionicons';
+import { chevronForwardOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-invoice-show',
@@ -31,7 +33,9 @@ export class InvoiceShowPage implements OnInit {
   invoice = signal<any>(null);
   contract = computed(() => this.invoice()?.contract);
   rental = computed(() => this.invoice()?.rental);
-  constructor() { }
+  constructor() { 
+    addIcons({chevronForwardOutline})
+  }
 
   ngOnInit() {
   }

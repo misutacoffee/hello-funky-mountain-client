@@ -28,7 +28,7 @@
           <!-- RENTAL -->
           <ion-item color="transparent" lines="none">
             <ion-label>
-              <ion-title>
+              <ion-title color="primary">
                 {{uuid ? 'Edit' : 'Create'}} Rental
               </ion-title>
             </ion-label>
@@ -89,12 +89,12 @@
           <!-- EQUIPMENT SELECT -->
           <ion-item color="transparent" lines="none">
             <ion-label>
-              <ion-title>
+              <ion-title color="primary">
                 Rental Equipment
               </ion-title>
             </ion-label>
             <ion-buttons slot="end">
-              <ion-button [id]="equipmentModalTrigger">
+              <ion-button [id]="equipmentModalTrigger" color="primary">
                 Select
               </ion-button>
               <app-equipment-select-modal [trigger]="equipmentModalTrigger" [equipment]="equipment()" [rentalEquipment]="rentalEquipment()" (willDismiss)="onEquipmentSelectDismiss($event)"></app-equipment-select-modal>

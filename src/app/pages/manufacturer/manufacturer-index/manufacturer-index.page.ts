@@ -93,7 +93,7 @@ export class ManufacturerIndexPage implements OnInit {
       const results:any = await this.manufacturerServ.delete(manufacturer?.uuid);
       if(results?.success){
         this.toast.present(results?.message || "Manufacturer successfully deleted from the database.");
-        this.data.set({...this.data, manufacturers: this.manufacturers()?.filter((m:any) => m?.uuid !== manufacturer?.uuid)});
+        this.data.set({...this.data(), manufacturers: this.manufacturers()?.filter((m:any) => m?.uuid !== manufacturer?.uuid)});
       }
     }
   }

@@ -13,18 +13,18 @@
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-item color="transparent" lines="none">
           <ion-label>
-            <ion-title>
-              {{invoice()?.id ? `Invoice ID #${invoice()?.id}` : 'Unlinked Invoice'}}
+            <ion-title color="primary">
+              {{invoice()?.title || 'Unknown Invoice'}}
             </ion-title>
           </ion-label>
           <ion-buttons slot="end">
-            <ion-button (click)="downloadPdf(invoice())" color="primary">
+            <ion-button (click)="downloadPdf(invoice())" color="secondary">
               Download
             </ion-button>
-            <ion-button [routerLink]="['/invoices', invoice()?.uuid, 'edit']">
+            <ion-button [routerLink]="['/invoices', invoice()?.uuid, 'edit']" color="primary">
               Edit
             </ion-button>
-            <app-caret-down-popover>
+            <app-caret-down-popover color="primary">
               <ion-item (click)="delete(invoice())" button>
                 <ion-text color="danger">
                   Delete
@@ -36,14 +36,6 @@
         <ion-card>
           <ion-card-content>
             <ion-list>
-              <ion-item>
-                <ion-label>
-                  ID
-                </ion-label>
-                <ion-text>
-                  {{invoice()?.id ?? 'Unlinked Invoice'}}
-                </ion-text>
-              </ion-item>
               <ion-item>
                 <ion-label>
                   Title
@@ -114,7 +106,7 @@
         @if(contract()){
           <ion-item color="transparent" lines="none">
             <ion-label>
-              <ion-title>
+              <ion-title color="primary">
                 Contract
               </ion-title>
             </ion-label>
@@ -125,7 +117,7 @@
                 <ion-item>
                   <ion-buttons slot="start">
                     <ion-button color="primary" [routerLink]="['/contracts', contract()?.uuid]">
-                      View
+                      <ion-icon name="chevron-forward-outline"></ion-icon>
                     </ion-button>
                   </ion-buttons>
                   <ion-label>
@@ -159,6 +151,7 @@
               <ion-list>
                 <ion-item>
                   <ion-buttons slot="start">
+                    
                     <ion-button color="primary" [routerLink]="['/rentals', rental()?.uuid]">
                       View
                     </ion-button>

@@ -108,7 +108,7 @@ export class HomePage implements OnInit {
       if(results?.success){
         this.toast.present(results?.message || "Rental successfully deleted from the database.");
         const filtered:any = this.rentals()?.filter((m:any) => m?.uuid !== rental?.uuid);
-        this.data.set({...this.data, rentals: filtered});
+        this.data.set({...this.data(), rentals: filtered});
       }
     }
   }

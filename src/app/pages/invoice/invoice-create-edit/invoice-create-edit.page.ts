@@ -52,10 +52,7 @@ export class InvoiceCreateEditPage implements OnInit {
   selectedRental = signal<any>(null);
   selectedContractUuid = computed(() => this.selectedContract()?.uuid ?? null);
   selectedRentalUuid = computed(() => this.selectedRental()?.uuid ?? null);
-  filteredRentals = signal<any>(null); // based on which contract is selected 
-
-  // TO DO 
-  // look up the selection in rentals(), not contracts(), so selecting an existing rental populates selectedRental
+  filteredRentals = signal<any>(null); 
 
   constructor() { 
     addIcons({addOutline, closeOutline});
@@ -109,7 +106,7 @@ export class InvoiceCreateEditPage implements OnInit {
     const contractUuid:any = event?.detail?.value;
     const contract = this.contracts()?.find((contract:any) => contract.uuid === contractUuid);
     this.selectedContract.set(contract || null);
-    this.form()?.patchValue({contract_uuid: contract?.uuid})
+    this.form()?.patchValue({contract_uuid: contract?.uuid || null})
     if(this.selectedRental() && this.selectedRental()?.contract_uuid !== contract?.uuid){
       this.selectedRental.set(null);
       this.form()?.patchValue({
