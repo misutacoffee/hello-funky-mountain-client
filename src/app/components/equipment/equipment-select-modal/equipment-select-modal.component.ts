@@ -54,4 +54,27 @@ export class EquipmentSelectModalComponent  implements OnInit {
     this.modal()?.dismiss(selectedUuids, 'confirm');
   }
 
+  updateEquipment(selected: any[]) {
+    // Get currently selected equipment UUIDs
+    const selectedIds = selected.map(item => item.uuid);
+    // Remove equipment that is no longer selected
+    for (let i = this.equipment().length - 1; i >= 0; i--) {
+      const uuid = this.equipment().at(i).get('uuid')?.value;
+      if (!selectedIds.includes(uuid)) {
+        this.equipment().removeAt(i);
+      }
+    }
+    // Add newly selected equipment
+    selected.forEach(item => {
+      const exists = this.equipment().controls.some(
+        (control:any) => control.get('uuid')?.value === item.uuid
+      );
+      if (!exists) {
+        this.equipment().push(
+          // this.createEquipmentGroup(item)
+        );
+      }
+    });
+  }
+
 }

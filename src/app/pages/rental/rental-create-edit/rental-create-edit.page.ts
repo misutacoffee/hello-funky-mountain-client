@@ -18,7 +18,8 @@ import { EquipmentSelectModalComponent } from '../../../components/equipment/equ
 import { v4 as uuid } from 'uuid';
 import { MaskitoDirective } from '@maskito/angular';
 import { MaskitoOptions } from '@maskito/core';
-import {maskitoCaretGuard, maskitoNumber } from '@maskito/kit';
+import { maskitoNumber } from '@maskito/kit';
+import { Equipment } from '../../../interfaces/equipment';
 
 @Component({
   selector: 'app-rental-create-edit',
@@ -120,12 +121,15 @@ readonly currencyMaskOptions: MaskitoOptions = {
     }
   }
 
+  compareEquipment(a:Equipment, b:Equipment):Boolean{
+    return a?.uuid === b?.uuid
+  }
+
   getEquipment(equipmentUuid:any){
     return this.equipment()?.find((equipment:any) => equipment?.uuid == equipmentUuid);
   }
 
   onEquipmentSelectDismiss(event:any){
-    // TO DO 
     // changing equipment recreates the FormGroup from model signals that do not contain unsaved input 
     // keep one form instance and patch the selected relationship or update its FormArray in place
     if(event?.detail?.role == 'confirm'){
