@@ -132,7 +132,7 @@
                 @for(rentalEquipment of rentalEquipment(); track rentalEquipment.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button color="primary" [routerLink]="['/rental-equipment', rentalEquipment?.uuid]">
+                      <ion-button color="primary" [routerLink]="['/equipment', rentalEquipment?.equipment_uuid]">
                         <ion-icon name="chevron-forward-outline"></ion-icon>
                       </ion-button>
                     </ion-buttons>
