@@ -13,15 +13,15 @@
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-item color="transparent" lines="none">
           <ion-label>
-            <ion-title>
+            <ion-title color="primary">
               {{manufacturer()?.name ?? 'Unknown Manufacturer'}}
             </ion-title>
           </ion-label>
           <ion-buttons slot="end">
-            <ion-button [routerLink]="['/manufacturers', manufacturer()?.uuid, 'edit']">
+            <ion-button [routerLink]="['/manufacturers', manufacturer()?.uuid, 'edit']" color="primary">
               Edit
             </ion-button>
-            <app-caret-down-popover>
+            <app-caret-down-popover color="primary">
               <ion-item (click)="delete(manufacturer()?.uuid)" button>
                 <ion-text color="danger">
                   Delete
@@ -52,13 +52,13 @@
         </ion-card>
         <!-- MODELS -->
         <ion-item color="transparent" lines="none">
-          <ion-label>
-            <ion-title>
+          <ion-buttons slot="start">
+            <ion-button [routerLink]="['/manufacturers', manufacturer()?.uuid, 'models']" color="primary">
               Models
-            </ion-title>
-          </ion-label>
+            </ion-button>
+          </ion-buttons>
           <ion-buttons slot="end">
-            <ion-button [routerLink]="['/manufacturers', manufacturer()?.uuid, 'models', 'create']">
+            <ion-button [routerLink]="['/manufacturers', manufacturer()?.uuid, 'models', 'create']" color="primary">
               Create 
             </ion-button>
           </ion-buttons>
@@ -76,13 +76,15 @@
                 @for(model of displayModels(); track model.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/manufacturers', model.manufacturer_uuid, 'models', model.uuid]">
+                      <ion-button [routerLink]="['/manufacturers', model.manufacturer_uuid, 'models', model.uuid]" color="primary">
                         <ion-icon name="chevron-forward-outline"></ion-icon>
                       </ion-button>
                     </ion-buttons>
                     <ion-label>
                       <h2>
-                        {{model?.name ?? 'Unknown Model'}}
+                        <a [routerLink]="['/manufacturers', model?.manufacturer_uuid, 'models', model?.uuid]" class="ion-color-secondary">
+                          {{model?.name ?? 'Unknown Model'}}
+                        </a>
                       </h2>
                       @if(model?.description && model?.description !== ""){
                         <p>

@@ -15,7 +15,7 @@
             Notifications
           </ion-title>
           <ion-buttons slot="end">
-            <ion-button [disabled]="!notifications() || notifications()?.length == 0" (click)="dismissAllNotifications()" color="primary">
+            <ion-button [disabled]="!notifications() || notifications()?.length == 0" (click)="dismissAllNotifications()" color="danger">
               Dismiss All
             </ion-button>
           </ion-buttons>
@@ -44,7 +44,7 @@
                         {{notification?.title || 'Unknown Notification'}}
                       </ion-label>
                       <ion-buttons slot="end">
-                        <ion-button (click)="dismissNotification(notification)" [disabled]="notification?.dismissed_date ? true : false" color="primary">
+                        <ion-button (click)="dismissNotification(notification)" [disabled]="notification?.dismissed_date ? true : false" color="danger">
                           <ion-icon name="close-outline"></ion-icon>
                         </ion-button>
                       </ion-buttons>

@@ -74,11 +74,11 @@
       <ion-col size="12" size-md="8">
         <!-- RENTALS -->
          <ion-toolbar color="transparent">
-          <ion-title>
-            <a [routerLink]="['/contracts', contract()?.uuid, 'rentals']">
+          <ion-buttons slot="start">
+            <ion-button [routerLink]="['/contracts', contract()?.uuid, 'rentals']" color="primary">
               Rentals
-            </a>
-          </ion-title>
+            </ion-button>
+          </ion-buttons>
           <ion-buttons slot="end">
             <ion-button [routerLink]="['/contracts', contract()?.uuid, 'rentals', 'create']" color="primary">
               Create
@@ -130,11 +130,11 @@
         </ion-card>
         <!-- INVOICES -->
          <ion-toolbar class="ion-margin-top" color="transparent">
-          <ion-title>
-            <a [routerLink]="['/contracts', contract()?.uuid, 'invoices']">
+          <ion-buttons slot="start">
+            <ion-button [routerLink]="['/contracts', contract()?.uuid, 'invoices']" color="primary">
               Invoices
-            </a>
-          </ion-title>
+            </ion-button>
+          </ion-buttons>
           <ion-buttons slot="end">
             <ion-button [routerLink]="['/contracts', contract()?.uuid, 'invoices', 'create']" color="primary">
               Create
@@ -177,7 +177,7 @@
                         PAID
                       </ion-text>
                     }@else{
-                      <ion-text color="secondary" class="ion-padding-start">
+                      <ion-text color="danger" class="ion-padding-start">
                         UNPAID
                       </ion-text>
                     }

@@ -14,15 +14,15 @@
         <!-- EQUIPMENT -->
         <ion-item color="transparent" lines="none">
           <ion-label>
-            <ion-title>
+            <ion-title color="primary">
               {{equipment()?.name || 'Unknown Equipment'}}
             </ion-title>
           </ion-label>
           <ion-buttons slot="end">
-            <ion-button [routerLink]="['/equipment', uuid, 'edit']">
+            <ion-button [routerLink]="['/equipment', uuid, 'edit']" color="primary">
               Edit
             </ion-button>
-            <app-caret-down-popover>
+            <app-caret-down-popover color="primary">
               <ion-item [routerLink]="['/equipment', equipment()?.uuid, 'edit']" button>
                 Edit
               </ion-item>
@@ -121,7 +121,7 @@
         <!-- RENTALS -->
          <ion-item color="transparent" lines="none">
           <ion-label>
-            <ion-title>
+            <ion-title color="primary">
               Rentals
             </ion-title>
           </ion-label>
@@ -139,12 +139,14 @@
                 @for(rental of rentals(); track rental.uuid){
                   <ion-item>
                     <ion-buttons slot="start">
-                      <ion-button [routerLink]="['/rentals', rental?.uuid]">
+                      <ion-button [routerLink]="['/rentals', rental?.uuid]" color="primary">
                         <ion-icon name="chevron-forward-outline"></ion-icon>
                       </ion-button>
                     </ion-buttons>
                     <ion-label>
-                      {{rental?.id || 'Unlinked Rental'}}
+                      <a [routerLink]="['/rentals', rental?.uuid]" class="ion-color-secondary">
+                        {{rental?.name || 'Unknown Rental'}}
+                      </a>
                     </ion-label>
                     <ion-buttons slot="end">
                       <app-ellipsis-vertical-popover>

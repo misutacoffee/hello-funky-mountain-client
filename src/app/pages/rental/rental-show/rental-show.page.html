@@ -218,10 +218,13 @@
                         UNPAID
                       </ion-text>
                     }
-                    <ion-text class="ion-padding-start" color="primary">
+                    <ion-text class="ion-padding-start">
                       {{invoice?.total || 'N/A'}}
                     </ion-text>
                     <ion-buttons slot="end">
+                      <ion-button color="primary">
+                        <ion-icon name="download-outline"></ion-icon>
+                      </ion-button>
                       <app-ellipsis-vertical-popover>
                         <ion-item [routerLink]="['/invoices', invoice?.uuid]" button>
                           View

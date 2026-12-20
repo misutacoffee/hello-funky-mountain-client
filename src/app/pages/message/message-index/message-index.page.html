@@ -37,7 +37,7 @@
             @for(message of messages(); track message.uuid){
               <ion-card [class]="$index != 0 ? 'ion-margin-top' : ''">
                 <ion-card-header>
-                  <ion-card-title class="text-ellipsis" color="primary">
+                  <ion-card-title class="text-ellipsis" color="secondary">
                     {{message?.title}}
                   </ion-card-title>
                   <ion-card-subtitle>
@@ -57,7 +57,7 @@
                       </span>
                     </ion-label>
                     <ion-buttons>
-                      <app-ellipsis-vertical-popover color="primary">
+                      <app-ellipsis-vertical-popover>
                         <ion-item [routerLink]="['/messages', message?.uuid]" button>
                           <ion-label>
                             View

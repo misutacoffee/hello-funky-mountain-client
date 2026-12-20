@@ -121,7 +121,9 @@
                     </ion-button>
                   </ion-buttons>
                   <ion-label>
-                    {{contract()?.name || 'Unknown Contract'}}
+                    <a [routerLink]="['/contracts', contract()?.uuid]" class="ion-color-secondary">
+                      {{contract()?.name || 'Unknown Contract'}}
+                    </a>
                   </ion-label>
                   <ion-buttons slot="end">
                     <app-ellipsis-vertical-popover>

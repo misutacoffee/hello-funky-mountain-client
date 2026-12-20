@@ -21,15 +21,15 @@
       <ion-col size="12" size-md="9" size-xl="6">
         <ion-item color="transparent" lines="none">
           <ion-label>
-            <ion-title>
+            <ion-title color="primary">
               {{model()?.name ?? 'Unknown Model'}}
             </ion-title>
           </ion-label>
           <ion-buttons>
-            <ion-button [routerLink]="['/manufacturers', model()?.manufacturer_uuid, 'models', model()?.uuid, 'edit']">
+            <ion-button [routerLink]="['/manufacturers', model()?.manufacturer_uuid, 'models', model()?.uuid, 'edit']" color="primary">
               Edit
             </ion-button>
-            <app-caret-down-popover>
+            <app-caret-down-popover color="primary">
               <ion-item (click)="delete(model()?.uuid)" button>
                 <ion-text color="danger">
                   Delete
@@ -43,15 +43,21 @@
             <ion-list>
               <ion-item>
                 <ion-label>
-                  {{model()?.name}}
+                  Name
                 </ion-label>
+                <ion-text>
+                  {{model()?.name}}
+                </ion-text>
               </ion-item>
               <ion-item>
                 <ion-label>
+                  Manufacturer
+                </ion-label>
+                <ion-text>
                   <a [routerLink]="['/manufacturers', manufacturer()?.uuid]">
                     {{manufacturer()?.name ?? 'Unknown Manufacturer'}}
                   </a>
-                </ion-label>
+                </ion-text>
               </ion-item>
               @if(model()?.description && model()?.description !== ''){
                 <ion-item>

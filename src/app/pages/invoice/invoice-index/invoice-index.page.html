@@ -62,9 +62,6 @@
                         <ion-button [routerLink]="['/invoices', invoice?.uuid]" color="primary">
                           <ion-icon name="chevron-forward-outline"></ion-icon>
                         </ion-button>
-                        <ion-button (click)="downloadInvoice(invoice)" color="primary">
-                          <ion-icon name="download-outline"></ion-icon>
-                        </ion-button>
                       </ion-buttons>
                       <ion-label>
                         <h2>
@@ -81,11 +78,14 @@
                         }
                       </ion-label>
                       <ion-text>
-                        <a [routerLink]="['/contracts', invoice?.contract_uuid]">
+                        <a [routerLink]="['/contracts', invoice?.contract_uuid]" class="ion-color-tertiary">
                           {{invoice?.contract?.name || 'Unknown Contract'}}
                         </a>
                       </ion-text>
                       <ion-buttons slot="end">
+                        <ion-button (click)="downloadInvoice(invoice)" color="primary">
+                          <ion-icon name="download-outline"></ion-icon>
+                        </ion-button>
                         <app-ellipsis-vertical-popover>
                           <ion-item [routerLink]="['/invoices', invoice?.uuid]" button>
                             View
